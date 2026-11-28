@@ -10,7 +10,7 @@ Free, installable, offline-capable catalog of study resources (lectures, tutoria
 
 ## Development
 
-Requirements: Node.js 24+, pnpm.
+Requirements: Node.js 26+, pnpm.
 
 ```bash
 pnpm install

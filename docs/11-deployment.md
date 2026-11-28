@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v5
-        with: { node-version: 24, cache: pnpm }
+        with: { node-version: 26, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm validate        # content schemas + integrity
       - run: pnpm lint
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v5
-        with: { node-version: 24, cache: pnpm }
+        with: { node-version: 26, cache: pnpm }
       - id: pages
         uses: actions/configure-pages@v5
       - run: pnpm install --frozen-lockfile

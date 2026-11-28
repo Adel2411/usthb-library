@@ -223,4 +223,4 @@ No state library, data-fetching library or i18n runtime is needed.
 }
 ```
 
-Node 24+ runs `.ts` scripts directly (type stripping), so the scripts need no extra runner. Scripts use only erasable TypeScript syntax: no enums, no parameter properties.
+Node 26+ runs `.ts` scripts directly (type stripping), so the scripts need no extra runner. Scripts use only erasable TypeScript syntax: no enums, no parameter properties.
