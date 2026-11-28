@@ -37,3 +37,16 @@ describe("personal stores", () => {
     expect(s.isOddSemesterTime(new Date(2027, 2, 1))).toBe(false); // March
   });
 });
+
+describe("parseOfflinePath", async () => {
+  const { parseOfflinePath } = await import("@/features/pwa/offline-renderer");
+  it.each([
+    ["/usthb-library/fr/informatique/m/acad-thl/", { kind: "module", faculty: "informatique", module: "acad-thl" }],
+    ["/usthb-library/en/informatique/licence-acad/l2/", { kind: "trackYear", faculty: "informatique", track: "licence-acad", year: "l2" }],
+    ["/usthb-library/fr/informatique/licence-acad/", { kind: "track", faculty: "informatique", track: "licence-acad" }],
+    ["/usthb-library/fr/offline/", { kind: "other" }],
+    ["/usthb-library/fr/", { kind: "other" }],
+  ])("%s", (path, expected) => {
+    expect(parseOfflinePath(path, "/usthb-library")).toEqual(expected);
+  });
+});

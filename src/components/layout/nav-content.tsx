@@ -2,6 +2,7 @@ import { BookOpen, GraduationCap, Heart, House, Info, PlusCircle, Wrench } from 
 import { ButtonLink } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/features/locale/locale-switcher";
 import { ThemeToggle } from "@/features/theme/theme-toggle";
+import { InstallCard } from "@/features/pwa/install-card";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { NavItem } from "./nav-item";
@@ -30,6 +31,7 @@ export function NavContent({ locale, t }: { locale: Locale; t: Dictionary }) {
         </div>
       </nav>
       <div className="mt-auto flex flex-col gap-4">
+        <InstallCard />
         <section className="flex flex-col gap-2 rounded-lg border border-line bg-linear-to-br from-surface-2 to-surface p-3 shadow-inset">
           <h2 className="text-sm text-fg">{t.cta.title}</h2>
           <p className="text-xs text-fg-subtle">{t.cta.body}</p>

@@ -223,5 +223,19 @@
     "sourceTitle": "Code source",
     "source": "Le projet est open source sur GitHub.",
     "disclaimer": "Projet étudiant indépendant, non affilié officiellement à l'USTHB."
+  },
+  "pwa": {
+    "updateAvailable": "Nouvelle version disponible",
+    "reload": "Recharger",
+    "offline": "Hors ligne",
+    "offlineHint": "Le catalogue reste consultable. Ouvrir Drive nécessite une connexion.",
+    "install": "Installer l'app",
+    "installBody": "Accès rapide, même hors ligne.",
+    "iosTitle": "Installer sur iPhone",
+    "iosBody": "Touche Partager puis « Sur l'écran d'accueil ».",
+    "dismiss": "Plus tard",
+    "offlineTitle": "Page non disponible hors ligne",
+    "offlineBody": "Cette page n'a pas encore été enregistrée sur ton appareil. Reconnecte-toi, ou ouvre tes favoris et ton parcours.",
+    "offlineLoading": "Chargement depuis l'appareil…"
   }
 }

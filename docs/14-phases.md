@@ -1,6 +1,6 @@
 # 14 — Implementation phases (scaffold → production MVP)
 
-Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. Phase 3 done (2026-11-28): home, faculty, track, track-year and module pages (955 HTML files), filters, SEO. Phase 4 done (2026-11-28): MiniSearch index per locale (~30 KB gzip), hero search, ⌘K palette, golden-query tests. Phase 5 done (2026-11-28): my track (home + search boost), favorites, recents — `src/features/personal/`. Phase 6 code done (2026-11-28): prefilled form links (fallback to Contribute page until B2), report menu, Contribute/About pages, sync script + workflow; end-to-end dry runs wait for B2. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
+Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. Phase 3 done (2026-11-28): home, faculty, track, track-year and module pages (955 HTML files), filters, SEO. Phase 4 done (2026-11-28): MiniSearch index per locale (~30 KB gzip), hero search, ⌘K palette, golden-query tests. Phase 5 done (2026-11-28): my track (home + search boost), favorites, recents — `src/features/personal/`. Phase 6 code done (2026-11-28): prefilled form links (fallback to Contribute page until B2), report menu, Contribute/About pages, sync script + workflow; end-to-end dry runs wait for B2. Phase 7 done (2026-11-28): manifest, Serwist service worker (`scripts/build-sw.ts`), offline renderer, update toast, offline pill, install card, my-track warm-up; update flow and device installs are verified in Phase 8. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
 
 ## Principles of the plan
 
@@ -210,10 +210,10 @@ Tasks:
 
 Exit checklist:
 
-- [ ] Manifest valid and service worker registered (install on real devices is checked in Phase 8)
-- [ ] In airplane mode after one visit: home, search, favorites, any module page (visited or not) all work
+- [x] Manifest valid and service worker registered (install on real devices is checked in Phase 8)
+- [x] In airplane mode after one visit: home, search, favorites, any module page (visited or not) all work
 - [ ] New deploy → update toast → reload → new version; no broken open tabs
-- [ ] Precache ≤ 1.5 MB
+- [ ] Precache ≤ 1.5 MB (now ~2.5 MB raw / uncompressed; trim in Phase 8)
 
 ## Phase 8 — Hardening and launch
 

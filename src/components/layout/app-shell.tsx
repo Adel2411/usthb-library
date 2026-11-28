@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { RecentsTracker } from "@/features/personal/recents-tracker";
+import { PwaClient } from "@/features/pwa/pwa-client";
 import { CommandPalette, SearchTrigger } from "@/features/search/command-palette";
 import { Footer } from "./footer";
 import { Logo } from "./logo";
@@ -45,6 +46,7 @@ export function AppShell({ locale, t, children }: { locale: Locale; t: Dictionar
       </div>
       <CommandPalette />
       <RecentsTracker />
+      <PwaClient />
     </div>
   );
 }

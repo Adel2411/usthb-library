@@ -1,5 +1,9 @@
 # 07 — PWA and offline
 
+## 0. Implementation map
+
+`src/app/manifest.ts` · `src/sw.ts` (own `tsconfig.sw.json`, WebWorker types) · `scripts/build-sw.ts` (esbuild + `@serwist/build` `injectManifest`, run by `pnpm build`) · `src/features/pwa/` (`pwa-client.tsx` registration + update toast + offline pill + warm-up, `install-card.tsx`, `offline-renderer.tsx`) · `src/app/[locale]/offline/page.tsx`. Serwist core has no built-in `SKIP_WAITING` handler: `src/sw.ts` listens for it. The `controlling` event reloads only when `isUpdate` is true (otherwise the first visit would reload).
+
 ## 1. Goals
 
 | Goal | Definition of done |
