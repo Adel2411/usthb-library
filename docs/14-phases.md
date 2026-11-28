@@ -128,7 +128,7 @@ Exit checklist:
 - [x] Every track, year and module URL from the taxonomy builds (count checked in a test)
 - [x] Home → module → "Ouvrir ↗" in ≤ 3 clicks; Drive links open in a new tab with `noopener noreferrer`
 - [x] Pages work with JavaScript disabled (browsing and links)
-- [ ] Lighthouse mobile ≥ 95 on home, track-year and module pages (fixture data)
+- [x] Lighthouse mobile ≥ 95 on home, track-year and module pages (live: 100/100/100/100; module page performance 98)
 
 ## Phase 4 — Search
 
