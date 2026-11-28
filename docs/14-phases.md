@@ -9,6 +9,7 @@ Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (202
 3. **Vertical slices.** Each phase ends with something usable and demoable, behind green CI.
 4. **Non-code work runs in parallel.** Forms, the Sheet, moderators and seed drives take calendar time. They start early, on a separate track (B), so content exists at launch.
 5. **Each phase has an exit checklist.** A phase is done only when every box is checked, CI is green and the deploy is live.
+6. **Long audits run once, at the end.** Lighthouse, cross-device QA and manual accessibility passes are slow; they all happen in Phase 8 (fast checks — lint, types, unit, e2e, axe — still run every phase).
 
 ## Overview
 
@@ -146,7 +147,7 @@ Tasks:
 Exit checklist:
 
 - [ ] All golden queries return the expected first result
-- [ ] Index ≤ 100 KB gzip per locale; p95 query < 5 ms in Node
+- [ ] Index ≤ 100 KB gzip per locale (latency measured in Phase 8)
 - [ ] Palette fully keyboard operable; axe clean with the palette open
 
 ## Phase 5 — Personalization
@@ -209,7 +210,7 @@ Tasks:
 
 Exit checklist:
 
-- [ ] Lighthouse PWA installable; install works on Android Chrome, desktop Chrome and iOS Safari (manual)
+- [ ] Manifest valid and service worker registered (install on real devices is checked in Phase 8)
 - [ ] In airplane mode after one visit: home, search, favorites, any module page (visited or not) all work
 - [ ] New deploy → update toast → reload → new version; no broken open tabs
 - [ ] Precache ≤ 1.5 MB

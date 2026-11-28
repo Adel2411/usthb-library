@@ -33,7 +33,7 @@ export default async function UiGallery({ params }: PageProps<"/[locale]/dev/ui"
         title="UI gallery"
         breadcrumbLabel={t.nav.breadcrumb}
         crumbs={[{ label: "Informatique", href: `/${locale}/` }, { label: "ACAD", href: `/${locale}/` }, { label: "THL" }]}
-        actions={<ButtonLink href={`/${locale}/contribute/`} variant="primary" size="sm">{t.cta.action}</ButtonLink>}
+        action={{ href: `/${locale}/contribute/`, label: t.cta.action }}
       />
 
       <section className="flex flex-col gap-3">

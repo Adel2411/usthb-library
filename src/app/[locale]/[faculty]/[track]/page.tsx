@@ -35,9 +35,10 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/[facult
   return (
     <>
       <PageHeader
-        title={<><span className="font-mono">{trackLabel(track)}</span> · {pick(track.name, locale)}</>}
+        crumbs={[{ label: facultyName, href: routes.faculty(locale, faculty) }, { label: t.programs[track.program], href: `${routes.faculty(locale, faculty)}#${track.program}` }, { label: trackLabel(track) }]}
         breadcrumbLabel={t.nav.breadcrumb}
-        crumbs={[{ label: facultyName, href: routes.faculty(locale, faculty) }, { label: t.programs[track.program] }]}
+        action={{ href: routes.contribute(locale), label: t.cta.action }}
+        title={<><span className="font-mono">{trackLabel(track)}</span> · {pick(track.name, locale)}</>}
       >
         <p className="flex flex-wrap items-center gap-3 text-sm text-fg-muted">
           {department && <span>{pick(department.name, locale)}</span>}

@@ -42,7 +42,7 @@
     "faculty": "Faculty"
   },
   "home": {
-    "title": "Find your courses, tutorials and exams.",
+    "title": "Find your courses.",
     "subtitle": "Resources shared by USTHB students · Computer Science",
     "soon": "The catalog is coming soon.",
     "pageSoon": "This page is coming soon.",
@@ -50,7 +50,8 @@
     "browseBody": "Pick your program, specialty and year.",
     "examples": "Examples:",
     "contributeTitle": "Got a useful Drive?",
-    "contributeBody": "Share it in a minute. Moderators check it, then it shows up here."
+    "contributeBody": "Share it in a minute. Moderators check it, then it shows up here.",
+    "titleLine2": "Ace your exams."
   },
   "resource": {
     "open": "Open",

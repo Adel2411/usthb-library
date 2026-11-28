@@ -42,7 +42,7 @@
     "faculty": "Faculté"
   },
   "home": {
-    "title": "Trouve tes cours, TD et examens.",
+    "title": "Trouve tes cours.",
     "subtitle": "Ressources partagées par les étudiants de l'USTHB · Informatique",
     "soon": "Le catalogue arrive bientôt.",
     "pageSoon": "Cette page arrive bientôt.",
@@ -50,7 +50,8 @@
     "browseBody": "Choisis ton cycle, ta spécialité et ton année.",
     "examples": "Exemples :",
     "contributeTitle": "Tu as un Drive utile ?",
-    "contributeBody": "Partage-le en une minute. Les modérateurs le vérifient, puis il apparaît ici."
+    "contributeBody": "Partage-le en une minute. Les modérateurs le vérifient, puis il apparaît ici.",
+    "titleLine2": "Réussis tes examens."
   },
   "resource": {
     "open": "Ouvrir",

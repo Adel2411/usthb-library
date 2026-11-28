@@ -1,33 +1,49 @@
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/button";
 
 export type Crumb = { label: string; href?: string };
 
-export function PageHeader({ title, crumbs, breadcrumbLabel, actions, children }: {
-  title: React.ReactNode;
-  crumbs?: Crumb[];
-  breadcrumbLabel?: string;
-  actions?: React.ReactNode;
+/**
+ * Mass-style page bar: location on the left ("Accueil", "Informatique / ACAD / L2"),
+ * "Ajouter une ressource" on the right — on every page — then an optional page heading.
+ */
+export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }: {
+  /** Path to the current page; the last item is the current page. */
+  crumbs: Crumb[];
+  breadcrumbLabel: string;
+  action: { href: string; label: string };
+  /** Page heading (h1). Omit when the page renders its own h1 (home hero). */
+  title?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-3">
-      {crumbs && crumbs.length > 0 && (
-        <nav aria-label={breadcrumbLabel}>
-          <ol className="flex flex-wrap items-center gap-1.5 text-xs text-fg-subtle">
-            {crumbs.map((c, i) => (
-              <li key={`${c.label}-${i}`} className="flex items-center gap-1.5">
-                {i > 0 && <span aria-hidden>/</span>}
-                {c.href ? <Link href={c.href} className="hover:text-fg">{c.label}</Link> : <span aria-current="page" className="text-fg-muted">{c.label}</span>}
-              </li>
-            ))}
+    <header className="flex flex-col gap-6">
+      <div className="flex min-h-9 items-center justify-between gap-3">
+        <nav aria-label={breadcrumbLabel} className="min-w-0">
+          <ol className="flex min-w-0 items-center gap-1.5 text-lg text-fg-muted">
+            {crumbs.map((c, i) => {
+              const last = i === crumbs.length - 1;
+              return (
+                <li key={`${c.label}-${i}`} className={`flex min-w-0 items-center gap-1.5 ${last ? "" : "max-md:hidden"}`}>
+                  {i > 0 && <span aria-hidden className="text-fg-subtle">/</span>}
+                  {c.href && !last ? (
+                    <Link href={c.href} className="truncate hover:text-fg">{c.label}</Link>
+                  ) : (
+                    <span aria-current={last ? "page" : undefined} className={`truncate ${last ? "text-fg" : ""}`}>{c.label}</span>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </nav>
-      )}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <h1 className="text-xl text-fg">{title}</h1>
-        {actions && <div className="flex items-center gap-2">{actions}</div>}
+        <ButtonLink href={action.href} size="sm" className="shrink-0">{action.label}</ButtonLink>
       </div>
-      {children}
+      {(title || children) && (
+        <div className="flex flex-col gap-2">
+          {title && <h1 className="text-2xl font-normal text-fg lg:text-3xl">{title}</h1>}
+          {children}
+        </div>
+      )}
     </header>
   );
 }

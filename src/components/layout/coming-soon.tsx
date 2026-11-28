@@ -8,7 +8,12 @@ export async function ComingSoon({ locale, title }: { locale: string; title: (t:
   if (!isLocale(locale)) notFound();
   const t = await getDictionary(locale);
   return (
-    <PageHeader title={title(t)}>
+    <PageHeader
+      crumbs={[{ label: t.nav.home, href: `/${locale}/` }, { label: title(t) }]}
+      breadcrumbLabel={t.nav.breadcrumb}
+      action={{ href: `/${locale}/contribute/`, label: t.cta.action }}
+      title={title(t)}
+    >
       <p className="text-sm text-fg-muted">{t.home.pageSoon}</p>
     </PageHeader>
   );

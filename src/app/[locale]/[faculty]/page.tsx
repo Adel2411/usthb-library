@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/layout/page-header";
 import { BrowsePrograms } from "@/features/catalog/browse-programs";
 import { pageMetadata } from "@/features/catalog/metadata";
+import { routes } from "@/features/catalog/routes";
 import { format, pick } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -25,10 +26,15 @@ export default async function FacultyPage({ params }: PageProps<"/[locale]/[facu
   const t = await getDictionary(locale);
   return (
     <>
-      <PageHeader title={pick(getFaculty(faculty).name, locale)}>
+      <PageHeader
+        crumbs={[{ label: t.nav.home, href: routes.home(locale) }, { label: pick(getFaculty(faculty).name, locale) }]}
+        breadcrumbLabel={t.nav.breadcrumb}
+        action={{ href: routes.contribute(locale), label: t.cta.action }}
+        title={pick(getFaculty(faculty).name, locale)}
+      >
         <p className="text-sm text-fg-muted">{t.home.browseBody}</p>
       </PageHeader>
-      <BrowsePrograms locale={locale} facultyId={faculty} />
+      <BrowsePrograms locale={locale} facultyId={faculty} t={t} />
     </>
   );
 }

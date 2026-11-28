@@ -58,7 +58,7 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
         title={
           <span className="flex flex-col gap-1">
             <span className="font-mono text-3xl text-fg">{mod.code}</span>
-            <span className="text-xl text-fg-muted">{name}</span>
+            <span className="text-lg text-fg-muted">{name}</span>
           </span>
         }
         breadcrumbLabel={t.nav.breadcrumb}
@@ -72,7 +72,7 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
             : []),
           { label: mod.code },
         ]}
-        actions={<ButtonLink href={routes.contribute(locale)} variant="primary" size="sm">{t.cta.action}</ButtonLink>}
+        action={{ href: routes.contribute(locale), label: t.cta.action }}
       >
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-subtle">
           {primary && <span>{primary.label}</span>}

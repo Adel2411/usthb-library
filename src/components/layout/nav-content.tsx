@@ -1,4 +1,4 @@
-import { BookOpen, Briefcase, GraduationCap, Heart, House, Info, PlusCircle, Wrench } from "lucide-react";
+import { BookOpen, GraduationCap, Heart, House, Info, PlusCircle, Wrench } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/features/locale/locale-switcher";
 import { ThemeToggle } from "@/features/theme/theme-toggle";
@@ -30,8 +30,7 @@ export function NavContent({ locale, t }: { locale: Locale; t: Dictionary }) {
         </div>
       </nav>
       <div className="mt-auto flex flex-col gap-4">
-        <section className="flex flex-col gap-2 rounded-lg border border-line bg-surface p-3 shadow-inset">
-          <Briefcase aria-hidden className="size-4 text-accent-text" strokeWidth={1.75} />
+        <section className="flex flex-col gap-2 rounded-lg border border-line bg-linear-to-br from-surface-2 to-surface p-3 shadow-inset">
           <h2 className="text-sm text-fg">{t.cta.title}</h2>
           <p className="text-xs text-fg-subtle">{t.cta.body}</p>
           <ButtonLink href={`${base}/contribute/`} variant="primary" size="sm">{t.cta.action}</ButtonLink>

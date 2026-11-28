@@ -9,9 +9,9 @@ Reference: the *Mass* Framer template (screens for Home, About, Inspiration, No-
 | Near-black canvas, very low-contrast surfaces, thin borders | Dark-first theme, same calm mood |
 | Left sidebar: logo, primary links (Home, About, Sponsor), divider, category links with line icons | Logo; primary links (Accueil, Favoris, Contribuer, À propos); divider; programs (Licence, Ingénieur, Master) and my track |
 | "Endorsed by" card pinned to the bottom of the sidebar | "Ajouter une ressource" card (and "Installer l'app" when available) |
-| Page header: small title left, "Submit resource" button right | Same: page title / breadcrumb left, "Ajouter une ressource" right |
+| Page header: small title left, "Submit resource" button right | Same on every page (`PageHeader`): location ("Accueil", "Informatique / L2–L3 ACAD / L2") left, "Ajouter une ressource" right, page `h1` below |
 | Hero card: glassy gradient with a chrome 3D lightning bolt, title "Get Inspired. Stay Creative." | Glass hero with a large search field and a chrome-like book/stack shape in USTHB blue tints |
-| Sections ("Featured", "Inspiration", "No Code") with 4-column tile grids, label + category under each tile | Sections per semester; module tiles: big monospaced code on a gradient tile; name + "S3 · 6 ressources" under it |
+| Sections ("Featured", "Inspiration", "No Code") with 4-column tile grids, label + category under each tile | Home: one section per program (Licence, Ingénieur, Master) with track tiles; track-year: one section per semester with module tiles | Sections per semester; module tiles: big monospaced code on a gradient tile; name + "S3 · 6 ressources" under it |
 | Featured tiles with title + category chip + ↗ | Collection drive cards and resource rows with "Ouvrir ↗" |
 | Breakpoints: Desktop ≥ 1200, Tablet 810–1199, Phone < 810; phone uses top bar + hamburger, 2-column grid | Same breakpoints and behavior |
 | Footer links in small caps (TWITTER, INSTAGRAM…) | Footer: GITHUB · CONTRIBUER · SIGNALER · FACULTÉ, plus the "student project" disclaimer |

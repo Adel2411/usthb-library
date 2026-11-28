@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/layout/page-header";
-import { ButtonLink } from "@/components/ui/button";
 import { Collections } from "@/features/catalog/collections";
 import { FromTrackNote } from "@/features/catalog/from-track-note";
 import { trackLabel, trackYearLabel } from "@/features/catalog/labels";
@@ -53,13 +52,13 @@ export default async function TrackYearPage({ params }: PageProps<"/[locale]/[fa
     <>
       <PageHeader
         title={<><span className="font-mono">{label}</span> · {pick(track.name, locale)}</>}
+        action={{ href: routes.contribute(locale), label: t.cta.action }}
         breadcrumbLabel={t.nav.breadcrumb}
         crumbs={[
           { label: pick(getFaculty(faculty).name, locale), href: routes.faculty(locale, faculty) },
           { label: trackLabel(track), href: routes.track(locale, faculty, track.id) },
           { label: view.year.id.toUpperCase() },
         ]}
-        actions={<ButtonLink href={routes.contribute(locale)} variant="primary" size="sm">{t.cta.action}</ButtonLink>}
       >
         {inheritors.length > 0 && (
           <Suspense>

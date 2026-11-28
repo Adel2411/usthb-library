@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Hero } from "@/components/catalog/hero";
+import { PageHeader } from "@/components/layout/page-header";
 import { ButtonLink } from "@/components/ui/button";
 import { BrowsePrograms } from "@/features/catalog/browse-programs";
 import { pageMetadata } from "@/features/catalog/metadata";
@@ -29,29 +31,23 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      <section className="relative flex flex-col gap-4 overflow-hidden rounded-xl border border-line bg-surface bg-[linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.015))] p-6 shadow-inset md:p-8">
-        <h1 className="max-w-[18ch] text-2xl text-fg lg:text-3xl">{t.home.title}</h1>
-        <p className="text-sm text-fg-muted">{t.home.subtitle}</p>
+      <PageHeader crumbs={[{ label: t.nav.home }]} breadcrumbLabel={t.nav.breadcrumb} action={{ href: routes.contribute(locale), label: t.cta.action }} />
+
+      <Hero title={<>{t.home.title}<br />{t.home.titleLine2}</>} subtitle={t.home.subtitle}>
         {/* Search input arrives in Phase 4; meanwhile, examples link straight to modules. */}
-        <p className="flex flex-wrap items-center gap-2 text-xs text-fg-subtle">
+        <p className="flex flex-wrap items-center gap-2 pt-1 text-xs text-fg-subtle">
           {t.home.examples}
           {examples.map((e) => (
-            <Link key={e.module} href={routes.module(locale, FACULTY, e.module)} className="rounded-sm border border-line px-2 py-1 font-mono text-fg-muted hover:border-line-strong hover:text-fg">
+            <Link key={e.module} href={routes.module(locale, FACULTY, e.module)} className="rounded-sm border border-line bg-surface/60 px-2 py-1 font-mono text-fg-muted hover:border-line-strong hover:text-fg">
               {e.code}
             </Link>
           ))}
         </p>
-      </section>
+      </Hero>
 
-      <section aria-labelledby="browse-title" className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <h2 id="browse-title" className="text-lg text-fg">{t.home.browseTitle}</h2>
-          <p className="text-sm text-fg-muted">{t.home.browseBody}</p>
-        </div>
-        <BrowsePrograms locale={locale} facultyId={FACULTY} />
-      </section>
+      <BrowsePrograms locale={locale} facultyId={FACULTY} t={t} />
 
-      <section className="flex flex-col items-start gap-3 rounded-lg border border-line bg-surface-2 p-5 md:flex-row md:items-center md:justify-between">
+      <section className="flex flex-col items-start gap-3 rounded-lg border border-line bg-surface p-5 shadow-inset md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-1">
           <h2 className="text-base text-fg">{t.home.contributeTitle}</h2>
           <p className="text-sm text-fg-muted">{t.home.contributeBody}</p>
