@@ -51,3 +51,18 @@ describe("content queries", () => {
     expect(q.staticParams.faculties()).toEqual([{ faculty: "informatique" }]);
   });
 });
+
+describe("page coverage", () => {
+  it("builds one page per track, owned year and module", () => {
+    const content = q.getContent().byFaculty.get("informatique");
+    const ownedYears = [...(content?.tracks.values() ?? [])].flatMap((t) => t.years.filter((y) => !y.inheritedFrom));
+    expect(q.staticParams.trackYears()).toHaveLength(ownedYears.length);
+    expect(q.staticParams.modules()).toHaveLength(content?.modules.size ?? -1);
+  });
+
+  it("sorts resources of the same year by usefulness (exams first)", () => {
+    const types = q.getModuleResources("informatique", "l1-algo1").map((r) => r.types[0]);
+    expect(types[0]).toBe("cours"); // 2025-2026 comes before 2024-2025 exams
+    expect(q.getModuleResources("informatique", "l1-algo1")[1]?.types).toContain("examens");
+  });
+});

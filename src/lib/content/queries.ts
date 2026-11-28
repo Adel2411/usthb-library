@@ -32,11 +32,19 @@ export function getTracks(facultyId: string, { includeArchived = true } = {}): R
 export const getTrack = (facultyId: string, trackId: string) => faculty(facultyId).tracks.get(trackId);
 export const getModule = (facultyId: string, moduleId: string): Module | undefined => faculty(facultyId).modules.get(moduleId);
 
+export const getResourceCount = (facultyId: string, moduleId: string) => faculty(facultyId).resourcesByModule.get(moduleId)?.length ?? 0;
+
 const byYearThenTitle = (a: Resource, b: Resource) =>
   (b.academicYear ?? "").localeCompare(a.academicYear ?? "") || a.title.localeCompare(b.title, "fr");
 
+// Most useful first when years tie: exams and solutions before lecture material. docs/09-ux-flows.md §3.
+const typeOrder = ["examens", "corriges", "td", "tp", "cours", "resumes", "projets", "livres", "autre"] as const;
+const typeRank = (r: Resource) => Math.min(...r.types.map((t) => typeOrder.indexOf(t)));
+const byYearThenTypeThenTitle = (a: Resource, b: Resource) =>
+  (b.academicYear ?? "").localeCompare(a.academicYear ?? "") || typeRank(a) - typeRank(b) || a.title.localeCompare(b.title, "fr");
+
 export function getModuleResources(facultyId: string, moduleId: string): Resource[] {
-  return [...(faculty(facultyId).resourcesByModule.get(moduleId) ?? [])].sort(byYearThenTitle);
+  return [...(faculty(facultyId).resourcesByModule.get(moduleId) ?? [])].sort(byYearThenTypeThenTitle);
 }
 
 export type TrackYearView = {

@@ -1,14 +1,34 @@
-import { ComingSoon } from "@/components/layout/coming-soon";
-import { getFaculty, staticParams } from "@/lib/content/queries";
-import { pick } from "@/i18n/format";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PageHeader } from "@/components/layout/page-header";
+import { BrowsePrograms } from "@/features/catalog/browse-programs";
+import { pageMetadata } from "@/features/catalog/metadata";
+import { format, pick } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { getFaculty, staticParams } from "@/lib/content/queries";
 
 export const dynamicParams = false;
 export const generateStaticParams = staticParams.faculties;
 
-// Placeholder until Phase 3 (browse pages).
+export async function generateMetadata({ params }: PageProps<"/[locale]/[faculty]">): Promise<Metadata> {
+  const { locale, faculty } = await params;
+  if (!isLocale(locale)) return {};
+  const t = await getDictionary(locale);
+  const name = pick(getFaculty(faculty).name, locale);
+  return pageMetadata({ locale, path: `/${faculty}/`, title: name, description: format(t.catalog.facultyDescription, { name }) });
+}
+
 export default async function FacultyPage({ params }: PageProps<"/[locale]/[faculty]">) {
   const { locale, faculty } = await params;
-  const name = getFaculty(faculty).name;
-  return <ComingSoon locale={locale} title={() => (isLocale(locale) ? pick(name, locale) : name.fr)} />;
+  if (!isLocale(locale)) notFound();
+  const t = await getDictionary(locale);
+  return (
+    <>
+      <PageHeader title={pick(getFaculty(faculty).name, locale)}>
+        <p className="text-sm text-fg-muted">{t.home.browseBody}</p>
+      </PageHeader>
+      <BrowsePrograms locale={locale} facultyId={faculty} />
+    </>
+  );
 }

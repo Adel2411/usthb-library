@@ -1,6 +1,6 @@
 # 14 — Implementation phases (scaffold → production MVP)
 
-Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
+Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. Phase 3 done (2026-11-28): home, faculty, track, track-year and module pages (955 HTML files), filters, SEO. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
 
 ## Principles of the plan
 
@@ -125,9 +125,9 @@ Tasks:
 
 Exit checklist:
 
-- [ ] Every track, year and module URL from the taxonomy builds (count checked in a test)
-- [ ] Home → module → "Ouvrir ↗" in ≤ 3 clicks; Drive links open in a new tab with `noopener noreferrer`
-- [ ] Pages work with JavaScript disabled (browsing and links)
+- [x] Every track, year and module URL from the taxonomy builds (count checked in a test)
+- [x] Home → module → "Ouvrir ↗" in ≤ 3 clicks; Drive links open in a new tab with `noopener noreferrer`
+- [x] Pages work with JavaScript disabled (browsing and links)
 - [ ] Lighthouse mobile ≥ 95 on home, track-year and module pages (fixture data)
 
 ## Phase 4 — Search

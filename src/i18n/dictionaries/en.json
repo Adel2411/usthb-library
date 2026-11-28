@@ -45,12 +45,21 @@
     "title": "Find your courses, tutorials and exams.",
     "subtitle": "Resources shared by USTHB students · Computer Science",
     "soon": "The catalog is coming soon.",
-    "pageSoon": "This page is coming soon."
+    "pageSoon": "This page is coming soon.",
+    "browseTitle": "Browse",
+    "browseBody": "Pick your program, specialty and year.",
+    "examples": "Examples:",
+    "contributeTitle": "Got a useful Drive?",
+    "contributeBody": "Share it in a minute. Moderators check it, then it shows up here."
   },
   "resource": {
     "open": "Open",
     "opensInNewTab": "opens in a new tab",
-    "count": { "zero": "No resources", "one": "{count} resource", "other": "{count} resources" },
+    "count": {
+      "zero": "No resources",
+      "one": "{count} resource",
+      "other": "{count} resources"
+    },
     "favorite": "Add to favorites",
     "more": "More actions",
     "types": {
@@ -85,5 +94,33 @@
     "title": "Page not found",
     "body": "This link doesn't exist or has changed.",
     "home": "Back to home"
+  },
+  "catalog": {
+    "commonCore": "Common core",
+    "inheritedFrom": "Year shared with {track}",
+    "backTo": "Back to {track}",
+    "years": "Years",
+    "modules": {
+      "one": "{count} module",
+      "other": "{count} modules"
+    },
+    "wholeDrives": "Complete drives",
+    "trackDrives": "Whole-track drives",
+    "yearDrives": "Drives for this year",
+    "alsoIn": "Also in",
+    "archivedSection": "Older curriculum",
+    "distance": "Distance learning",
+    "filters": "Filter resources",
+    "allTypes": "All",
+    "allYears": "All years",
+    "academicYear": "Academic year",
+    "noMatch": "No resources match these filters.",
+    "clearFilters": "Clear filters",
+    "trackNeedsHelp": "This track needs contributors.",
+    "moduleDescription": "Lectures, tutorials, labs and exams for {name} ({context}, USTHB), shared by students.",
+    "trackDescription": "Modules and resources for {name} at USTHB: lectures, tutorials, labs and exams.",
+    "facultyDescription": "All resources of the USTHB {name}, by program, specialty and year.",
+    "communityNote": "Links shared by the community. Report any dead link.",
+    "resources": "Resources"
   }
 }

@@ -27,9 +27,15 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
+      - name: Build (production data)
+        run: pnpm build
         env:
           NEXT_PUBLIC_BASE_PATH: /usthb-library
+      - name: Build (fixture data, for e2e)
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /usthb-library
+          USE_FIXTURES: "1"
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
       - uses: actions/upload-artifact@v7

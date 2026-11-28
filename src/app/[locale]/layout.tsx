@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     description: t.meta.description,
     applicationName: site.name,
     alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}/`])) },
-    openGraph: { siteName: site.name, locale, type: "website" },
+    openGraph: { siteName: site.name, locale, type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }] },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -38,7 +39,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getDictionary(locale);
-  const { nav, theme, locale: localeMessages, resource } = t;
+  const { nav, theme, locale: localeMessages, resource, catalog } = t;
 
   return (
     <html lang={localeMeta[locale].htmlLang} dir={localeMeta[locale].dir} data-theme="dark" className={`${fontVariables} antialiased`} suppressHydrationWarning>
@@ -46,7 +47,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <InlineScript html={themeScript} />
       </head>
       <body>
-        <I18nProvider locale={locale} messages={{ nav, theme, locale: localeMessages, resource }}>
+        <I18nProvider locale={locale} messages={{ nav, theme, locale: localeMessages, resource, catalog }}>
           <AppShell locale={locale} t={t}>
             {children}
           </AppShell>

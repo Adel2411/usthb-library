@@ -1,0 +1,11 @@
+// Single source of truth for catalog URLs (all with trailing slash, matching trailingSlash: true).
+import type { Locale } from "@/i18n/config";
+
+export const routes = {
+  home: (locale: Locale) => `/${locale}/`,
+  faculty: (locale: Locale, faculty: string) => `/${locale}/${faculty}/`,
+  track: (locale: Locale, faculty: string, track: string) => `/${locale}/${faculty}/${track}/`,
+  trackYear: (locale: Locale, faculty: string, track: string, year: string) => `/${locale}/${faculty}/${track}/${year}/`,
+  module: (locale: Locale, faculty: string, module: string) => `/${locale}/${faculty}/m/${module}/`,
+  contribute: (locale: Locale) => `/${locale}/contribute/`,
+} as const;

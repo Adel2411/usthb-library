@@ -5,7 +5,7 @@ import type { Locale } from "./config";
 import type { Dictionary } from "./get-dictionary";
 
 /** Dictionary groups available to Client Components (keep small: it ships to the browser). */
-export type ClientMessages = Pick<Dictionary, "nav" | "theme" | "locale" | "resource">;
+export type ClientMessages = Pick<Dictionary, "nav" | "theme" | "locale" | "resource" | "catalog">;
 
 const I18nContext = createContext<{ locale: Locale; messages: ClientMessages } | null>(null);
 

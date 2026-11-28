@@ -45,12 +45,21 @@
     "title": "Trouve tes cours, TD et examens.",
     "subtitle": "Ressources partagées par les étudiants de l'USTHB · Informatique",
     "soon": "Le catalogue arrive bientôt.",
-    "pageSoon": "Cette page arrive bientôt."
+    "pageSoon": "Cette page arrive bientôt.",
+    "browseTitle": "Parcourir",
+    "browseBody": "Choisis ton cycle, ta spécialité et ton année.",
+    "examples": "Exemples :",
+    "contributeTitle": "Tu as un Drive utile ?",
+    "contributeBody": "Partage-le en une minute. Les modérateurs le vérifient, puis il apparaît ici."
   },
   "resource": {
     "open": "Ouvrir",
     "opensInNewTab": "s'ouvre dans un nouvel onglet",
-    "count": { "zero": "Aucune ressource", "one": "{count} ressource", "other": "{count} ressources" },
+    "count": {
+      "zero": "Aucune ressource",
+      "one": "{count} ressource",
+      "other": "{count} ressources"
+    },
     "favorite": "Ajouter aux favoris",
     "more": "Plus d'actions",
     "types": {
@@ -85,5 +94,33 @@
     "title": "Page introuvable",
     "body": "Ce lien n'existe pas ou a changé.",
     "home": "Retour à l'accueil"
+  },
+  "catalog": {
+    "commonCore": "Tronc commun",
+    "inheritedFrom": "Année commune avec {track}",
+    "backTo": "Retour à {track}",
+    "years": "Années",
+    "modules": {
+      "one": "{count} module",
+      "other": "{count} modules"
+    },
+    "wholeDrives": "Drives complets",
+    "trackDrives": "Drives de tout le parcours",
+    "yearDrives": "Drives de l'année",
+    "alsoIn": "Aussi en",
+    "archivedSection": "Ancien programme",
+    "distance": "À distance",
+    "filters": "Filtrer les ressources",
+    "allTypes": "Tout",
+    "allYears": "Toutes les années",
+    "academicYear": "Année universitaire",
+    "noMatch": "Aucune ressource ne correspond à ces filtres.",
+    "clearFilters": "Effacer les filtres",
+    "trackNeedsHelp": "Ce parcours a besoin de contributeurs.",
+    "moduleDescription": "Cours, TD, TP et examens de {name} ({context}, USTHB), partagés par les étudiants.",
+    "trackDescription": "Modules et ressources de {name} à l'USTHB : cours, TD, TP et examens.",
+    "facultyDescription": "Toutes les ressources de la {name} de l'USTHB, par cycle, spécialité et année.",
+    "communityNote": "Liens partagés par la communauté. Signale tout lien mort.",
+    "resources": "Ressources"
   }
 }
