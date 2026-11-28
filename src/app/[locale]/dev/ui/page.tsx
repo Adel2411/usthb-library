@@ -66,6 +66,7 @@ export default async function UiGallery({ params }: PageProps<"/[locale]/dev/ui"
       {view?.collections.map((c) => (
         <CollectionCard
           key={c.id}
+          resourceId={c.id}
           title={c.title}
           scope={format(t.collection.wholeYear, { year: "L2 ACAD" })}
           url={c.url}
@@ -102,6 +103,7 @@ export default async function UiGallery({ params }: PageProps<"/[locale]/dev/ui"
         {resources.map((r) => (
           <ResourceRow
             key={r.id}
+            resourceId={r.id}
             title={r.title}
             url={r.url}
             types={types(r.types)}

@@ -6,6 +6,8 @@ import { YearBadge } from "@/components/ui/year-badge";
 import type { ResourceType } from "@/lib/content/schemas";
 
 export type ResourceRowProps = {
+  /** Used to record "recently opened" (see features/recents). */
+  resourceId: string;
   title: string;
   url: string;
   types: { id: ResourceType; label: string }[];
@@ -18,7 +20,7 @@ export type ResourceRowProps = {
   actions?: React.ReactNode;
 };
 
-export function ResourceRow({ title, url, types, academicYear, contributor, reportedLabel, openLabel, newTabLabel, actions }: ResourceRowProps) {
+export function ResourceRow({ resourceId, title, url, types, academicYear, contributor, reportedLabel, openLabel, newTabLabel, actions }: ResourceRowProps) {
   return (
     <article className="flex flex-col gap-2 border-b border-line py-3 last:border-b-0 md:flex-row md:items-center md:gap-4">
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -38,7 +40,7 @@ export function ResourceRow({ title, url, types, academicYear, contributor, repo
       </div>
       <div className="flex items-center gap-1 self-end md:self-auto">
         {actions}
-        <ExternalButton href={url} size="md" aria-label={`${openLabel} — ${title} (${newTabLabel})`}>
+        <ExternalButton href={url} data-resource-id={resourceId} size="md" aria-label={`${openLabel} — ${title} (${newTabLabel})`}>
           {openLabel}
           <ArrowUpRight aria-hidden />
         </ExternalButton>

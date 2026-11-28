@@ -7,6 +7,7 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Module } from "@/lib/content/model";
 import type { SemesterId } from "@/lib/content/schemas";
 import { getResourceCount } from "@/lib/content/queries";
+import { FavoriteButton } from "@/features/personal/favorite-button";
 import { semesterNumber } from "./labels";
 import { routes } from "./routes";
 
@@ -40,6 +41,7 @@ export function ModuleGrid({ locale, facultyId, semester, title, context, module
               countLabel={plural(locale, t.resource.count, count)}
               empty={count === 0}
               badge={m.confidence !== "confirmed" ? <Notice kind="unconfirmed">{t.notice.unconfirmed}</Notice> : undefined}
+              action={<FavoriteButton kind="modules" id={m.id} label={m.code} />}
             />
           </li>
         );

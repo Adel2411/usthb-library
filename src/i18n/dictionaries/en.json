@@ -142,5 +142,35 @@
     "goFavorites": "My favorites",
     "goContribute": "Add a resource",
     "switchLocale": "Français"
+  },
+  "myTrack": {
+    "title": "What's your track?",
+    "body": "Pick it once: home will open straight on your modules.",
+    "program": "Program",
+    "track": "Specialty",
+    "year": "Year",
+    "choose": "Choose…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "yours": "Your modules — {track}",
+    "change": "Change",
+    "setAsMine": "Set as my track",
+    "isMine": "This is my track",
+    "semester": "Semester {n}",
+    "loading": "Loading…",
+    "error": "Couldn't load the catalog."
+  },
+  "favorites": {
+    "title": "Favorites",
+    "empty": "Tap the star on a module or resource to find it here, even offline.",
+    "modules": "Modules",
+    "resources": "Resources",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "seeAll": "See all"
+  },
+  "recents": {
+    "title": "Recently opened",
+    "clear": "Clear"
   }
 }

@@ -1,6 +1,7 @@
 import { CollectionCard } from "@/components/catalog/collection-card";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Resource } from "@/lib/content/schemas";
+import { FavoriteButton } from "@/features/personal/favorite-button";
 
 /** Whole-year / whole-track drives section. Renders nothing when empty. */
 export function Collections({ id, title, scope, resources, t }: { id: string; title: string; scope: string; resources: Resource[]; t: Dictionary }) {
@@ -11,7 +12,7 @@ export function Collections({ id, title, scope, resources, t }: { id: string; ti
       <ul className="flex flex-col gap-2">
         {resources.map((r) => (
           <li key={r.id}>
-            <CollectionCard title={r.title} scope={scope} url={r.url} academicYear={r.academicYear} openLabel={t.resource.open} newTabLabel={t.resource.opensInNewTab} />
+            <CollectionCard resourceId={r.id} title={r.title} scope={scope} url={r.url} academicYear={r.academicYear} openLabel={t.resource.open} newTabLabel={t.resource.opensInNewTab} action={<FavoriteButton kind="resources" id={r.id} label={r.title} />} />
           </li>
         ))}
       </ul>

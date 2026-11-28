@@ -8,6 +8,7 @@ import { trackLabel, trackYearLabel } from "@/features/catalog/labels";
 import { pageMetadata } from "@/features/catalog/metadata";
 import { ModuleGrid } from "@/features/catalog/module-grid";
 import { routes } from "@/features/catalog/routes";
+import { SetMyTrackButton } from "@/features/personal/set-my-track-button";
 import { format, pick } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -60,6 +61,7 @@ export default async function TrackYearPage({ params }: PageProps<"/[locale]/[fa
           { label: view.year.id.toUpperCase() },
         ]}
       >
+        <div><SetMyTrackButton faculty={faculty} track={track.id} year={view.year.id} /></div>
         {inheritors.length > 0 && (
           <Suspense>
             <FromTrackNote tracks={inheritors} />

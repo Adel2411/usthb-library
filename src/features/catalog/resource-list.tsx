@@ -5,6 +5,7 @@ import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { useState } from "react";
 import { ResourceRow } from "@/components/catalog/resource-row";
 import { Button } from "@/components/ui/button";
+import { FavoriteButton } from "@/features/personal/favorite-button";
 import { useI18n } from "@/i18n/i18n-provider";
 import { resourceTypes, type ResourceType } from "@/lib/content/schemas";
 
@@ -77,6 +78,7 @@ export function ResourceList({ resources, reportedLabel }: { resources: ListedRe
           {visible.map((r) => (
             <li key={r.id}>
               <ResourceRow
+                resourceId={r.id}
                 title={r.title}
                 url={r.url}
                 types={r.types.map((id) => ({ id, label: messages.resource.types[id] }))}
@@ -85,6 +87,7 @@ export function ResourceList({ resources, reportedLabel }: { resources: ListedRe
                 reportedLabel={r.reported ? reportedLabel : undefined}
                 openLabel={messages.resource.open}
                 newTabLabel={messages.resource.opensInNewTab}
+                actions={<FavoriteButton kind="resources" id={r.id} label={r.title} />}
               />
             </li>
           ))}

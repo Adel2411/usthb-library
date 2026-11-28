@@ -2,13 +2,15 @@ import { ArrowUpRight, FolderOpen } from "lucide-react";
 import { ExternalButton } from "@/components/ui/button";
 import { YearBadge } from "@/components/ui/year-badge";
 
-export function CollectionCard({ title, scope, url, academicYear, openLabel, newTabLabel }: {
+export function CollectionCard({ resourceId, title, scope, url, academicYear, openLabel, newTabLabel, action }: {
+  resourceId: string;
   title: string;
   scope: string;
   url: string;
   academicYear?: string;
   openLabel: string;
   newTabLabel: string;
+  action?: React.ReactNode;
 }) {
   return (
     <article className="flex items-center gap-3 rounded-lg border border-line bg-surface p-3 shadow-inset">
@@ -22,7 +24,8 @@ export function CollectionCard({ title, scope, url, academicYear, openLabel, new
           {academicYear && <YearBadge year={academicYear} />}
         </p>
       </div>
-      <ExternalButton href={url} size="sm" aria-label={`${openLabel} — ${title} (${newTabLabel})`}>
+      {action}
+      <ExternalButton href={url} data-resource-id={resourceId} size="sm" aria-label={`${openLabel} — ${title} (${newTabLabel})`}>
         {openLabel}
         <ArrowUpRight aria-hidden />
       </ExternalButton>

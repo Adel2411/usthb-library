@@ -7,6 +7,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { BrowsePrograms } from "@/features/catalog/browse-programs";
 import { pageMetadata } from "@/features/catalog/metadata";
 import { routes } from "@/features/catalog/routes";
+import { HomeFavorites, HomeRecents } from "@/features/personal/personal-lists";
+import { MyTrackHome } from "@/features/personal/my-track-home";
 import { HeroSearch } from "@/features/search/hero-search";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -45,6 +47,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           ))}
         </p>
       </Hero>
+
+      <MyTrackHome />
+      <HomeRecents />
+      <HomeFavorites />
 
       <BrowsePrograms locale={locale} facultyId={FACULTY} t={t} />
 

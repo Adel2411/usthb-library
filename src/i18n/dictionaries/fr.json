@@ -142,5 +142,35 @@
     "goFavorites": "Mes favoris",
     "goContribute": "Ajouter une ressource",
     "switchLocale": "English"
+  },
+  "myTrack": {
+    "title": "Quel est ton parcours ?",
+    "body": "Choisis-le une fois : l'accueil s'ouvrira directement sur tes modules.",
+    "program": "Cycle",
+    "track": "Spécialité",
+    "year": "Année",
+    "choose": "Choisir…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "yours": "Tes modules — {track}",
+    "change": "Changer",
+    "setAsMine": "Définir comme mon parcours",
+    "isMine": "C'est mon parcours",
+    "semester": "Semestre {n}",
+    "loading": "Chargement…",
+    "error": "Impossible de charger le catalogue."
+  },
+  "favorites": {
+    "title": "Favoris",
+    "empty": "Touche l'étoile d'un module ou d'une ressource pour le retrouver ici, même hors ligne.",
+    "modules": "Modules",
+    "resources": "Ressources",
+    "add": "Ajouter aux favoris",
+    "remove": "Retirer des favoris",
+    "seeAll": "Tout voir"
+  },
+  "recents": {
+    "title": "Récemment ouverts",
+    "clear": "Effacer"
   }
 }

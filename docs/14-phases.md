@@ -1,6 +1,6 @@
 # 14 — Implementation phases (scaffold → production MVP)
 
-Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. Phase 3 done (2026-11-28): home, faculty, track, track-year and module pages (955 HTML files), filters, SEO. Phase 4 done (2026-11-28): MiniSearch index per locale (~30 KB gzip), hero search, ⌘K palette, golden-query tests. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
+Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. Phase 3 done (2026-11-28): home, faculty, track, track-year and module pages (955 HTML files), filters, SEO. Phase 4 done (2026-11-28): MiniSearch index per locale (~30 KB gzip), hero search, ⌘K palette, golden-query tests. Phase 5 done (2026-11-28): my track (home + search boost), favorites, recents — `src/features/personal/`. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
 
 ## Principles of the plan
 
@@ -166,9 +166,9 @@ Tasks:
 
 Exit checklist:
 
-- [ ] Setting my track changes the home page and search ranking; survives reload; syncs across tabs
-- [ ] Favorites and recents survive reload; stale IDs disappear cleanly
-- [ ] No hydration warnings in the console
+- [x] Setting my track changes the home page and search ranking; survives reload; syncs across tabs
+- [x] Favorites and recents survive reload; stale IDs disappear cleanly
+- [x] No hydration warnings in the console
 
 ## Phase 6 — Contribution pipeline
 

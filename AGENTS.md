@@ -52,7 +52,7 @@ Before finishing any task: `pnpm lint && pnpm typecheck && pnpm test && pnpm bui
 content/                 taxonomy YAML (maintainers) + generated resources JSON
 src/app/                 routes only (thin): layouts, pages, route handlers, metadata files
 src/components/          presentational UI (no data loading)
-src/features/<name>/     feature modules: search, my-track, favorites, pwa, contribute
+src/features/<name>/     feature modules: catalog, search, personal (my track, favorites, recents), pwa, contribute
 src/lib/                 framework-agnostic logic: content/, drive.ts, storage.ts, base-path.ts, forms.ts
 src/i18n/                locale config + dictionaries (fr.json, en.json with identical keys)
 src/config/site.ts       public configuration (URLs, form IDs)

@@ -9,6 +9,7 @@ import { Collections } from "@/features/catalog/collections";
 import { trackLabel, trackYearLabel } from "@/features/catalog/labels";
 import { pageMetadata } from "@/features/catalog/metadata";
 import { ResourceList } from "@/features/catalog/resource-list";
+import { FavoriteButton } from "@/features/personal/favorite-button";
 import { routes } from "@/features/catalog/routes";
 import { format, pick } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
@@ -57,7 +58,10 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
       <PageHeader
         title={
           <span className="flex flex-col gap-1">
-            <span className="font-mono text-3xl text-fg">{mod.code}</span>
+            <span className="flex items-center gap-2">
+              <span className="font-mono text-3xl text-fg">{mod.code}</span>
+              <FavoriteButton kind="modules" id={mod.id} label={mod.code} />
+            </span>
             <span className="text-lg text-fg-muted">{name}</span>
           </span>
         }

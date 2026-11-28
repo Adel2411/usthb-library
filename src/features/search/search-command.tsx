@@ -7,6 +7,8 @@ import { switchLocalePath } from "@/features/locale/locale-switcher";
 import { format } from "@/i18n/format";
 import { useI18n } from "@/i18n/i18n-provider";
 import { cn } from "@/lib/cn";
+import { useStoredValue } from "@/lib/storage";
+import { myTrack, recordRecent } from "@/features/personal/stores";
 import { orderedGroups, type Hit } from "./engine";
 import { useSearch } from "./use-search";
 
@@ -31,7 +33,8 @@ export function SearchCommand({ query, onQueryChange, onDone, autoFocus, showCom
   const t = messages.search;
   const router = useRouter();
   const pathname = usePathname();
-  const { status, results } = useSearch(locale, query);
+  const saved = useStoredValue(myTrack);
+  const { status, results } = useSearch(locale, query, saved ? [saved.track] : undefined);
   const hasQuery = query.trim().length > 0;
   const total = results.module.length + results.track.length + results.resource.length;
 
@@ -41,6 +44,7 @@ export function SearchCommand({ query, onQueryChange, onDone, autoFocus, showCom
   };
   const select = (hit: Hit) => {
     if (hit.kind === "resource") {
+      recordRecent(hit.id.slice(2)); // "r:res_…" → "res_…"
       window.open(hit.href, "_blank", "noopener,noreferrer");
       onDone?.();
     } else go(hit.href);
