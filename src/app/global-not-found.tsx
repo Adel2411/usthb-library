@@ -8,6 +8,11 @@ import en from "@/i18n/dictionaries/en.json";
 import "./globals.css";
 import { contentSecurityPolicy } from "@/config/csp";
 
+// Legacy prefix from the github.io address. Old bookmarks, shared links and cached pages may still point
+// to /usthb-library/...; on the custom domain, forward them to the same page without the prefix.
+const LEGACY_BASE_PATH = "/usthb-library";
+const legacyRedirect = `(function(){var b=${JSON.stringify(LEGACY_BASE_PATH)},p=location.pathname;if(${JSON.stringify(basePath)}!==b&&(p===b||p.indexOf(b+"/")===0))location.replace((p.slice(b.length)||"/")+location.search+location.hash)})()`;
+
 export const metadata: Metadata = { title: "404 · USTHB Library", robots: { index: false } };
 
 /** Served for any unmatched URL (out/404.html on GitHub Pages). Bilingual: no locale is known here. */
@@ -16,6 +21,7 @@ export default function GlobalNotFound() {
     <html lang="en" data-theme="dark" className={`${fontVariables} antialiased`} suppressHydrationWarning>
       <head>
         {contentSecurityPolicy && <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />}
+        <InlineScript html={legacyRedirect} />
         <InlineScript html={themeScript} />
       </head>
       <body>
