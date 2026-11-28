@@ -237,5 +237,11 @@
     "offlineTitle": "Page non disponible hors ligne",
     "offlineBody": "Cette page n'a pas encore été enregistrée sur ton appareil. Reconnecte-toi, ou ouvre tes favoris et ton parcours.",
     "offlineLoading": "Chargement depuis l'appareil…"
+  },
+  "error": {
+    "title": "Quelque chose s'est mal passé",
+    "body": "La page n'a pas pu s'afficher. Réessaie ; si le problème continue, signale-le.",
+    "retry": "Réessayer",
+    "report": "Signaler sur GitHub"
   }
 }

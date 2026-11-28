@@ -9,6 +9,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { I18nProvider } from "@/i18n/i18n-provider";
 import { fontVariables } from "../fonts";
 import "../globals.css";
+import { contentSecurityPolicy } from "@/config/csp";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
@@ -39,15 +40,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getDictionary(locale);
-  const { nav, theme, locale: localeMessages, resource, catalog, search, myTrack, favorites, recents, programs, notice, semester, collection, pwa, empty } = t;
+  const { nav, theme, locale: localeMessages, resource, catalog, search, myTrack, favorites, recents, programs, notice, semester, collection, pwa, empty, error } = t;
 
   return (
     <html lang={localeMeta[locale].htmlLang} dir={localeMeta[locale].dir} data-theme="dark" className={`${fontVariables} antialiased`} suppressHydrationWarning>
       <head>
+        {contentSecurityPolicy && <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />}
         <InlineScript html={themeScript} />
       </head>
       <body>
-        <I18nProvider locale={locale} messages={{ nav, theme, locale: localeMessages, resource, catalog, search, myTrack, favorites, recents, programs, notice, semester, collection, pwa, empty }}>
+        <I18nProvider locale={locale} messages={{ nav, theme, locale: localeMessages, resource, catalog, search, myTrack, favorites, recents, programs, notice, semester, collection, pwa, empty, error }}>
           <AppShell locale={locale} t={t}>
             {children}
           </AppShell>

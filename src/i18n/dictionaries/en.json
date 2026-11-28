@@ -237,5 +237,11 @@
     "offlineTitle": "Page not available offline",
     "offlineBody": "This page isn't saved on your device yet. Reconnect, or open your favorites and your track.",
     "offlineLoading": "Loading from your device…"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "This page couldn't be displayed. Try again; if it keeps happening, report it.",
+    "retry": "Try again",
+    "report": "Report on GitHub"
   }
 }

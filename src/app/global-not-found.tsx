@@ -6,6 +6,7 @@ import { fontVariables } from "./fonts";
 import fr from "@/i18n/dictionaries/fr.json";
 import en from "@/i18n/dictionaries/en.json";
 import "./globals.css";
+import { contentSecurityPolicy } from "@/config/csp";
 
 export const metadata: Metadata = { title: "404 · USTHB Library", robots: { index: false } };
 
@@ -14,6 +15,7 @@ export default function GlobalNotFound() {
   return (
     <html lang="fr" data-theme="dark" className={`${fontVariables} antialiased`} suppressHydrationWarning>
       <head>
+        {contentSecurityPolicy && <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />}
         <InlineScript html={themeScript} />
       </head>
       <body>

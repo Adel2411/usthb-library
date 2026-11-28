@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 // Service worker (Serwist). Built after `next build` by scripts/build-sw.ts. docs/07-pwa-offline.md.
-import { ExpirationPlugin, NetworkFirst, Serwist, StaleWhileRevalidate, type PrecacheEntry } from "serwist";
+import { CacheFirst, ExpirationPlugin, NetworkFirst, Serwist, StaleWhileRevalidate, type PrecacheEntry } from "serwist";
 
 declare const self: ServiceWorkerGlobalScope & { __SW_MANIFEST: (PrecacheEntry | string)[] };
 declare const BASE_PATH: string; // injected by esbuild `define`
@@ -16,6 +16,11 @@ const serwist = new Serwist({
   clientsClaim: true,
   navigationPreload: true,
   runtimeCaching: [
+    {
+      // Hashed build assets not in the precache (other routes' chunks): immutable, cache on first use.
+      matcher: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith(`${BASE_PATH}/_next/static/`),
+      handler: new CacheFirst({ cacheName: "static", plugins: [new ExpirationPlugin({ maxEntries: 200, maxAgeSeconds: 365 * DAY })] }),
+    },
     {
       // HTML pages: fresh when online, cached copy when offline.
       matcher: ({ request }) => request.mode === "navigate",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/config/site";
 import { fontVariables } from "../fonts";
 import "../globals.css";
+import { contentSecurityPolicy } from "@/config/csp";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
 export default function RootRedirectLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" data-theme="dark" className={`${fontVariables} antialiased`}>
+      <head>
+        {contentSecurityPolicy && <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />}
+      </head>
       <body>{children}</body>
     </html>
   );

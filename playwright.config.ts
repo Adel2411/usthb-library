@@ -18,6 +18,13 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "phone", use: { ...devices["Pixel 7"] } },
+    // Release QA on Safari's engine: PW_ALL_BROWSERS=1 pnpm e2e (needs `playwright install webkit`).
+    ...(process.env.PW_ALL_BROWSERS
+      ? [
+          { name: "iphone", use: { ...devices["iPhone 15"] } },
+          { name: "safari", use: { ...devices["Desktop Safari"] } },
+        ]
+      : []),
   ],
   webServer: {
     command: "node scripts/preview.ts",
