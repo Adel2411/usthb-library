@@ -25,7 +25,14 @@ export function MyTrackHome() {
 
   const card = "flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 shadow-inset";
   if (failed) return <section className={card}><p className="text-sm text-danger">{t.error}</p></section>;
-  if (!catalog) return <section aria-busy="true" className={`${card} min-h-40`}><p className="text-sm text-fg-subtle">{t.loading}</p></section>;
+  // Reserve the final height while the catalog loads (no layout shift): picker card, or the modules grid.
+  if (!catalog) {
+    return (
+      <section aria-busy="true" className={`${card} ${saved ? "min-h-[34rem] md:min-h-[26rem]" : "min-h-[24.5rem] md:min-h-[13.625rem]"}`}>
+        <p className="text-sm text-fg-subtle">{t.loading}</p>
+      </section>
+    );
+  }
 
   const track = saved ? catalog.tracks.find((tr) => tr.id === saved.track) : undefined;
   const year = track?.y.find((y) => y.id === saved?.year);

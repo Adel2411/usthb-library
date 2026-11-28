@@ -1,8 +1,11 @@
 // Typed, versioned localStorage values shared across components and tabs. Spec: docs/03-architecture.md §6.
 import { useSyncExternalStore } from "react";
-import type { z } from "zod";
+import { z } from "zod";
 
 import { storageKey } from "./storage-key";
+
+// Zod 4 probes `new Function` for its JIT; our CSP forbids eval. All client-side parsing goes through here.
+z.config({ jitless: true });
 
 export { storageKey };
 
