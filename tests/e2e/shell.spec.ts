@@ -33,14 +33,15 @@ test.describe("app shell", () => {
     expect(await page.evaluate(() => (window as unknown as { themeAtParse: string | undefined }).themeAtParse)).toBe("light");
   });
 
-  test("phone drawer opens, traps focus and closes with Escape", async ({ page, isMobile }) => {
+  test("phone tab bar reaches every top-level page", async ({ page, isMobile }) => {
     test.skip(!isMobile, "phone only");
     await page.goto("fr/");
-    await page.getByRole("button", { name: "Ouvrir le menu" }).click();
-    const drawer = page.getByRole("dialog");
-    await expect(drawer.getByRole("link", { name: "Favoris" })).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(drawer).toBeHidden();
+    const tabs = page.getByRole("navigation", { name: "Navigation principale" });
+    for (const [name, path] of [["Parcourir", "/fr/browse/"], ["Favoris", "/fr/favorites/"], ["Réglages", "/fr/settings/"], ["Accueil", "/fr/"]] as const) {
+      await tabs.getByRole("link", { name }).click();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(tabs.getByRole("link", { name })).toHaveAttribute("aria-current", "page");
+    }
   });
 
   for (const theme of ["dark", "light"] as const) {

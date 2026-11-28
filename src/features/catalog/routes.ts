@@ -8,4 +8,6 @@ export const routes = {
   trackYear: (locale: Locale, faculty: string, track: string, year: string) => `/${locale}/${faculty}/${track}/${year}/`,
   module: (locale: Locale, faculty: string, module: string) => `/${locale}/${faculty}/m/${module}/`,
   contribute: (locale: Locale) => `/${locale}/contribute/`,
+  browse: (locale: Locale, year?: string) => `/${locale}/browse/${year ? `#${year}` : ""}`,
+  about: (locale: Locale) => `/${locale}/about/`,
 } as const;

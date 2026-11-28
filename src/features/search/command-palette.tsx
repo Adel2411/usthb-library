@@ -23,8 +23,8 @@ const usePaletteOpen = () => useSyncExternalStore(subscribe, () => paletteOpen, 
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
-/** Button that opens the palette: full field in the sidebar, icon in the phone top bar. */
-export function SearchTrigger({ variant }: { variant: "sidebar" | "icon" }) {
+/** Header button that opens the palette: icon on phones, field look-alike from tablet up. */
+export function SearchTrigger() {
   const { messages } = useI18n();
   const t = messages.search;
   return (
@@ -34,18 +34,13 @@ export function SearchTrigger({ variant }: { variant: "sidebar" | "icon" }) {
       aria-haspopup="dialog"
       onClick={() => setPaletteOpen(true)}
       className={cn(
-        variant === "sidebar"
-          ? "flex h-9 w-full items-center gap-2 rounded-md border border-line bg-surface px-2.5 text-sm text-fg-muted hover:border-line-strong hover:text-fg"
-          : "flex size-11 items-center justify-center rounded-md text-fg-muted hover:bg-surface-2 hover:text-fg",
+        // Phones: icon only. Tablet and up: a search field look-alike with the shortcut hint.
+        "flex size-11 items-center justify-center gap-2 rounded-md text-fg-muted hover:text-fg md:h-10 md:w-56 md:justify-start md:border md:border-line md:bg-surface md:px-3 md:text-sm md:hover:border-line-strong lg:w-64",
       )}
     >
       <Search aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
-      {variant === "sidebar" && (
-        <>
-          <span className="flex-1 text-start">{t.shortPlaceholder}</span>
-          <kbd className="font-mono text-xs">{t.shortcut}</kbd>
-        </>
-      )}
+      <span className="hidden flex-1 text-start md:inline">{t.shortPlaceholder}</span>
+      <kbd className="hidden font-mono text-xs md:inline">{t.shortcut}</kbd>
     </button>
   );
 }

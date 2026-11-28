@@ -147,6 +147,8 @@
 
 @layer base {
   html {
+    /* Fluid scale: 15px on phones, 16px at 1280px, 18px from 2560px. Everything sized in rem grows with it. */
+    font-size: clamp(15px, 14px + 0.156vw, 18px);
     background: var(--bg);
     color: var(--fg);
     -webkit-tap-highlight-color: transparent;
