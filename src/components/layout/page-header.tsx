@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, ExternalButton } from "@/components/ui/button";
 
 export type Crumb = { label: string; href?: string };
 
@@ -11,7 +11,8 @@ export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }:
   /** Path to the current page; the last item is the current page. */
   crumbs: Crumb[];
   breadcrumbLabel: string;
-  action: { href: string; label: string };
+  /** `external`: the prefilled Google Form (opens in a new tab). */
+  action: { href: string; label: string; external?: boolean };
   /** Page heading (h1). Omit when the page renders its own h1 (home hero). */
   title?: React.ReactNode;
   children?: React.ReactNode;
@@ -36,7 +37,11 @@ export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }:
             })}
           </ol>
         </nav>
-        <ButtonLink href={action.href} size="sm" className="shrink-0">{action.label}</ButtonLink>
+        {action.external ? (
+          <ExternalButton href={action.href} size="sm" className="shrink-0">{action.label}</ExternalButton>
+        ) : (
+          <ButtonLink href={action.href} size="sm" className="shrink-0">{action.label}</ButtonLink>
+        )}
       </div>
       {(title || children) && (
         <div className="flex flex-col gap-2">

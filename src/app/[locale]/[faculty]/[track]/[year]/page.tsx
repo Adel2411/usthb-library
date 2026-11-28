@@ -9,6 +9,7 @@ import { pageMetadata } from "@/features/catalog/metadata";
 import { ModuleGrid } from "@/features/catalog/module-grid";
 import { routes } from "@/features/catalog/routes";
 import { SetMyTrackButton } from "@/features/personal/set-my-track-button";
+import { trackYearContribute } from "@/features/contribute/contribute-action";
 import { format, pick } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -53,7 +54,7 @@ export default async function TrackYearPage({ params }: PageProps<"/[locale]/[fa
     <>
       <PageHeader
         title={<><span className="font-mono">{label}</span> · {pick(track.name, locale)}</>}
-        action={{ href: routes.contribute(locale), label: t.cta.action }}
+        action={{ ...trackYearContribute(locale, track, view.year.id), label: t.cta.action }}
         breadcrumbLabel={t.nav.breadcrumb}
         crumbs={[
           { label: pick(getFaculty(faculty).name, locale), href: routes.faculty(locale, faculty) },

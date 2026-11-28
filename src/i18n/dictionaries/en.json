@@ -73,7 +73,10 @@
       "projets": "Projects",
       "livres": "Books",
       "autre": "Other"
-    }
+    },
+    "report": "Report a problem",
+    "copyLink": "Copy link",
+    "copied": "Link copied"
   },
   "collection": {
     "wholeYear": "All of {year}",
@@ -172,5 +175,53 @@
   "recents": {
     "title": "Recently opened",
     "clear": "Clear"
+  },
+  "contribute": {
+    "title": "Contribute",
+    "intro": "USTHB Library lives on the Drives students share. Adding a resource takes a minute, no account needed.",
+    "stepsTitle": "How it works",
+    "steps": [
+      "Open the form (from a module page it's already prefilled).",
+      "Paste the Google Drive link, give it a title and tick the content (lectures, tutorials, exams…).",
+      "A moderator checks the link within 48 hours, then it shows up here with your credit if you want."
+    ],
+    "sharingTitle": "Link sharing",
+    "sharing": "In Google Drive: Share → General access → “Anyone with the link” → Viewer. Otherwise nobody can open it.",
+    "rulesTitle": "Share / avoid",
+    "do": [
+      "Lectures, tutorials, labs, exams and solutions",
+      "Summaries and revision sheets",
+      "Projects and mini-projects"
+    ],
+    "dont": [
+      "Paid books or protected content",
+      "Personal data (names, phone numbers, grades)",
+      "Links other than Google Drive"
+    ],
+    "open": "Open the form",
+    "notReady": "The contribution form is coming online soon.",
+    "reportTitle": "Report a link",
+    "report": "A link is dead, private or on the wrong module? Use “⋯ → Report a problem” on the resource. A moderator removes or fixes it.",
+    "moderationTitle": "Moderation",
+    "moderation": "Every link is checked by a person before it's published. The site updates itself several times a day."
+  },
+  "about": {
+    "title": "About",
+    "intro": "USTHB Library is a free, installable, offline-ready catalog of resources shared by USTHB students, starting with the Faculty of Computer Science.",
+    "howTitle": "How it works",
+    "how": [
+      "Every resource is a Google Drive link: no files are hosted here.",
+      "Students suggest links through a form; moderators approve them.",
+      "The site is a set of static pages: no account, no server, no ads."
+    ],
+    "privacyTitle": "Privacy",
+    "privacy": "No trackers, no cookies. Your favorites, track and history stay on your device.",
+    "officialTitle": "Official links",
+    "takedownTitle": "Content removal",
+    "takedown": "Are you the author of some content and want it removed? Open a GitHub issue: it will be removed quickly.",
+    "takedownLink": "Open an issue",
+    "sourceTitle": "Source code",
+    "source": "The project is open source on GitHub.",
+    "disclaimer": "Independent student project, not officially affiliated with USTHB."
   }
 }

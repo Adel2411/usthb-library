@@ -11,6 +11,7 @@ import { pick, plural } from "@/i18n/format";
 import { useI18n } from "@/i18n/i18n-provider";
 import type { Catalog } from "@/lib/content/catalog";
 import { useStoredValue } from "@/lib/storage";
+import { ResourceActions } from "@/features/contribute/resource-actions";
 import { FavoriteButton } from "./favorite-button";
 import { favorites, recents } from "./stores";
 
@@ -20,7 +21,7 @@ function ResourceItem({ catalog, r }: { catalog: Catalog; r: CatalogResource }) 
   const { messages } = useI18n();
   const moduleId = r.t.startsWith("module:") ? r.t.slice(7) : undefined;
   const mod = moduleId ? catalog.modules[moduleId] : undefined;
-  const actions = <FavoriteButton kind="resources" id={r.id} label={r.ti} />;
+  const actions = <><FavoriteButton kind="resources" id={r.id} label={r.ti} /><ResourceActions resourceId={r.id} url={r.u} title={r.ti} /></>;
   if (!mod) {
     return (
       <CollectionCard resourceId={r.id} title={r.ti} scope={messages.collection.wholeTrack} url={r.u} academicYear={r.ay} openLabel={messages.resource.open} newTabLabel={messages.resource.opensInNewTab} action={actions} />

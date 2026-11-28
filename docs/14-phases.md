@@ -1,6 +1,6 @@
 # 14 — Implementation phases (scaffold → production MVP)
 
-Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. Phase 3 done (2026-11-28): home, faculty, track, track-year and module pages (955 HTML files), filters, SEO. Phase 4 done (2026-11-28): MiniSearch index per locale (~30 KB gzip), hero search, ⌘K palette, golden-query tests. Phase 5 done (2026-11-28): my track (home + search boost), favorites, recents — `src/features/personal/`. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
+Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. Phase 3 done (2026-11-28): home, faculty, track, track-year and module pages (955 HTML files), filters, SEO. Phase 4 done (2026-11-28): MiniSearch index per locale (~30 KB gzip), hero search, ⌘K palette, golden-query tests. Phase 5 done (2026-11-28): my track (home + search boost), favorites, recents — `src/features/personal/`. Phase 6 code done (2026-11-28): prefilled form links (fallback to Contribute page until B2), report menu, Contribute/About pages, sync script + workflow; end-to-end dry runs wait for B2. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
 
 ## Principles of the plan
 
@@ -189,7 +189,7 @@ Exit checklist:
 
 - [ ] End-to-end dry run: submit a test link through Form A → approve in the Sheet → run the workflow → link visible on the live module page
 - [ ] Report a link through Form B → archive in the Sheet → sync → link gone
-- [ ] Sync job summary lists rejected rows with reasons; a broken CSV URL does not wipe the catalog
+- [x] Sync job summary lists rejected rows with reasons; a broken CSV URL does not wipe the catalog
 
 Track B continues: **B3** — recruit and onboard moderators. **B4** — collect seed drives (target: at least one resource for the top 30 modules) and submit them through the form.
 

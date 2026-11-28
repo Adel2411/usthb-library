@@ -1,0 +1,63 @@
+// pnpm sync:resources — pull approved rows from the published Google Sheet CSV into content/resources/<faculty>.json.
+// Env: RESOURCES_CSV_URL. Writes a Markdown summary to $GITHUB_STEP_SUMMARY when present.
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseCsvObjects } from "../src/lib/csv.ts";
+import { loadContent } from "../src/lib/content/load.ts";
+import { rowsToResources } from "../src/lib/content/sync.ts";
+import { ResourceFile } from "../src/lib/content/schemas.ts";
+
+const FACULTY = "informatique";
+const url = process.env.RESOURCES_CSV_URL;
+const summary = (md: string) => (process.env.GITHUB_STEP_SUMMARY ? appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md}\n`) : console.log(md));
+
+if (!url) {
+  summary("⏭️ `RESOURCES_CSV_URL` is not set yet (track B2): nothing to sync.");
+  process.exit(0);
+}
+
+async function fetchCsv(target: string): Promise<string> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(target, { signal: AbortSignal.timeout(30_000), redirect: "follow" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const type = res.headers.get("content-type") ?? "";
+      if (!type.includes("csv") && !type.includes("text/plain")) throw new Error(`unexpected content-type "${type}" (is the tab published as CSV?)`);
+      return await res.text();
+    } catch (error) {
+      lastError = error;
+      await new Promise((r) => setTimeout(r, attempt * 2000));
+    }
+  }
+  throw lastError;
+}
+
+const file = join(process.cwd(), "content", "resources", `${FACULTY}.json`);
+const previous = ResourceFile.parse(JSON.parse(readFileSync(file, "utf8")));
+const faculty = loadContent().byFaculty.get(FACULTY);
+if (!faculty) throw new Error(`faculty ${FACULTY} not found`);
+
+const rows = parseCsvObjects(await fetchCsv(url));
+// Guard: a broken/unpublished sheet must never wipe the catalog.
+if (rows.length === 0 && previous.count > 20) {
+  summary(`🛑 The sheet returned 0 rows while ${previous.count} resources are published. Aborting without changes.`);
+  process.exit(1);
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const { resources, rejected } = rowsToResources(rows, faculty, today);
+
+const before = new Set(previous.resources.map((r) => r.id));
+const after = new Set(resources.map((r) => r.id));
+const added = resources.filter((r) => !before.has(r.id)).length;
+const removed = previous.resources.filter((r) => !after.has(r.id)).length;
+const changed = JSON.stringify(previous.resources) !== JSON.stringify(resources);
+
+if (changed) {
+  const next: ResourceFile = { generated: true, faculty: FACULTY, syncedAt: new Date().toISOString(), count: resources.length, resources };
+  writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);
+}
+
+summary(`## Resource sync — ${FACULTY}\n\n| | |\n|---|---|\n| Rows read | ${rows.length} |\n| Published | ${resources.length} |\n| Added | ${added} |\n| Removed | ${removed} |\n| Rejected | ${rejected.length} |\n| File changed | ${changed ? "yes" : "no"} |`);
+if (rejected.length) summary(`\n### Rejected rows (fix them in the Sheet)\n\n${rejected.map((r) => `- Row ${r.row}: ${r.reason}`).join("\n")}`);

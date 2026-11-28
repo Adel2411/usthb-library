@@ -73,7 +73,10 @@
       "projets": "Projets",
       "livres": "Livres",
       "autre": "Autre"
-    }
+    },
+    "report": "Signaler un problème",
+    "copyLink": "Copier le lien",
+    "copied": "Lien copié"
   },
   "collection": {
     "wholeYear": "Toute la {year}",
@@ -172,5 +175,53 @@
   "recents": {
     "title": "Récemment ouverts",
     "clear": "Effacer"
+  },
+  "contribute": {
+    "title": "Contribuer",
+    "intro": "USTHB Library vit grâce aux Drives que les étudiants partagent. Ajouter une ressource prend une minute, sans compte.",
+    "stepsTitle": "Comment ça marche",
+    "steps": [
+      "Ouvre le formulaire (depuis la page d'un module, il est déjà prérempli).",
+      "Colle le lien Google Drive, donne un titre et coche le contenu (cours, TD, examens…).",
+      "Un modérateur vérifie le lien sous 48 h, puis il apparaît ici avec ton crédit si tu le souhaites."
+    ],
+    "sharingTitle": "Partage du lien",
+    "sharing": "Dans Google Drive : Partager → Accès général → « Tous les utilisateurs disposant du lien » → Lecteur. Sinon, personne ne pourra l'ouvrir.",
+    "rulesTitle": "À partager / à éviter",
+    "do": [
+      "Cours, TD, TP, examens et corrigés",
+      "Résumés et fiches de révision",
+      "Projets et mini-projets"
+    ],
+    "dont": [
+      "Livres payants ou contenus protégés",
+      "Données personnelles (noms, numéros, notes)",
+      "Liens autres que Google Drive"
+    ],
+    "open": "Ouvrir le formulaire",
+    "notReady": "Le formulaire de contribution sera bientôt en ligne.",
+    "reportTitle": "Signaler un lien",
+    "report": "Un lien est mort, privé ou sur le mauvais module ? Utilise « ⋯ → Signaler un problème » sur la ressource. Un modérateur la retire ou la corrige.",
+    "moderationTitle": "Modération",
+    "moderation": "Chaque lien est vérifié par un humain avant publication. Le site se met à jour automatiquement plusieurs fois par jour."
+  },
+  "about": {
+    "title": "À propos",
+    "intro": "USTHB Library est un catalogue gratuit, installable et utilisable hors ligne des ressources partagées par les étudiants de l'USTHB, en commençant par la Faculté d'Informatique.",
+    "howTitle": "Comment ça marche",
+    "how": [
+      "Chaque ressource est un lien Google Drive : aucun fichier n'est hébergé ici.",
+      "Les étudiants proposent des liens via un formulaire ; des modérateurs les valident.",
+      "Le site est un ensemble de pages statiques : pas de compte, pas de serveur, pas de publicité."
+    ],
+    "privacyTitle": "Vie privée",
+    "privacy": "Aucun traceur, aucun cookie. Tes favoris, ton parcours et ton historique restent sur ton appareil.",
+    "officialTitle": "Liens officiels",
+    "takedownTitle": "Retrait de contenu",
+    "takedown": "Tu es l'auteur d'un contenu et souhaites son retrait ? Ouvre un ticket sur GitHub : il sera retiré rapidement.",
+    "takedownLink": "Ouvrir un ticket",
+    "sourceTitle": "Code source",
+    "source": "Le projet est open source sur GitHub.",
+    "disclaimer": "Projet étudiant indépendant, non affilié officiellement à l'USTHB."
   }
 }

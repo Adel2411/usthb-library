@@ -154,12 +154,23 @@ Moderators handle each report:
 4. If it is temporarily unclear: set `status` = `reported`. The site shows a warning.
 5. Mark the report row done (add a `handled` column).
 
+## 4b. Implementation status
+
+Code side is done (Phase 6). What remains is track B2, done by a maintainer in Google:
+
+1. Create Form A and Form B with the fields above. **Copy the option labels from `/data/form-options.txt`** on the deployed site (track, year, semester, scope, content, language) — prefilled links and the sync script depend on those exact strings.
+2. Put the form URLs and `entry.N` IDs into `src/config/forms.ts` (until then, every "Ajouter une ressource" button and "Signaler" link falls back to the Contribute page).
+3. Build the Sheet tabs. The `Published` tab must expose these **header names** (any order): `status, url, title, title_final, module_id, collection_track, collection_year, collection_semester, types, types_final, academic_year, languages, contributor, approved_at`.
+4. Publish the `Published` tab as CSV and set the repository variable `RESOURCES_CSV_URL`. The sync workflow skips cleanly until it exists.
+
+Code map: `src/config/forms.ts` (IDs + option labels), `src/lib/forms.ts` (prefill URLs), `src/lib/csv.ts` (CSV parser, no dependency), `src/lib/content/sync.ts` (row → resource rules), `scripts/sync-resources.ts`, `.github/workflows/sync-resources.yml`.
+
 ## 5. Sync script (`scripts/sync-resources.ts`)
 
 Algorithm:
 
 1. `fetch(RESOURCES_CSV_URL)` with a 30-second timeout and 3 retries with backoff. Abort without changing anything if the response is not CSV or has 0 data rows while the current JSON has more than 20 resources. This guards against a broken or unpublished sheet wiping the catalog.
-2. Parse with `papaparse` (`header: true`, `skipEmptyLines: true`).
+2. Parse with the built-in RFC 4180 parser (`src/lib/csv.ts`), header row → object keys.
 3. Map each row to a candidate:
    - `url` → `normalizeDriveUrl()` (see [04-data-model.md](04-data-model.md) §5). Reject on failure.
    - target: `module_id` → `{kind:"module"}`, else `collection_*` → `{kind:"collection"}`, else reject.

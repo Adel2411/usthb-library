@@ -10,6 +10,8 @@ import { trackLabel, trackYearLabel } from "@/features/catalog/labels";
 import { pageMetadata } from "@/features/catalog/metadata";
 import { ResourceList } from "@/features/catalog/resource-list";
 import { FavoriteButton } from "@/features/personal/favorite-button";
+import { moduleContribute } from "@/features/contribute/contribute-action";
+import { ExternalButton } from "@/components/ui/button";
 import { routes } from "@/features/catalog/routes";
 import { format, pick } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
@@ -51,6 +53,12 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
   const slots = slotLabels(faculty, moduleId);
   const primary = slots[0];
   const resources = getModuleResources(faculty, moduleId);
+  const contribute = moduleContribute(locale, mod, primary ? { track: primary.track, yearId: primary.slot.yearId, semesterId: primary.slot.semesterId } : undefined);
+  const addButton = contribute.external ? (
+    <ExternalButton href={contribute.href} variant="primary" size="sm">{t.cta.action}</ExternalButton>
+  ) : (
+    <ButtonLink href={contribute.href} variant="primary" size="sm">{t.cta.action}</ButtonLink>
+  );
   const yearDrives = primary ? (getTrackYear(faculty, primary.track.id, primary.slot.yearId)?.collections ?? []) : [];
 
   return (
@@ -76,7 +84,7 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
             : []),
           { label: mod.code },
         ]}
-        action={{ href: routes.contribute(locale), label: t.cta.action }}
+        action={{ ...contribute, label: t.cta.action }}
       >
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-subtle">
           {primary && <span>{primary.label}</span>}
@@ -100,7 +108,7 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
         <EmptyState
           title={t.empty.moduleTitle}
           body={t.empty.moduleBody}
-          action={<ButtonLink href={routes.contribute(locale)} variant="primary" size="sm">{t.cta.action}</ButtonLink>}
+          action={addButton}
         />
       ) : (
         <ResourceList

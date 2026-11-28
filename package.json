@@ -13,7 +13,8 @@
     "e2e": "playwright test",
     "validate": "node scripts/validate-content.ts",
     "test:coverage": "vitest run --coverage",
-    "dev:fixtures": "USE_FIXTURES=1 next dev"
+    "dev:fixtures": "USE_FIXTURES=1 next dev",
+    "sync:resources": "node scripts/sync-resources.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
