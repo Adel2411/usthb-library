@@ -5,7 +5,7 @@ departments:
   - { id: diasd, code: DIASD, name: { fr: Département d'Intelligence Artificielle et Sciences des Données, en: Department of Artificial Intelligence and Data Science } }
 programs:
   - id: licence
-    name: { fr: Licence, en: Bachelor (Licence) }
+    name: { fr: Licence, en: Licence }
     description: { fr: "3 ans (L1–L3), système LMD.", en: "3 years (L1–L3), LMD system." }
     trackOrder: [licence-l1, licence-acad, licence-isil, licence-sigl, licence-gtr]
   - id: ingenieur

@@ -24,7 +24,7 @@ export function AppShell({ locale, t, children }: { locale: Locale; t: Dictionar
       </a>
 
       <header className="sticky top-0 z-30 border-b border-line bg-overlay backdrop-blur-md">
-        <div className="mx-auto flex h-14 w-full max-w-[75rem] items-center gap-2 px-4 md:h-16 md:gap-4 md:px-6">
+        <div className="mx-auto flex h-14 w-full max-w-[80rem] items-center gap-2 px-4 md:h-16 md:gap-4 md:px-6">
           <Logo href={`${base}/`} label="USTHB Library" />
           <nav aria-label={t.nav.main} className="hidden items-center gap-1 md:flex">
             <TopNavLink href={`${base}/browse/`}>{t.nav.browse}</TopNavLink>
@@ -40,7 +40,7 @@ export function AppShell({ locale, t, children }: { locale: Locale; t: Dictionar
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-[75rem] flex-1 flex-col gap-10 px-4 pt-6 pb-24 md:px-6 md:pt-10 md:pb-0">
+      <div className="mx-auto flex w-full max-w-[80rem] flex-1 flex-col gap-10 px-4 pt-6 pb-24 md:px-6 md:pt-10 md:pb-0">
         <main id="main" tabIndex={-1} className="flex flex-col gap-10 outline-none md:gap-12">
           {children}
         </main>

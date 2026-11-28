@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { ButtonLink, ExternalButton } from "@/components/ui/button";
 
@@ -24,11 +25,18 @@ export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }:
           <ol className="flex min-w-0 items-center gap-1.5 text-lg text-fg-muted">
             {crumbs.map((c, i) => {
               const last = i === crumbs.length - 1;
+              const parent = i === crumbs.length - 2;
+              // Phones: only the parent, as a back link (the page h1 already names the current page).
+              // A single crumb (top-level page) stays visible everywhere.
+              const phone = crumbs.length === 1 ? "" : parent ? "" : "max-md:hidden";
               return (
-                <li key={`${c.label}-${i}`} className={`flex min-w-0 items-center gap-1.5 ${last ? "" : "max-md:hidden"}`}>
-                  {i > 0 && <span aria-hidden className="text-fg-subtle">/</span>}
+                <li key={`${c.label}-${i}`} className={`flex min-w-0 items-center gap-1.5 ${phone}`}>
+                  {i > 0 && <span aria-hidden className={`text-fg-subtle ${parent ? "max-md:hidden" : ""}`}>/</span>}
                   {c.href && !last ? (
-                    <Link href={c.href} className="truncate hover:text-fg">{c.label}</Link>
+                    <Link href={c.href} className="flex min-w-0 items-center gap-1 hover:text-fg">
+                      {parent && <ChevronLeft aria-hidden className="size-5 shrink-0 md:hidden rtl:-scale-x-100" strokeWidth={1.75} />}
+                      <span className="truncate">{c.label}</span>
+                    </Link>
                   ) : (
                     <span aria-current={last ? "page" : undefined} className={`truncate ${last ? "text-fg" : ""}`}>{c.label}</span>
                   )}

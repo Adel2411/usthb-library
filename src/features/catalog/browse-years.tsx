@@ -17,7 +17,7 @@ export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyI
 
   return (
     <div className="flex flex-col gap-12">
-      <nav aria-label={t.browse.cycles} className="sticky top-14 z-20 -mx-4 flex gap-2 overflow-x-auto bg-bg/90 px-4 py-2 backdrop-blur md:top-16 md:mx-0 md:px-0">
+      <nav aria-label={t.browse.cycles} className="sticky top-14 z-20 -mx-4 flex flex-wrap gap-2 bg-bg/90 px-4 py-2 backdrop-blur md:top-16 md:mx-0 md:px-0">
         {faculty.programs.map((p) => (
           <a key={p.id} href={`#${p.id}`} className="flex h-10 shrink-0 items-center rounded-full border border-line px-4 text-sm text-fg-muted hover:border-line-strong hover:text-fg">
             {pick(p.name, locale)}

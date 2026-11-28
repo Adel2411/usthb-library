@@ -62,7 +62,7 @@ function ModuleItem({ catalog, id }: { catalog: Catalog; id: string }) {
   );
 }
 
-const grid = "grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4";
+const grid = "grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5";
 
 /** Home: recently opened resources (hidden when empty). */
 export function HomeRecents() {

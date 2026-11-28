@@ -53,7 +53,7 @@ export function ModuleTile({
       >
         <span
           style={{ "--tile-a": a, "--tile-b": b } as React.CSSProperties}
-          className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border border-line bg-surface bg-[radial-gradient(120%_90%_at_0%_0%,rgb(var(--tile-a)/var(--tile-alpha-a)),transparent_60%),radial-gradient(100%_80%_at_100%_100%,rgb(var(--tile-b)/var(--tile-alpha-b)),transparent_55%)] shadow-inset transition-colors duration-150 group-hover:border-line-strong"
+          className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-lg border border-line bg-surface bg-[radial-gradient(120%_90%_at_0%_0%,rgb(var(--tile-a)/var(--tile-alpha-a)),transparent_60%),radial-gradient(100%_80%_at_100%_100%,rgb(var(--tile-b)/var(--tile-alpha-b)),transparent_55%)] shadow-inset transition-colors duration-150 group-hover:border-line-strong"
         >
           <span className="px-3 text-center font-mono text-xl font-medium tracking-tight break-all text-fg md:text-2xl lg:text-3xl">
             {code}

@@ -5,7 +5,7 @@ export function SemesterSection({ id, title, count, children }: { id: string; ti
         {title}
         {count && <span className="font-mono text-xs text-fg-subtle">{count}</span>}
       </h2>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4">{children}</ul>
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">{children}</ul>
     </section>
   );
 }

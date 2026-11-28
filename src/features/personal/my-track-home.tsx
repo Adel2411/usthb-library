@@ -66,7 +66,7 @@ export function MyTrackHome() {
           <ButtonLink size="sm" variant="ghost" href={`/${locale}/settings/`}>{t.change}</ButtonLink>
         </div>
       </div>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
         {semester?.m.map((id) => {
           const mod = catalog.modules[id];
           if (!mod) return null;
