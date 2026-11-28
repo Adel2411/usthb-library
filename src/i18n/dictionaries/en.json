@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Courses, tutorials, labs and past exams shared by USTHB students, available offline."
+    "description": "Courses, tutorials and past exams for USTHB Computer Science. Free, no account, works offline."
   },
   "nav": {
     "skipToContent": "Skip to content",
@@ -10,9 +10,6 @@
     "contribute": "Contribute",
     "about": "About",
     "browse": "Browse",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "search": "Search",
     "breadcrumb": "Breadcrumb",
     "settings": "Settings"
   },
@@ -22,29 +19,20 @@
     "master": "Master"
   },
   "cta": {
-    "title": "Got a useful Drive?",
-    "body": "Share it in a minute, no account needed.",
     "action": "Add a resource"
   },
   "footer": {
-    "disclaimer": "Independent student project — not officially affiliated with USTHB.",
+    "disclaimer": "Independent student project. Not affiliated with USTHB.",
     "github": "GitHub",
     "contribute": "Contribute",
-    "report": "Report",
     "faculty": "Faculty"
   },
   "home": {
     "title": "Find your courses.",
-    "subtitle": "Resources shared by USTHB students · Computer Science",
-    "soon": "The catalog is coming soon.",
-    "pageSoon": "This page is coming soon.",
-    "browseTitle": "Browse",
-    "browseBody": "Pick your program, specialty and year.",
-    "examples": "Examples:",
-    "contributeTitle": "Got a useful Drive?",
-    "contributeBody": "Share it in a minute. Moderators check it, then it shows up here.",
+    "subtitle": "USTHB Computer Science, shared by students. Free and offline.",
+    "browseBody": "Pick your year, then your specialty.",
     "titleLine2": "Ace your exams.",
-    "yearsLabel": "Or jump to your year"
+    "yearsLabel": "Or pick your year"
   },
   "resource": {
     "open": "Open",
@@ -54,7 +42,6 @@
       "one": "{count} resource",
       "other": "{count} resources"
     },
-    "favorite": "Add to favorites",
     "more": "More actions",
     "types": {
       "cours": "Lectures",
@@ -79,13 +66,13 @@
     "label": "Semester {n}"
   },
   "notice": {
-    "unconfirmed": "Name to be confirmed",
+    "unconfirmed": "Name not confirmed",
     "archived": "Older curriculum",
-    "reported": "Reported — may be unavailable"
+    "reported": "Reported, may be unavailable"
   },
   "empty": {
-    "moduleTitle": "No resources for this module yet",
-    "moduleBody": "Be the first to share a useful Drive."
+    "moduleTitle": "No resources yet",
+    "moduleBody": "Got one? Share the first."
   },
   "notFound": {
     "title": "Page not found",
@@ -108,26 +95,25 @@
     "archivedSection": "Older curriculum",
     "distance": "Distance learning",
     "filters": "Filter resources",
-    "allTypes": "All",
     "allYears": "All years",
     "academicYear": "Academic year",
     "noMatch": "No resources match these filters.",
     "clearFilters": "Clear filters",
-    "trackNeedsHelp": "This track needs contributors.",
+    "trackNeedsHelp": "No resources yet for this year.",
     "moduleDescription": "Lectures, tutorials, labs and exams for {name} ({context}, USTHB), shared by students.",
     "trackDescription": "Modules and resources for {name} at USTHB: lectures, tutorials, labs and exams.",
     "facultyDescription": "All resources of the USTHB {name}, by program, specialty and year.",
-    "communityNote": "Links shared by the community. Report any dead link.",
+    "communityNote": "Links shared by students. Report any dead link.",
     "resources": "Resources"
   },
   "search": {
     "label": "Search a module, track or resource",
-    "placeholder": "Search a module… e.g. THL, Algorithms 2",
+    "placeholder": "Search a module, e.g. THL",
     "shortPlaceholder": "Search…",
     "loading": "Loading search…",
     "error": "Search is unavailable. Try again later.",
     "empty": "No results for “{query}”",
-    "emptyHint": "Try the module code (THL, ALGO2) or browse the programs.",
+    "emptyHint": "Try a module code like THL or ALGO2.",
     "modules": "Modules",
     "tracks": "Tracks",
     "resources": "Resources",
@@ -140,19 +126,16 @@
     "switchLocale": "Français"
   },
   "myTrack": {
-    "title": "What's your track?",
-    "body": "Pick it once: home will open straight on your modules.",
+    "body": "Save your year and specialty. Home will open on your modules.",
     "program": "Program",
     "track": "Specialty",
     "year": "Year",
     "choose": "Choose…",
     "save": "Save",
-    "cancel": "Cancel",
-    "yours": "Your modules — {track}",
+    "yours": "Your modules ({track})",
     "change": "Change",
     "setAsMine": "Set as my track",
     "isMine": "This is my track",
-    "semester": "Semester {n}",
     "loading": "Loading…",
     "error": "Couldn't load the catalog.",
     "settingTitle": "My track",
@@ -160,7 +143,7 @@
   },
   "favorites": {
     "title": "Favorites",
-    "empty": "Tap the star on a module or resource to find it here, even offline.",
+    "empty": "Tap the star on a module or resource to keep it here, even offline.",
     "modules": "Modules",
     "resources": "Resources",
     "add": "Add to favorites",
@@ -168,21 +151,20 @@
     "seeAll": "See all"
   },
   "recents": {
-    "title": "Recently opened",
-    "clear": "Clear"
+    "title": "Recently opened"
   },
   "contribute": {
     "title": "Contribute",
-    "intro": "USTHB Library lives on the Drives students share. Adding a resource takes a minute, no account needed.",
+    "intro": "Share a Google Drive link in one minute. No account needed.",
     "stepsTitle": "How it works",
     "steps": [
-      "Open the form (from a module page it's already prefilled).",
-      "Paste the Google Drive link, give it a title and tick the content (lectures, tutorials, exams…).",
-      "A moderator checks the link within 48 hours, then it shows up here with your credit if you want."
+      "Open the form. From a module page, it's already filled in.",
+      "Paste the Drive link, add a title and tick what it contains.",
+      "A moderator checks it within 48 hours. Then it's live, with your name if you want."
     ],
     "sharingTitle": "Link sharing",
-    "sharing": "In Google Drive: Share → General access → “Anyone with the link” → Viewer. Otherwise nobody can open it.",
-    "rulesTitle": "Share / avoid",
+    "sharing": "In Google Drive, open Share, set General access to “Anyone with the link”, role Viewer.",
+    "rulesTitle": "What to share",
     "do": [
       "Lectures, tutorials, labs, exams and solutions",
       "Summaries and revision sheets",
@@ -194,48 +176,48 @@
       "Links other than Google Drive"
     ],
     "open": "Open the form",
-    "notReady": "The contribution form is coming online soon.",
+    "notReady": "The form opens soon.",
     "reportTitle": "Report a link",
-    "report": "A link is dead, private or on the wrong module? Use “⋯ → Report a problem” on the resource. A moderator removes or fixes it.",
+    "report": "Dead, private or misplaced link? Use ⋯, then “Report a problem”. A moderator fixes it.",
     "moderationTitle": "Moderation",
-    "moderation": "Every link is checked by a person before it's published. The site updates itself several times a day."
+    "moderation": "A person checks every link. The site updates several times a day."
   },
   "about": {
     "title": "About",
-    "intro": "USTHB Library is a free, installable, offline-ready catalog of resources shared by USTHB students, starting with the Faculty of Computer Science.",
+    "intro": "A free, offline-ready catalog of resources shared by USTHB students. Computer Science first.",
     "howTitle": "How it works",
     "how": [
-      "Every resource is a Google Drive link: no files are hosted here.",
-      "Students suggest links through a form; moderators approve them.",
-      "The site is a set of static pages: no account, no server, no ads."
+      "Every resource is a Google Drive link. No files are hosted here.",
+      "Students suggest links through a form, and moderators approve them.",
+      "No account, no server, no ads."
     ],
     "privacyTitle": "Privacy",
-    "privacy": "No trackers, no cookies. Your favorites, track and history stay on your device.",
+    "privacy": "No trackers, no cookies. Your favorites and settings stay on your device.",
     "officialTitle": "Official links",
     "takedownTitle": "Content removal",
-    "takedown": "Are you the author of some content and want it removed? Open a GitHub issue: it will be removed quickly.",
+    "takedown": "Own some content and want it removed? Open a GitHub issue and we'll take it down.",
     "takedownLink": "Open an issue",
     "sourceTitle": "Source code",
     "source": "The project is open source on GitHub.",
-    "disclaimer": "Independent student project, not officially affiliated with USTHB."
+    "disclaimer": "Independent student project. Not affiliated with USTHB."
   },
   "pwa": {
     "updateAvailable": "New version available",
     "reload": "Reload",
     "offline": "Offline",
-    "offlineHint": "You can still browse the catalog. Opening Drive needs a connection.",
+    "offlineHint": "Browsing works. Opening Drive needs a connection.",
     "install": "Install the app",
-    "installBody": "Quick access, even offline.",
+    "installBody": "Faster access, works offline.",
     "iosTitle": "Install on iPhone",
     "iosBody": "Tap Share, then “Add to Home Screen”.",
     "dismiss": "Later",
     "offlineTitle": "Page not available offline",
-    "offlineBody": "This page isn't saved on your device yet. Reconnect, or open your favorites and your track.",
+    "offlineBody": "This page isn't on your device yet. Reconnect, or open your favorites.",
     "offlineLoading": "Loading from your device…"
   },
   "error": {
     "title": "Something went wrong",
-    "body": "This page couldn't be displayed. Try again; if it keeps happening, report it.",
+    "body": "This page didn't load. Try again, or report it if it keeps happening.",
     "retry": "Try again",
     "report": "Report on GitHub"
   },

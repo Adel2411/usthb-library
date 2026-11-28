@@ -99,7 +99,7 @@ export default async function UiGallery({ params }: PageProps<"/[locale]/dev/ui"
       ))}
 
       <section className="flex flex-col">
-        <h2 className="mb-2 text-lg">Resources — THL</h2>
+        <h2 className="mb-2 text-lg">Resources for THL</h2>
         {resources.map((r) => (
           <ResourceRow
             key={r.id}

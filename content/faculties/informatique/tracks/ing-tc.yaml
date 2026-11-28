@@ -2,7 +2,7 @@
 id: ing-tc
 program: ingenieur
 code: TC
-name: { fr: Ingénieur Informatique — tronc commun, en: Computer Engineering — common core }
+name: { fr: "Ingénieur Informatique, tronc commun", en: "Computer Engineering, common core" }
 years:
   - id: ing1
     semesters:

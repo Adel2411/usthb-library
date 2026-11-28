@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test("resource menu offers report and copy link", async ({ page }) => {
   await page.goto("fr/informatique/m/acad-thl/");
-  await page.getByRole("button", { name: "Plus d'actions — Séries de TD" }).click();
+  await page.getByRole("button", { name: "Plus d'actions: Séries de TD" }).click();
   // Forms are not configured yet (track B2): report falls back to the Contribute page.
   await expect(page.getByRole("menuitem", { name: "Signaler un problème" })).toHaveAttribute("href", /\/fr\/contribute\/#report$/);
   await expect(page.getByRole("menuitem", { name: "Copier le lien" })).toBeVisible();

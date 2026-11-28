@@ -49,7 +49,7 @@ export function TrackPicker({ catalog, initial, onDone }: { catalog: Catalog; in
           <select className={select} value={trackId} required onChange={(e) => (setTrackId(e.target.value), setYear(""))}>
             <option value="" disabled>{t.choose}</option>
             {tracks.map((tr) => (
-              <option key={tr.id} value={tr.id}>{`${tr.c} — ${pick(tr.n, locale)}`}</option>
+              <option key={tr.id} value={tr.id}>{`${tr.c}: ${pick(tr.n, locale)}`}</option>
             ))}
           </select>
         </label>

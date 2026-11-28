@@ -40,7 +40,7 @@ export function ResourceRow({ resourceId, title, url, types, academicYear, contr
       </div>
       <div className="flex items-center gap-1 self-end md:self-auto">
         {actions}
-        <ExternalButton href={url} data-resource-id={resourceId} size="md" aria-label={`${openLabel} — ${title} (${newTabLabel})`}>
+        <ExternalButton href={url} data-resource-id={resourceId} size="md" aria-label={`${openLabel}: ${title} (${newTabLabel})`}>
           {openLabel}
           <ArrowUpRight aria-hidden />
         </ExternalButton>

@@ -25,7 +25,7 @@ export function CollectionCard({ resourceId, title, scope, url, academicYear, op
         </p>
       </div>
       {action}
-      <ExternalButton href={url} data-resource-id={resourceId} size="sm" aria-label={`${openLabel} — ${title} (${newTabLabel})`}>
+      <ExternalButton href={url} data-resource-id={resourceId} size="sm" aria-label={`${openLabel}: ${title} (${newTabLabel})`}>
         {openLabel}
         <ArrowUpRight aria-hidden />
       </ExternalButton>

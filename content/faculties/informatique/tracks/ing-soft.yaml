@@ -1,7 +1,7 @@
 id: ing-soft
 program: ingenieur
 code: SOFT
-name: { fr: Ingénieur Informatique — Génie logiciel, en: Computer Engineering — Software Engineering }
+name: { fr: "Ingénieur Informatique, Génie logiciel", en: "Computer Engineering, Software Engineering" }
 department: dsinf
 inherits:
   - { year: ing1, from: ing-tc }

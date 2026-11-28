@@ -14,7 +14,7 @@ export function FavoriteButton({ kind, id, label, className }: { kind: keyof Fav
     <button
       type="button"
       aria-pressed={active}
-      aria-label={`${active ? messages.favorites.remove : messages.favorites.add} — ${label}`}
+      aria-label={`${active ? messages.favorites.remove : messages.favorites.add}: ${label}`}
       title={active ? messages.favorites.remove : messages.favorites.add}
       onClick={() => toggleFavorite(kind, id)}
       className={cn(

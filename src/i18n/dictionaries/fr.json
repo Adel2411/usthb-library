@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Cours, TD, TP et examens partagés par les étudiants de l'USTHB, accessibles hors ligne."
+    "description": "Cours, TD, TP et examens de l'Informatique à l'USTHB. Gratuit, sans compte, hors ligne."
   },
   "nav": {
     "skipToContent": "Aller au contenu",
@@ -10,9 +10,6 @@
     "contribute": "Contribuer",
     "about": "À propos",
     "browse": "Parcourir",
-    "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu",
-    "search": "Rechercher",
     "breadcrumb": "Fil d'Ariane",
     "settings": "Réglages"
   },
@@ -22,29 +19,20 @@
     "master": "Master"
   },
   "cta": {
-    "title": "Tu as un Drive utile ?",
-    "body": "Partage-le en une minute, sans compte.",
     "action": "Ajouter une ressource"
   },
   "footer": {
-    "disclaimer": "Projet étudiant indépendant — non affilié officiellement à l'USTHB.",
+    "disclaimer": "Projet étudiant indépendant. Non affilié à l'USTHB.",
     "github": "GitHub",
     "contribute": "Contribuer",
-    "report": "Signaler",
     "faculty": "Faculté"
   },
   "home": {
     "title": "Trouve tes cours.",
-    "subtitle": "Ressources partagées par les étudiants de l'USTHB · Informatique",
-    "soon": "Le catalogue arrive bientôt.",
-    "pageSoon": "Cette page arrive bientôt.",
-    "browseTitle": "Parcourir",
-    "browseBody": "Choisis ton cycle, ta spécialité et ton année.",
-    "examples": "Exemples :",
-    "contributeTitle": "Tu as un Drive utile ?",
-    "contributeBody": "Partage-le en une minute. Les modérateurs le vérifient, puis il apparaît ici.",
+    "subtitle": "Informatique USTHB, partagé par les étudiants. Gratuit et hors ligne.",
+    "browseBody": "Choisis ton année, puis ta spécialité.",
     "titleLine2": "Réussis tes examens.",
-    "yearsLabel": "Ou va directement à ton année"
+    "yearsLabel": "Ou choisis ton année"
   },
   "resource": {
     "open": "Ouvrir",
@@ -54,7 +42,6 @@
       "one": "{count} ressource",
       "other": "{count} ressources"
     },
-    "favorite": "Ajouter aux favoris",
     "more": "Plus d'actions",
     "types": {
       "cours": "Cours",
@@ -81,11 +68,11 @@
   "notice": {
     "unconfirmed": "Nom à confirmer",
     "archived": "Ancien programme",
-    "reported": "Signalé — peut être indisponible"
+    "reported": "Signalé, peut être indisponible"
   },
   "empty": {
-    "moduleTitle": "Aucune ressource pour ce module",
-    "moduleBody": "Sois le premier à partager un Drive utile."
+    "moduleTitle": "Pas encore de ressources",
+    "moduleBody": "Tu en as une ? Partage la première."
   },
   "notFound": {
     "title": "Page introuvable",
@@ -108,26 +95,25 @@
     "archivedSection": "Ancien programme",
     "distance": "À distance",
     "filters": "Filtrer les ressources",
-    "allTypes": "Tout",
     "allYears": "Toutes les années",
     "academicYear": "Année universitaire",
     "noMatch": "Aucune ressource ne correspond à ces filtres.",
     "clearFilters": "Effacer les filtres",
-    "trackNeedsHelp": "Ce parcours a besoin de contributeurs.",
+    "trackNeedsHelp": "Pas encore de ressources pour cette année.",
     "moduleDescription": "Cours, TD, TP et examens de {name} ({context}, USTHB), partagés par les étudiants.",
     "trackDescription": "Modules et ressources de {name} à l'USTHB : cours, TD, TP et examens.",
     "facultyDescription": "Toutes les ressources de la {name} de l'USTHB, par cycle, spécialité et année.",
-    "communityNote": "Liens partagés par la communauté. Signale tout lien mort.",
+    "communityNote": "Liens partagés par les étudiants. Signale tout lien mort.",
     "resources": "Ressources"
   },
   "search": {
     "label": "Rechercher un module, un parcours ou une ressource",
-    "placeholder": "Rechercher un module… ex : THL, Algorithmique 2",
+    "placeholder": "Cherche un module, ex. THL",
     "shortPlaceholder": "Rechercher…",
     "loading": "Chargement de la recherche…",
     "error": "Recherche indisponible. Réessaie plus tard.",
     "empty": "Aucun résultat pour « {query} »",
-    "emptyHint": "Essaie le code du module (THL, ALGO2) ou parcours les cycles.",
+    "emptyHint": "Essaie un code de module comme THL ou ALGO2.",
     "modules": "Modules",
     "tracks": "Parcours",
     "resources": "Ressources",
@@ -140,19 +126,16 @@
     "switchLocale": "English"
   },
   "myTrack": {
-    "title": "Quel est ton parcours ?",
-    "body": "Choisis-le une fois : l'accueil s'ouvrira directement sur tes modules.",
+    "body": "Enregistre ton année et ta spécialité. L'accueil s'ouvrira sur tes modules.",
     "program": "Cycle",
     "track": "Spécialité",
     "year": "Année",
     "choose": "Choisir…",
     "save": "Enregistrer",
-    "cancel": "Annuler",
-    "yours": "Tes modules — {track}",
+    "yours": "Tes modules ({track})",
     "change": "Changer",
     "setAsMine": "Définir comme mon parcours",
     "isMine": "C'est mon parcours",
-    "semester": "Semestre {n}",
     "loading": "Chargement…",
     "error": "Impossible de charger le catalogue.",
     "settingTitle": "Mon parcours",
@@ -160,7 +143,7 @@
   },
   "favorites": {
     "title": "Favoris",
-    "empty": "Touche l'étoile d'un module ou d'une ressource pour le retrouver ici, même hors ligne.",
+    "empty": "Touche l'étoile d'un module ou d'une ressource pour la garder ici, même hors ligne.",
     "modules": "Modules",
     "resources": "Ressources",
     "add": "Ajouter aux favoris",
@@ -168,21 +151,20 @@
     "seeAll": "Tout voir"
   },
   "recents": {
-    "title": "Récemment ouverts",
-    "clear": "Effacer"
+    "title": "Récemment ouverts"
   },
   "contribute": {
     "title": "Contribuer",
-    "intro": "USTHB Library vit grâce aux Drives que les étudiants partagent. Ajouter une ressource prend une minute, sans compte.",
+    "intro": "Partage un lien Google Drive en une minute. Sans compte.",
     "stepsTitle": "Comment ça marche",
     "steps": [
-      "Ouvre le formulaire (depuis la page d'un module, il est déjà prérempli).",
-      "Colle le lien Google Drive, donne un titre et coche le contenu (cours, TD, examens…).",
-      "Un modérateur vérifie le lien sous 48 h, puis il apparaît ici avec ton crédit si tu le souhaites."
+      "Ouvre le formulaire. Depuis la page d'un module, il est déjà rempli.",
+      "Colle le lien Drive, ajoute un titre et coche son contenu.",
+      "Un modérateur le vérifie sous 48 h. Il est ensuite en ligne, avec ton nom si tu veux."
     ],
     "sharingTitle": "Partage du lien",
-    "sharing": "Dans Google Drive : Partager → Accès général → « Tous les utilisateurs disposant du lien » → Lecteur. Sinon, personne ne pourra l'ouvrir.",
-    "rulesTitle": "À partager / à éviter",
+    "sharing": "Dans Google Drive, ouvre Partager, mets Accès général sur « Tous les utilisateurs disposant du lien », rôle Lecteur.",
+    "rulesTitle": "Quoi partager",
     "do": [
       "Cours, TD, TP, examens et corrigés",
       "Résumés et fiches de révision",
@@ -194,48 +176,48 @@
       "Liens autres que Google Drive"
     ],
     "open": "Ouvrir le formulaire",
-    "notReady": "Le formulaire de contribution sera bientôt en ligne.",
+    "notReady": "Le formulaire ouvre bientôt.",
     "reportTitle": "Signaler un lien",
-    "report": "Un lien est mort, privé ou sur le mauvais module ? Utilise « ⋯ → Signaler un problème » sur la ressource. Un modérateur la retire ou la corrige.",
+    "report": "Lien mort, privé ou mal placé ? Utilise ⋯, puis « Signaler un problème ». Un modérateur le corrige.",
     "moderationTitle": "Modération",
-    "moderation": "Chaque lien est vérifié par un humain avant publication. Le site se met à jour automatiquement plusieurs fois par jour."
+    "moderation": "Une personne vérifie chaque lien. Le site se met à jour plusieurs fois par jour."
   },
   "about": {
     "title": "À propos",
-    "intro": "USTHB Library est un catalogue gratuit, installable et utilisable hors ligne des ressources partagées par les étudiants de l'USTHB, en commençant par la Faculté d'Informatique.",
+    "intro": "Un catalogue gratuit et hors ligne des ressources partagées par les étudiants de l'USTHB. L'Informatique d'abord.",
     "howTitle": "Comment ça marche",
     "how": [
-      "Chaque ressource est un lien Google Drive : aucun fichier n'est hébergé ici.",
-      "Les étudiants proposent des liens via un formulaire ; des modérateurs les valident.",
-      "Le site est un ensemble de pages statiques : pas de compte, pas de serveur, pas de publicité."
+      "Chaque ressource est un lien Google Drive. Aucun fichier n'est hébergé ici.",
+      "Les étudiants proposent des liens via un formulaire, les modérateurs les valident.",
+      "Pas de compte, pas de serveur, pas de pub."
     ],
     "privacyTitle": "Vie privée",
-    "privacy": "Aucun traceur, aucun cookie. Tes favoris, ton parcours et ton historique restent sur ton appareil.",
+    "privacy": "Aucun traceur, aucun cookie. Tes favoris et réglages restent sur ton appareil.",
     "officialTitle": "Liens officiels",
     "takedownTitle": "Retrait de contenu",
-    "takedown": "Tu es l'auteur d'un contenu et souhaites son retrait ? Ouvre un ticket sur GitHub : il sera retiré rapidement.",
+    "takedown": "Tu es l'auteur d'un contenu et veux son retrait ? Ouvre un ticket GitHub et on le retire.",
     "takedownLink": "Ouvrir un ticket",
     "sourceTitle": "Code source",
     "source": "Le projet est open source sur GitHub.",
-    "disclaimer": "Projet étudiant indépendant, non affilié officiellement à l'USTHB."
+    "disclaimer": "Projet étudiant indépendant. Non affilié à l'USTHB."
   },
   "pwa": {
     "updateAvailable": "Nouvelle version disponible",
     "reload": "Recharger",
     "offline": "Hors ligne",
-    "offlineHint": "Le catalogue reste consultable. Ouvrir Drive nécessite une connexion.",
+    "offlineHint": "La navigation marche. Ouvrir Drive demande une connexion.",
     "install": "Installer l'app",
-    "installBody": "Accès rapide, même hors ligne.",
+    "installBody": "Accès plus rapide, marche hors ligne.",
     "iosTitle": "Installer sur iPhone",
     "iosBody": "Touche Partager puis « Sur l'écran d'accueil ».",
     "dismiss": "Plus tard",
     "offlineTitle": "Page non disponible hors ligne",
-    "offlineBody": "Cette page n'a pas encore été enregistrée sur ton appareil. Reconnecte-toi, ou ouvre tes favoris et ton parcours.",
+    "offlineBody": "Cette page n'est pas encore sur ton appareil. Reconnecte-toi, ou ouvre tes favoris.",
     "offlineLoading": "Chargement depuis l'appareil…"
   },
   "error": {
     "title": "Quelque chose s'est mal passé",
-    "body": "La page n'a pas pu s'afficher. Réessaie ; si le problème continue, signale-le.",
+    "body": "La page ne s'est pas chargée. Réessaie, ou signale-le si ça continue.",
     "retry": "Réessayer",
     "report": "Signaler sur GitHub"
   },

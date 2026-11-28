@@ -17,7 +17,7 @@ export function ResourceActions({ resourceId, url, title }: { resourceId: string
 
   return (
     <Menu.Root>
-      <Menu.Trigger aria-label={`${t.more} — ${title}`} className="flex size-11 items-center justify-center rounded-md text-fg-subtle hover:bg-surface-2 hover:text-fg data-popup-open:bg-surface-2">
+      <Menu.Trigger aria-label={`${t.more}: ${title}`} className="flex size-11 items-center justify-center rounded-md text-fg-subtle hover:bg-surface-2 hover:text-fg data-popup-open:bg-surface-2">
         <MoreHorizontal aria-hidden className="size-4" strokeWidth={1.75} />
       </Menu.Trigger>
       <Menu.Portal>

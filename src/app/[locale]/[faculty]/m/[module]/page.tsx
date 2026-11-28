@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[faculty
   return pageMetadata({
     locale,
     path: `/${faculty}/m/${moduleId}/`,
-    title: `${mod.code} — ${name}${context ? ` · ${context.split(" · ")[0]}` : ""}`,
+    title: `${mod.code}: ${name}${context ? ` · ${context.split(" · ")[0]}` : ""}`,
     description: format(t.catalog.moduleDescription, { name, context: context.split(" · ")[0] ?? "" }),
   });
 }

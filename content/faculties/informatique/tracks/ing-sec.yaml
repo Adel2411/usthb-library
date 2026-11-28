@@ -2,7 +2,7 @@
 id: ing-sec
 program: ingenieur
 code: SEC
-name: { fr: Ingénieur Informatique — Sécurité, en: Computer Engineering — Security }
+name: { fr: "Ingénieur Informatique, Sécurité", en: "Computer Engineering, Security" }
 department: dsinf
 inherits:
   - { year: ing1, from: ing-tc }

@@ -12,7 +12,7 @@ test("home → year → specialty → module → Drive in 3 clicks", async ({ pa
   await page.getByRole("link", { name: /THL/ }).first().click();
   await expect(page).toHaveURL(/\/fr\/informatique\/m\/acad-thl\/$/);
 
-  const open = page.getByRole("link", { name: /^Ouvrir — EMD \+ corrigés/ });
+  const open = page.getByRole("link", { name: /^Ouvrir: EMD \+ corrigés/ });
   await expect(open).toHaveAttribute("href", /^https:\/\/drive\.google\.com\/drive\/folders\//);
   await expect(open).toHaveAttribute("target", "_blank");
   await expect(open).toHaveAttribute("rel", "noopener noreferrer");
@@ -40,7 +40,7 @@ test("shared L1 opened from ACAD offers a way back", async ({ page }) => {
 
 test("empty modules invite contributions", async ({ page }) => {
   await page.goto("en/informatique/m/acad-anglais1/");
-  await expect(page.getByRole("heading", { name: "No resources for this module yet" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "No resources yet" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Add a resource" }).first()).toBeVisible();
 });
 
@@ -50,7 +50,7 @@ test.describe("without JavaScript", () => {
     await page.goto("fr/informatique/licence-acad/l2/");
     await expect(page.getByRole("link", { name: /THL/ }).first()).toHaveAttribute("href", /\/fr\/informatique\/m\/acad-thl\/$/);
     await page.goto("fr/informatique/m/acad-thl/");
-    await expect(page.getByRole("link", { name: /^Ouvrir — /, exact: false })).toHaveCount(4); // 3 resources + 1 year drive
+    await expect(page.getByRole("link", { name: /^Ouvrir: /, exact: false })).toHaveCount(4); // 3 resources + 1 year drive
   });
 });
 

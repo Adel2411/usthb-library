@@ -6,7 +6,7 @@ test("pick my track once in settings, then home opens on my modules", async ({ p
   await page.getByLabel("Année").selectOption("l2");
   await page.getByRole("button", { name: "Enregistrer" }).click();
   await page.goto("fr/");
-  await expect(page.getByRole("heading", { name: "Tes modules — L2 ACAD" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tes modules (L2 ACAD)" })).toBeVisible();
   await page.getByRole("button", { name: "S4" }).click();
   await expect(page.getByRole("link", { name: /THL/ }).first()).toBeVisible();
 });
@@ -16,24 +16,24 @@ test("set my track from a year page", async ({ page }) => {
   await page.getByRole("button", { name: "Définir comme mon parcours" }).click();
   await expect(page.getByRole("button", { name: "C'est mon parcours" })).toBeVisible();
   await page.goto("fr/");
-  await expect(page.getByRole("heading", { name: "Tes modules — L3 ISIL" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tes modules (L3 ISIL)" })).toBeVisible();
 });
 
 test("favorites persist and show on the favorites page", async ({ page }) => {
   await page.goto("fr/informatique/m/acad-thl/");
-  await page.getByRole("button", { name: "Ajouter aux favoris — THL" }).first().click();
-  await page.getByRole("button", { name: "Ajouter aux favoris — Séries de TD" }).click();
+  await page.getByRole("button", { name: "Ajouter aux favoris: THL" }).first().click();
+  await page.getByRole("button", { name: "Ajouter aux favoris: Séries de TD" }).click();
   await page.goto("fr/favorites/");
   await expect(page.getByRole("link", { name: /THL/ }).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Séries de TD" })).toBeVisible();
-  await page.getByRole("button", { name: "Retirer des favoris — Séries de TD" }).click();
+  await page.getByRole("button", { name: "Retirer des favoris: Séries de TD" }).click();
   await expect(page.getByRole("heading", { name: "Séries de TD" })).toBeHidden();
 });
 
 test("opened resources appear under recently opened", async ({ page, context }) => {
   await page.goto("fr/informatique/m/acad-thl/");
   const popup = context.waitForEvent("page");
-  await page.getByRole("link", { name: /^Ouvrir — Séries de TD/ }).click();
+  await page.getByRole("link", { name: /^Ouvrir: Séries de TD/ }).click();
   await (await popup).close();
   await page.goto("fr/");
   const recents = page.getByRole("region", { name: "Récemment ouverts" });
@@ -48,7 +48,7 @@ test("no console errors or hydration warnings with saved state", async ({ page }
     localStorage.setItem("ul:v1:favorites", JSON.stringify({ modules: ["acad-thl", "ghost-module"], resources: ["res_missing0"] }));
   });
   await page.goto("fr/");
-  await expect(page.getByRole("heading", { name: "Tes modules — L2 ACAD" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tes modules (L2 ACAD)" })).toBeVisible();
   await page.goto("fr/favorites/");
   await expect(page.getByRole("link", { name: /THL/ }).first()).toBeVisible();
   expect(errors).toEqual([]);
