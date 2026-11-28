@@ -1,6 +1,6 @@
 # 14 — Implementation phases (scaffold → production MVP)
 
-Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. Phase 3 done (2026-11-28): home, faculty, track, track-year and module pages (955 HTML files), filters, SEO. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
+Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. Phase 3 done (2026-11-28): home, faculty, track, track-year and module pages (955 HTML files), filters, SEO. Phase 4 done (2026-11-28): MiniSearch index per locale (~30 KB gzip), hero search, ⌘K palette, golden-query tests. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
 
 ## Principles of the plan
 
@@ -146,9 +146,9 @@ Tasks:
 
 Exit checklist:
 
-- [ ] All golden queries return the expected first result
-- [ ] Index ≤ 100 KB gzip per locale (latency measured in Phase 8)
-- [ ] Palette fully keyboard operable; axe clean with the palette open
+- [x] All golden queries return the expected first result
+- [x] Index ≤ 100 KB gzip per locale (latency measured in Phase 8)
+- [x] Palette fully keyboard operable; axe clean with the palette open
 
 ## Phase 5 — Personalization
 

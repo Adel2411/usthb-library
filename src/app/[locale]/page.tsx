@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { BrowsePrograms } from "@/features/catalog/browse-programs";
 import { pageMetadata } from "@/features/catalog/metadata";
 import { routes } from "@/features/catalog/routes";
+import { HeroSearch } from "@/features/search/hero-search";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -34,7 +35,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <PageHeader crumbs={[{ label: t.nav.home }]} breadcrumbLabel={t.nav.breadcrumb} action={{ href: routes.contribute(locale), label: t.cta.action }} />
 
       <Hero title={<>{t.home.title}<br />{t.home.titleLine2}</>} subtitle={t.home.subtitle}>
-        {/* Search input arrives in Phase 4; meanwhile, examples link straight to modules. */}
+        <HeroSearch />
         <p className="flex flex-wrap items-center gap-2 pt-1 text-xs text-fg-subtle">
           {t.home.examples}
           {examples.map((e) => (

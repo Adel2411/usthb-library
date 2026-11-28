@@ -123,5 +123,24 @@
     "facultyDescription": "Toutes les ressources de la {name} de l'USTHB, par cycle, spécialité et année.",
     "communityNote": "Liens partagés par la communauté. Signale tout lien mort.",
     "resources": "Ressources"
+  },
+  "search": {
+    "label": "Rechercher un module, un parcours ou une ressource",
+    "placeholder": "Rechercher un module… ex : THL, Algorithmique 2",
+    "shortPlaceholder": "Rechercher…",
+    "loading": "Chargement de la recherche…",
+    "error": "Recherche indisponible. Réessaie plus tard.",
+    "empty": "Aucun résultat pour « {query} »",
+    "emptyHint": "Essaie le code du module (THL, ALGO2) ou parcours les cycles.",
+    "modules": "Modules",
+    "tracks": "Parcours",
+    "resources": "Ressources",
+    "commands": "Raccourcis",
+    "open": "Ouvrir la recherche",
+    "shortcut": "⌘K",
+    "close": "Fermer la recherche",
+    "goFavorites": "Mes favoris",
+    "goContribute": "Ajouter une ressource",
+    "switchLocale": "English"
   }
 }

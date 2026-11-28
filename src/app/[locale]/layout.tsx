@@ -39,7 +39,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getDictionary(locale);
-  const { nav, theme, locale: localeMessages, resource, catalog } = t;
+  const { nav, theme, locale: localeMessages, resource, catalog, search } = t;
 
   return (
     <html lang={localeMeta[locale].htmlLang} dir={localeMeta[locale].dir} data-theme="dark" className={`${fontVariables} antialiased`} suppressHydrationWarning>
@@ -47,7 +47,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <InlineScript html={themeScript} />
       </head>
       <body>
-        <I18nProvider locale={locale} messages={{ nav, theme, locale: localeMessages, resource, catalog }}>
+        <I18nProvider locale={locale} messages={{ nav, theme, locale: localeMessages, resource, catalog, search }}>
           <AppShell locale={locale} t={t}>
             {children}
           </AppShell>

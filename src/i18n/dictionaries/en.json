@@ -123,5 +123,24 @@
     "facultyDescription": "All resources of the USTHB {name}, by program, specialty and year.",
     "communityNote": "Links shared by the community. Report any dead link.",
     "resources": "Resources"
+  },
+  "search": {
+    "label": "Search a module, track or resource",
+    "placeholder": "Search a module… e.g. THL, Algorithms 2",
+    "shortPlaceholder": "Search…",
+    "loading": "Loading search…",
+    "error": "Search is unavailable. Try again later.",
+    "empty": "No results for “{query}”",
+    "emptyHint": "Try the module code (THL, ALGO2) or browse the programs.",
+    "modules": "Modules",
+    "tracks": "Tracks",
+    "resources": "Resources",
+    "commands": "Shortcuts",
+    "open": "Open search",
+    "shortcut": "⌘K",
+    "close": "Close search",
+    "goFavorites": "My favorites",
+    "goContribute": "Add a resource",
+    "switchLocale": "Français"
   }
 }
