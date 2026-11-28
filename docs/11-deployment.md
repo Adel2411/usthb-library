@@ -21,6 +21,16 @@ Target: **GitHub Pages**, deployed by GitHub Actions from `main`. Cost: zero.
 - Locally: `pnpm dev` runs without a base path. `NEXT_PUBLIC_BASE_PATH=/usthb-library pnpm build && pnpm preview` reproduces production.
 - Custom domain: add it in *Settings → Pages*, add `public/CNAME` with the domain, and configure DNS (`CNAME` → `adel2411.github.io`). Enforce HTTPS.
 
+### Custom domain: `library.microclub.info`
+
+Recommended subdomain, next to Edtly (`edtly.microclub.info`), so both Micro Club tools share one home.
+
+1. **DNS** (where `microclub.info` is managed): add a `CNAME` record, name `library`, value `adel2411.github.io` (no `https://`, no path). Remove any other `A`/`AAAA`/`CNAME` record on `library`.
+2. **Verify the domain on GitHub** (prevents domain takeover): GitHub → Settings (account) → Pages → Add a domain → `microclub.info`, then add the `TXT` record GitHub shows (`_github-pages-challenge-adel2411`).
+3. **Point Pages at it:** repository → Settings → Pages → Custom domain → `library.microclub.info` → Save. Wait for the DNS check, then tick **Enforce HTTPS** (certificate can take up to an hour). Same thing from the CLI: `gh api -X PUT repos/Adel2411/usthb-library/pages -f cname=library.microclub.info`.
+4. **Redeploy:** Actions → Deploy → Run workflow. `actions/configure-pages` now returns an empty base path and `https://library.microclub.info` as the site URL, so links, sitemap, manifest and the service worker follow without code changes. No `CNAME` file is needed with Actions deployments.
+5. **After the switch:** update the Sheet's `Modules` tab to `=IMPORTDATA("https://library.microclub.info/data/modules.csv")`. The old `adel2411.github.io/usthb-library/` address redirects to the new domain automatically. An app installed from the old address must be reinstalled (different origin), so switch before launch.
+
 ## 3. Workflows
 
 ### `ci.yml` — every PR and push

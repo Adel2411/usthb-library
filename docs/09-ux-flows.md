@@ -1,3 +1,5 @@
+> **Updated 2026-11-28:** navigation and home follow [15-ux-research.md](15-ux-research.md) (top bar and phone tab bar, search-first home, year-first Browse, Settings page). Where this file differs, 15 wins.
+
 # 09 — UX flows and page specs
 
 ## 1. Sitemap
@@ -9,7 +11,9 @@
 /{fr|en}/{faculty}/{track}/      Track              /fr/informatique/licence-acad/
 /{fr|en}/{faculty}/{track}/{y}/  Track-year         /fr/informatique/licence-acad/l2/
 /{fr|en}/{faculty}/m/{module}/   Module             /fr/informatique/m/acad-thl/
+/{fr|en}/browse/                 Browse: year first, then specialty (docs/15-ux-research.md D4)
 /{fr|en}/favorites/              Favorites
+/{fr|en}/settings/               Settings: my track, theme (dark, light), language (English default)
 /{fr|en}/contribute/             Contribute
 /{fr|en}/about/                  About
 /{fr|en}/offline/                Offline fallback (not linked; served by the service worker)

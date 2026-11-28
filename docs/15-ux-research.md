@@ -60,12 +60,16 @@ Screens reviewed: home, track, year, module, favorites, contribute, about, at 37
 - **Change:** styles are written for 320 px first. Touch targets stay at 44 px or more. Every page is tested at 320, 360, 375, 390, 414, 768, 820, 1024, 1280, 1440, 1920 and 2560 px wide, in both themes, with axe (WCAG 2.2 AA) and no sideways scrolling.
 - **Evidence:** students open the site from shared links in group chats on Android phones; desktops are secondary.
 
-## 3. What stays
+## 3. Status
+
+All decisions D1 to D7 are implemented (2026-11-28). Proof: `tests/e2e/responsive.spec.ts` checks 9 pages at 12 widths (320 to 2560 px) for sideways scrolling, and runs axe (WCAG 2.2 AA) at 320, 768 and 1440 px in both themes; the full suite also passes on WebKit (iPhone, Safari).
+
+## 4. What stays
 
 - Dark, calm Mass look: glass hero, gradient tiles with monospaced codes, a single blue accent (#00A1E3).
 - Search that understands codes (THL, SYS.EXP1), offline mode, favorites, my track, prefilled contribution form.
 
-## 4. Sources
+## 5. Sources
 
 - Trésor ESI: <https://tresor.cse.club/>
 - Edtly (Micro Club): <https://edtly.microclub.info/en>
