@@ -1,17 +1,12 @@
 import { z } from "zod";
 import { storedValue } from "@/lib/storage";
 
-export const ThemePreference = z.enum(["dark", "light", "system"]);
-export type ThemePreference = z.infer<typeof ThemePreference>;
+/** Two themes only: dark (default) and light. docs/15-ux-research.md D3. */
+export const Theme = z.enum(["dark", "light"]);
+export type Theme = z.infer<typeof Theme>;
 
-export const themePreference = storedValue("theme", ThemePreference, "dark");
+export const themePreference = storedValue("theme", Theme, "dark");
 
-/** Resolve a preference to the attribute value set on <html data-theme>. */
-export function resolveTheme(preference: ThemePreference): "dark" | "light" {
-  if (preference !== "system") return preference;
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-}
-
-export function applyTheme(preference: ThemePreference) {
-  document.documentElement.dataset.theme = resolveTheme(preference);
+export function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
 }

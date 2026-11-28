@@ -3,7 +3,7 @@
 import { Command } from "cmdk";
 import { ArrowUpRight, BookOpen, FileText, Heart, Languages, Layers, PlusCircle, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { switchLocalePath } from "@/features/locale/locale-switcher";
+import { switchLocalePath } from "@/features/locale/locale";
 import { format } from "@/i18n/format";
 import { useI18n } from "@/i18n/i18n-provider";
 import { cn } from "@/lib/cn";

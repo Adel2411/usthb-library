@@ -14,20 +14,12 @@ test.describe("app shell", () => {
     expect(errors).toEqual([]);
   });
 
-  test("switching locale keeps the page and remembers the choice", async ({ page, isMobile }) => {
-    await page.goto("fr/dev/ui/");
-    if (isMobile) await page.getByRole("button", { name: "Ouvrir le menu" }).click();
-    await page.getByRole("link", { name: "en", exact: true }).last().click();
-    await expect(page).toHaveURL(/\/en\/dev\/ui\/$/);
-    await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await page.goto("./");
-    await expect(page).toHaveURL(/\/en\/$/);
-  });
-
-  test("theme choice persists across reloads without a flash", async ({ page, isMobile }) => {
-    await page.goto("fr/");
-    if (isMobile) await page.getByRole("button", { name: "Ouvrir le menu" }).click();
-    await page.getByRole("button", { name: "Clair" }).last().click();
+  test("settings switch language and theme, and both are remembered", async ({ page }) => {
+    await page.goto("en/settings/");
+    await page.getByRole("radio", { name: "Français" }).click(); // navigates to the French page
+    await expect(page).toHaveURL(/\/fr\/settings\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+    await page.getByRole("radio", { name: "Clair" }).check();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 
     // The inline head script must set the theme before any paint: check the attribute at DOMContentLoaded.
@@ -36,7 +28,8 @@ test.describe("app shell", () => {
         (window as unknown as { themeAtParse: string | undefined }).themeAtParse = document.documentElement.dataset.theme;
       });
     });
-    await page.reload();
+    await page.goto("./");
+    await expect(page).toHaveURL(/\/fr\/$/);
     expect(await page.evaluate(() => (window as unknown as { themeAtParse: string | undefined }).themeAtParse)).toBe("light");
   });
 

@@ -16,13 +16,13 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: "portrait",
     background_color: "#0b0b0c",
     theme_color: "#0b0b0c",
-    lang: "fr",
+    lang: "en",
     categories: ["education", "books"],
     icons: [
       { src: withBase("/icons/icon-192.png"), sizes: "192x192", type: "image/png" },
       { src: withBase("/icons/icon-512.png"), sizes: "512x512", type: "image/png" },
       { src: withBase("/icons/icon-maskable-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
-    shortcuts: [{ name: "Favoris / Favorites", url: withBase("/fr/favorites/") }],
+    shortcuts: [{ name: "Saved", url: withBase("/en/favorites/") }],
   };
 }

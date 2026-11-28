@@ -1,0 +1,73 @@
+"use client";
+
+import { Check, Moon, Sun } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { switchLocalePath, localePreference } from "@/features/locale/locale";
+import { applyTheme, Theme, themePreference } from "@/features/theme/theme";
+import { localeMeta, locales } from "@/i18n/config";
+import { useI18n } from "@/i18n/i18n-provider";
+import { useStoredValue } from "@/lib/storage";
+
+const option =
+  "relative flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-line bg-surface px-4 text-base text-fg-muted transition-colors duration-150 hover:border-line-strong has-checked:border-brand-500 has-checked:text-fg has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus";
+
+/** Theme and language, set once. Radio buttons: native semantics and keyboard support. */
+export function SettingsForm() {
+  const { locale, messages } = useI18n();
+  const t = messages.settings;
+  const theme = useStoredValue(themePreference);
+  const router = useRouter();
+  const pathname = usePathname();
+
+  return (
+    <div className="flex flex-col gap-8">
+      <fieldset className="flex flex-col gap-3">
+        <legend className="mb-3 text-lg text-fg">{t.theme}</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {Theme.options.map((value) => (
+            <label key={value} className={option}>
+              <input
+                type="radio"
+                name="theme"
+                value={value}
+                checked={theme === value}
+                onChange={() => {
+                  themePreference.write(value);
+                  applyTheme(value);
+                }}
+                className="absolute inset-0 cursor-pointer opacity-0"
+              />
+              {value === "dark" ? <Moon aria-hidden className="size-5" strokeWidth={1.75} /> : <Sun aria-hidden className="size-5" strokeWidth={1.75} />}
+              <span className="flex-1">{t[value]}</span>
+              {theme === value && <Check aria-hidden className="size-5 text-accent-text" />}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-3">
+        <legend className="mb-3 text-lg text-fg">{t.language}</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {locales.map((value) => (
+            <label key={value} className={option} lang={value}>
+              <input
+                type="radio"
+                name="language"
+                value={value}
+                checked={locale === value}
+                onChange={() => {
+                  localePreference.write(value);
+                  router.push(switchLocalePath(pathname, value));
+                }}
+                className="absolute inset-0 cursor-pointer opacity-0"
+              />
+              <span className="w-7 font-mono text-sm uppercase">{value}</span>
+              <span className="flex-1">{localeMeta[value].label}</span>
+              {locale === value && <Check aria-hidden className="size-5 text-accent-text" />}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  );
+}

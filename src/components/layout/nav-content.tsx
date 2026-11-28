@@ -1,7 +1,5 @@
-import { BookOpen, GraduationCap, Heart, House, Info, PlusCircle, Wrench } from "lucide-react";
+import { BookOpen, GraduationCap, Heart, House, Info, PlusCircle, Settings, Wrench } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { LocaleSwitcher } from "@/features/locale/locale-switcher";
-import { ThemeToggle } from "@/features/theme/theme-toggle";
 import { InstallCard } from "@/features/pwa/install-card";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -20,6 +18,7 @@ export function NavContent({ locale, t }: { locale: Locale; t: Dictionary }) {
           <li><NavItem href={`${base}/favorites/`} icon={<Heart {...iconProps} />}>{t.nav.favorites}</NavItem></li>
           <li><NavItem href={`${base}/contribute/`} icon={<PlusCircle {...iconProps} />}>{t.nav.contribute}</NavItem></li>
           <li><NavItem href={`${base}/about/`} icon={<Info {...iconProps} />}>{t.nav.about}</NavItem></li>
+          <li><NavItem href={`${base}/settings/`} icon={<Settings {...iconProps} />}>{t.nav.settings}</NavItem></li>
         </ul>
         <div className="flex flex-col gap-2">
           <p className="px-2.5 text-xs text-fg-subtle">{t.nav.browse}</p>
@@ -37,10 +36,6 @@ export function NavContent({ locale, t }: { locale: Locale; t: Dictionary }) {
           <p className="text-xs text-fg-subtle">{t.cta.body}</p>
           <ButtonLink href={`${base}/contribute/`} variant="primary" size="sm">{t.cta.action}</ButtonLink>
         </section>
-        <div className="flex items-center justify-between gap-2">
-          <ThemeToggle />
-          <LocaleSwitcher />
-        </div>
       </div>
     </div>
   );

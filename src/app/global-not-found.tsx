@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "404 · USTHB Library", robots: { ind
 /** Served for any unmatched URL (out/404.html on GitHub Pages). Bilingual: no locale is known here. */
 export default function GlobalNotFound() {
   return (
-    <html lang="fr" data-theme="dark" className={`${fontVariables} antialiased`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${fontVariables} antialiased`} suppressHydrationWarning>
       <head>
         {contentSecurityPolicy && <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />}
         <InlineScript html={themeScript} />
@@ -21,7 +21,7 @@ export default function GlobalNotFound() {
       <body>
         <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-8 px-4">
           <p className="font-mono text-3xl text-accent-text">404</p>
-          {[{ t: fr, l: "fr" }, { t: en, l: "en" }].map(({ t, l }) => (
+          {[{ t: en, l: "en" }, { t: fr, l: "fr" }].map(({ t, l }) => (
             <section key={l} lang={l} className="flex flex-col gap-2">
               <h1 className="text-xl text-fg">{t.notFound.title}</h1>
               <p className="text-sm text-fg-muted">{t.notFound.body}</p>

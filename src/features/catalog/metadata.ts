@@ -21,7 +21,7 @@ export function pageMetadata({ locale, path, title, description, index = true }:
     ...(description ? { description } : {}),
     alternates: {
       canonical: `/${locale}${path}`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])), "x-default": `/fr${path}` },
+      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])), "x-default": `/en${path}` },
     },
     openGraph: { siteName: site.name, type: "website", images: [ogImage], ...(title ? { title } : {}), ...(description ? { description } : {}), url: `/${locale}${path}`, locale },
     ...(index ? {} : { robots: { index: false, follow: true } }),

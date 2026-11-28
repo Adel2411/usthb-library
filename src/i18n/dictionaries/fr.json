@@ -13,7 +13,8 @@
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "search": "Rechercher",
-    "breadcrumb": "Fil d'Ariane"
+    "breadcrumb": "Fil d'Ariane",
+    "settings": "Réglages"
   },
   "programs": {
     "licence": "Licence",
@@ -24,15 +25,6 @@
     "title": "Tu as un Drive utile ?",
     "body": "Partage-le en une minute, sans compte.",
     "action": "Ajouter une ressource"
-  },
-  "theme": {
-    "label": "Thème",
-    "dark": "Sombre",
-    "light": "Clair",
-    "system": "Système"
-  },
-  "locale": {
-    "label": "Langue"
   },
   "footer": {
     "disclaimer": "Projet étudiant indépendant — non affilié officiellement à l'USTHB.",
@@ -243,5 +235,12 @@
     "body": "La page n'a pas pu s'afficher. Réessaie ; si le problème continue, signale-le.",
     "retry": "Réessayer",
     "report": "Signaler sur GitHub"
+  },
+  "settings": {
+    "title": "Réglages",
+    "theme": "Thème",
+    "dark": "Sombre",
+    "light": "Clair",
+    "language": "Langue"
   }
 }

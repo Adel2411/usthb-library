@@ -40,7 +40,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getDictionary(locale);
-  const { nav, theme, locale: localeMessages, resource, catalog, search, myTrack, favorites, recents, programs, notice, semester, collection, pwa, empty, error } = t;
+  const { nav, settings, resource, catalog, search, myTrack, favorites, recents, programs, notice, semester, collection, pwa, empty, error } = t;
 
   return (
     <html lang={localeMeta[locale].htmlLang} dir={localeMeta[locale].dir} data-theme="dark" className={`${fontVariables} antialiased`} suppressHydrationWarning>
@@ -49,7 +49,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <InlineScript html={themeScript} />
       </head>
       <body>
-        <I18nProvider locale={locale} messages={{ nav, theme, locale: localeMessages, resource, catalog, search, myTrack, favorites, recents, programs, notice, semester, collection, pwa, empty, error }}>
+        <I18nProvider locale={locale} messages={{ nav, settings, resource, catalog, search, myTrack, favorites, recents, programs, notice, semester, collection, pwa, empty, error }}>
           <AppShell locale={locale} t={t}>
             {children}
           </AppShell>

@@ -13,7 +13,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "search": "Search",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "settings": "Settings"
   },
   "programs": {
     "licence": "Bachelor",
@@ -24,15 +25,6 @@
     "title": "Got a useful Drive?",
     "body": "Share it in a minute, no account needed.",
     "action": "Add a resource"
-  },
-  "theme": {
-    "label": "Theme",
-    "dark": "Dark",
-    "light": "Light",
-    "system": "System"
-  },
-  "locale": {
-    "label": "Language"
   },
   "footer": {
     "disclaimer": "Independent student project — not officially affiliated with USTHB.",
@@ -243,5 +235,12 @@
     "body": "This page couldn't be displayed. Try again; if it keeps happening, report it.",
     "retry": "Try again",
     "report": "Report on GitHub"
+  },
+  "settings": {
+    "title": "Settings",
+    "theme": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "language": "Language"
   }
 }
