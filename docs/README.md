@@ -17,6 +17,7 @@ Start with the product view in [`../PRD.md`](../PRD.md). These documents go deep
 | 11 | [Deployment](11-deployment.md) | deploy, configure GitHub Pages, base path or a custom domain |
 | 12 | [Quality](12-quality.md) | write tests, check performance budgets, accessibility, SEO, privacy |
 | 13 | [Expansion](13-expansion.md) | add a new faculty or a new locale (Arabic, RTL) |
+| 14 | [Implementation phases](14-phases.md) | plan or pick up implementation work |
 
 ## Fixed rules (apply to every document)
 

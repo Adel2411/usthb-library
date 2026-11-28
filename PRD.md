@@ -283,7 +283,7 @@ An optional privacy-friendly, cookie-less counter (GoatCounter, for example) can
 
 ## 17. Delivery
 
-The phase plan (from an empty scaffold to a production MVP on GitHub Pages) will be written **after this PRD is validated**, as requested.
+PRD approved on 2026-11-28. The phase plan (scaffold → production MVP on GitHub Pages) is in [docs/14-phases.md](docs/14-phases.md).
 
 ## 18. Appendix: references
 
