@@ -80,7 +80,7 @@ Text on a `brand-500` button is **`#00131C` (near-black)**, not white. White on 
 | `border-strong` | `rgb(255 255 255 / 0.13)` | `rgb(0 0 0 / 0.14)` | inputs, focus-adjacent |
 | `text` | `#EDEDEF` | `#0B0B0C` | primary text |
 | `text-muted` | `#A1A1AA` | `#52525B` | secondary text (AA on bg) |
-| `text-subtle` | `#7A7A84` | `#71717A` | captions, meta (≥ 4.5:1 on bg) |
+| `text-subtle` | `#8B8B95` | `#5F5F68` | captions, meta (≥ 4.5:1 on every surface; axe-checked in e2e) |
 | `accent` | `brand-500` | `brand-500` | primary actions |
 | `accent-text` | `brand-300` | `brand-700` | links, active labels |
 | `focus` | `brand-300` | `brand-600` | focus ring |
@@ -103,7 +103,7 @@ Low-saturation chips, so a list of chips never shouts.
 | Projets | `#FDBA74` | `rgb(253 186 116 / 0.10)` |
 | Livres | `#CBD5E1` | `rgb(203 213 225 / 0.10)` |
 
-Light theme uses the 700 shade of each hue for text with a 0.08 alpha background. Chips always carry the label text; color is never the only signal.
+Light theme uses darker shades (700–800, tuned until axe passes) with the same 10 % tint background. Chips always carry the label text; color is never the only signal.
 
 ### 4.4 Module tile gradients
 

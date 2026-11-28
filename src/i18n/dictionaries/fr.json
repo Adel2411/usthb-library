@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "description": "Cours, TD, TP et examens partagés par les étudiants de l'USTHB, accessibles hors ligne."
+  },
+  "nav": {
+    "skipToContent": "Aller au contenu",
+    "main": "Navigation principale",
+    "home": "Accueil",
+    "favorites": "Favoris",
+    "contribute": "Contribuer",
+    "about": "À propos",
+    "browse": "Parcourir",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "search": "Rechercher",
+    "breadcrumb": "Fil d'Ariane"
+  },
+  "programs": {
+    "licence": "Licence",
+    "ingenieur": "Ingénieur",
+    "master": "Master"
+  },
+  "cta": {
+    "title": "Tu as un Drive utile ?",
+    "body": "Partage-le en une minute, sans compte.",
+    "action": "Ajouter une ressource"
+  },
+  "theme": {
+    "label": "Thème",
+    "dark": "Sombre",
+    "light": "Clair",
+    "system": "Système"
+  },
+  "locale": {
+    "label": "Langue"
+  },
+  "footer": {
+    "disclaimer": "Projet étudiant indépendant — non affilié officiellement à l'USTHB.",
+    "github": "GitHub",
+    "contribute": "Contribuer",
+    "report": "Signaler",
+    "faculty": "Faculté"
+  },
+  "home": {
+    "title": "Trouve tes cours, TD et examens.",
+    "subtitle": "Ressources partagées par les étudiants de l'USTHB · Informatique",
+    "soon": "Le catalogue arrive bientôt.",
+    "pageSoon": "Cette page arrive bientôt."
+  },
+  "resource": {
+    "open": "Ouvrir",
+    "opensInNewTab": "s'ouvre dans un nouvel onglet",
+    "count": { "zero": "Aucune ressource", "one": "{count} ressource", "other": "{count} ressources" },
+    "favorite": "Ajouter aux favoris",
+    "more": "Plus d'actions",
+    "types": {
+      "cours": "Cours",
+      "td": "TD",
+      "tp": "TP",
+      "examens": "Examens",
+      "corriges": "Corrigés",
+      "resumes": "Résumés",
+      "projets": "Projets",
+      "livres": "Livres",
+      "autre": "Autre"
+    }
+  },
+  "collection": {
+    "wholeYear": "Toute la {year}",
+    "wholeTrack": "Tout le parcours"
+  },
+  "semester": {
+    "label": "Semestre {n}"
+  },
+  "notice": {
+    "unconfirmed": "Nom à confirmer",
+    "archived": "Ancien programme",
+    "reported": "Signalé — peut être indisponible"
+  },
+  "empty": {
+    "moduleTitle": "Aucune ressource pour ce module",
+    "moduleBody": "Sois le premier à partager un Drive utile."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Ce lien n'existe pas ou a changé.",
+    "home": "Retour à l'accueil"
+  }
+}

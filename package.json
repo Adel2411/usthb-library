@@ -12,9 +12,12 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "validate": "node scripts/validate-content.ts",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "dev:fixtures": "USE_FIXTURES=1 next dev"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "lucide-react": "^1.81.0",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -23,6 +26,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "26.6.7",

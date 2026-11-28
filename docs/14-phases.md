@@ -1,6 +1,6 @@
 # 14 — Implementation phases (scaffold → production MVP)
 
-Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
+Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). Phase 2 done (2026-11-28): tokens, themes, FR/EN routing, shell, components, gallery at `/fr/dev/ui/`. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
 
 ## Principles of the plan
 
@@ -103,10 +103,10 @@ Tasks:
 
 Exit checklist:
 
-- [ ] Shell correct at 375, 810, 1200 and 1440 px widths, both themes, no horizontal scroll
-- [ ] `/` redirects to `/fr/` or `/en/` by saved choice or browser language; switching locale keeps the current page
-- [ ] No theme flash on reload; axe reports no violations on the gallery page in both themes
-- [ ] Logical (RTL-safe) utilities only; lint rule enforced
+- [x] Shell correct at 375, 810, 1200 and 1440 px widths, both themes, no horizontal scroll
+- [x] `/` redirects to `/fr/` or `/en/` by saved choice or browser language; switching locale keeps the current page
+- [x] No theme flash on reload; axe reports no violations on the gallery page in both themes
+- [x] Logical (RTL-safe) utilities only; lint rule enforced
 
 ## Phase 3 — Browse pages
 

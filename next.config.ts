@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   // The default image optimizer needs a server; static export ships images as-is.
   images: { unoptimized: true },
   reactCompiler: true,
+  // One bilingual 404 for every unmatched URL (we have multiple root layouts). Emitted as out/404.html.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

@@ -1,0 +1,57 @@
+import { InlineScript } from "@/components/inline-script";
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import { AppShell } from "@/components/layout/app-shell";
+import { site } from "@/config/site";
+import { themeScript } from "@/features/theme/theme-script";
+import { isLocale, localeMeta, locales } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { I18nProvider } from "@/i18n/i18n-provider";
+import { fontVariables } from "../fonts";
+import "../globals.css";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => locales.map((locale) => ({ locale }));
+
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = await getDictionary(locale);
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: site.name, template: `%s · ${site.name}` },
+    description: t.meta.description,
+    applicationName: site.name,
+    alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}/`])) },
+    openGraph: { siteName: site.name, locale, type: "website" },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+  ],
+};
+
+export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = await getDictionary(locale);
+  const { nav, theme, locale: localeMessages, resource } = t;
+
+  return (
+    <html lang={localeMeta[locale].htmlLang} dir={localeMeta[locale].dir} data-theme="dark" className={`${fontVariables} antialiased`} suppressHydrationWarning>
+      <head>
+        <InlineScript html={themeScript} />
+      </head>
+      <body>
+        <I18nProvider locale={locale} messages={{ nav, theme, locale: localeMessages, resource }}>
+          <AppShell locale={locale} t={t}>
+            {children}
+          </AppShell>
+        </I18nProvider>
+      </body>
+    </html>
+  );
+}

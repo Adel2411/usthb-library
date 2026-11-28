@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "description": "Courses, tutorials, labs and past exams shared by USTHB students, available offline."
+  },
+  "nav": {
+    "skipToContent": "Skip to content",
+    "main": "Main navigation",
+    "home": "Home",
+    "favorites": "Favorites",
+    "contribute": "Contribute",
+    "about": "About",
+    "browse": "Browse",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "search": "Search",
+    "breadcrumb": "Breadcrumb"
+  },
+  "programs": {
+    "licence": "Bachelor",
+    "ingenieur": "Engineering",
+    "master": "Master"
+  },
+  "cta": {
+    "title": "Got a useful Drive?",
+    "body": "Share it in a minute, no account needed.",
+    "action": "Add a resource"
+  },
+  "theme": {
+    "label": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "system": "System"
+  },
+  "locale": {
+    "label": "Language"
+  },
+  "footer": {
+    "disclaimer": "Independent student project — not officially affiliated with USTHB.",
+    "github": "GitHub",
+    "contribute": "Contribute",
+    "report": "Report",
+    "faculty": "Faculty"
+  },
+  "home": {
+    "title": "Find your courses, tutorials and exams.",
+    "subtitle": "Resources shared by USTHB students · Computer Science",
+    "soon": "The catalog is coming soon.",
+    "pageSoon": "This page is coming soon."
+  },
+  "resource": {
+    "open": "Open",
+    "opensInNewTab": "opens in a new tab",
+    "count": { "zero": "No resources", "one": "{count} resource", "other": "{count} resources" },
+    "favorite": "Add to favorites",
+    "more": "More actions",
+    "types": {
+      "cours": "Lectures",
+      "td": "Tutorials",
+      "tp": "Labs",
+      "examens": "Exams",
+      "corriges": "Solutions",
+      "resumes": "Summaries",
+      "projets": "Projects",
+      "livres": "Books",
+      "autre": "Other"
+    }
+  },
+  "collection": {
+    "wholeYear": "All of {year}",
+    "wholeTrack": "Whole track"
+  },
+  "semester": {
+    "label": "Semester {n}"
+  },
+  "notice": {
+    "unconfirmed": "Name to be confirmed",
+    "archived": "Older curriculum",
+    "reported": "Reported — may be unavailable"
+  },
+  "empty": {
+    "moduleTitle": "No resources for this module yet",
+    "moduleBody": "Be the first to share a useful Drive."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This link doesn't exist or has changed.",
+    "home": "Back to home"
+  }
+}

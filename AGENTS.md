@@ -40,7 +40,10 @@ Before finishing any task: `pnpm lint && pnpm typecheck && pnpm test && pnpm bui
 - **Tailwind CSS 4**: tokens in `src/app/globals.css` via `@theme`; no `tailwind.config.*`. Logical utilities only (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`) so Arabic RTL works later.
 - **TypeScript strict** with `noUncheckedIndexedAccess`. No `any`, no non-null `!` without a comment, no enums (use `as const` unions). Validate untrusted data (YAML, JSON, CSV, `localStorage`) with **Zod 4** (`z.url()`, `z.iso.date()`).
 - Server-only modules start with `import "server-only"`.
-- Headless UI: `@base-ui/react`. Icons: `lucide-react`. Search: `minisearch`. Service worker: Serwist. No other UI kit, state library or data-fetching library without a documented reason.
+- Headless UI: `@base-ui/react` (docs: `node_modules/@base-ui/react/docs/`). Icons: `lucide-react`.
+- `localStorage` state: `storedValue()` + `useStoredValue()` from `src/lib/storage.ts`. Never name a custom hook method `.use()` (React Compiler treats it as React `use`).
+- Inline scripts: `<InlineScript>` from `src/components/inline-script.tsx`. Server-safe keys: `src/lib/storage-key.ts`.
+- Component gallery: `pnpm dev:fixtures` then `/fr/dev/ui/` (sample resources from `tests/fixtures/`). Search: `minisearch`. Service worker: Serwist. No other UI kit, state library or data-fetching library without a documented reason.
 - Scripts in `scripts/*.ts` run with plain `node` (type stripping): erasable TypeScript only.
 
 ## Structure
