@@ -115,12 +115,27 @@ Everything else (form URLs and entry IDs, official links) is public configuratio
 
 ## 7. Release checklist (MVP launch)
 
-- [ ] All `unknown` modules confirmed or labelled
-- [ ] Forms A and B created on the project Google account, field IDs in `site.ts`
-- [ ] Sheet tabs, formulas, validation and published CSV configured; moderators invited
-- [ ] `RESOURCES_CSV_URL` set; manual sync run succeeded
-- [ ] Lighthouse mobile ≥ 95 in all four categories on home, track-year and module pages
-- [ ] Offline e2e passes on the production URL
-- [ ] Install tested on Android Chrome, iOS Safari, desktop Chrome
-- [ ] About page: disclaimer, takedown contact, moderators
-- [ ] Seed content: at least 1 resource for the top 30 modules
+Status on 2026-11-28 — code complete; remaining items are human tasks.
+
+Done (verified):
+
+- [x] Lighthouse mobile on the live site: 99–100 performance, 100 accessibility, 100 best practices, 100 SEO (home, track-year, module, contribute; favorites is intentionally `noindex`)
+- [x] Offline: e2e passes (precached shell + offline renderer + offline search)
+- [x] Full e2e on Chromium (desktop, Android) and WebKit (iPhone, Safari): `PW_ALL_BROWSERS=1 pnpm e2e`
+- [x] axe (WCAG 2.2 AA) clean on every page type, both themes
+- [x] CSP meta tag, no violations; `pnpm audit --prod`: no known vulnerabilities
+- [x] Error boundary with opt-in GitHub issue link
+- [x] About page: disclaimer, takedown via GitHub issue (moderators' names to add once known)
+- [x] Precache ≈ 46 files, ≈ 0.65 MB transferred (gzip), ≈ 2 MB on disk
+
+Waiting on you (track B and manual checks):
+
+- [ ] B1 — confirm the 325 `inferred`/`unknown` modules (list: [02-academic-taxonomy.md](02-academic-taxonomy.md) §7)
+- [ ] B2 — Forms A and B created on the project Google account (options from `/data/form-options.txt`), IDs in `src/config/forms.ts`
+- [ ] B2 — Sheet tabs, formulas, validation and published CSV configured; `RESOURCES_CSV_URL` set; manual sync run succeeded
+- [ ] B3 — moderators invited, 48 h SLA agreed; add their names to the About page
+- [ ] B4 — seed content: at least 1 resource for the top 30 modules
+- [ ] Install on real devices: Android Chrome, iPhone Safari, desktop Chrome
+- [ ] Update toast after a real deploy (open the app, deploy, return)
+- [ ] Screen readers: VoiceOver (iOS) and TalkBack (Android) on home → module → open
+- [ ] Tag `v1.0.0` and announce to students
