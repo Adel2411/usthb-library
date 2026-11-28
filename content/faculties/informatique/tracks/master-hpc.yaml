@@ -1,0 +1,39 @@
+id: master-hpc
+program: master
+code: HPC
+name: { fr: "Calcul Haute Performance", en: "High Performance Computing" }
+department: dsinf
+years:
+  - id: m1
+    semesters:
+      - id: s1
+        modules:
+          - { id: hpc-analyse-num, code: "ANAL-NUM", name: { fr: "Analyse numérique", en: "Numerical Analysis" }, confidence: inferred }
+          - { id: hpc-arch-av, code: "ARCH-AV", name: { fr: "Architecture avancée", en: "Advanced Architecture" }, confidence: inferred }
+          - { id: hpc-bdd, code: "BDD", name: { fr: "Bases de données", en: "Databases" }, confidence: inferred }
+          - { id: hpc-complexite, code: "COMPLEXITE", name: { fr: "Complexité algorithmique", en: "Algorithmic Complexity" }, confidence: inferred }
+          - { id: hpc-mod-sim, code: "MOD-SIM", name: { fr: "Modélisation et simulation", en: "Modeling and Simulation" }, confidence: inferred }
+          - { id: hpc-systm, code: "SYSTM", name: { fr: "Systèmes d'exploitation", en: "Operating Systems" }, confidence: inferred }
+          - { id: hpc-anglais1, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s2
+        modules:
+          - { id: hpc-algo-rep, code: "ALGO REP", name: { fr: "Algorithmique répartie", en: "Distributed Algorithms" }, confidence: inferred }
+          - { id: hpc-archi-par, code: "ARCHI PARALL", name: { fr: "Architectures parallèles", en: "Parallel Architectures" }, confidence: inferred }
+          - { id: hpc-calcul-par, code: "CALCUL PARAL", name: { fr: "Calcul parallèle", en: "Parallel Computing" }, confidence: inferred }
+          - { id: hpc-res-proto, code: "RES PROTO", name: { fr: "Réseaux et protocoles", en: "Networks and Protocols" }, confidence: inferred }
+          - { id: hpc-prog-av, code: "TECH PROG AV", name: { fr: "Techniques de programmation avancées", en: "Advanced Programming Techniques" }, confidence: inferred }
+          - { id: hpc-anglais2, code: "ANG", name: { fr: "Anglais", en: "English" } }
+  - id: m2
+    semesters:
+      - id: s3
+        modules:
+          - { id: hpc-car, code: "CAR", name: { fr: "CAR", en: "CAR" }, confidence: unknown }
+          - { id: hpc-calcul-emb, code: "CALCUL EMB", name: { fr: "Calcul embarqué", en: "Embedded Computing" }, confidence: inferred }
+          - { id: hpc-imag-med, code: "IMAG MED", name: { fr: "Imagerie médicale", en: "Medical Imaging" }, confidence: inferred }
+          - { id: hpc-multicoeur, code: "PR.MLT.COR", name: { fr: "Programmation multicœur", en: "Multicore Programming" }, confidence: inferred }
+          - { id: hpc-sys-exp, code: "SYS.EXP", name: { fr: "Systèmes d'exploitation", en: "Operating Systems" }, confidence: inferred }
+          - { id: hpc-grilles, code: "AD.GES.GR", name: { fr: "Administration et gestion des grilles", en: "Grid Administration and Management" }, confidence: unknown }
+          - { id: hpc-anglais3, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s4
+        modules:
+          - { id: hpc-memoire, code: "PFE", name: { fr: "Mémoire de fin d'études", en: "Master's Thesis" } }

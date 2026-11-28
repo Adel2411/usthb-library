@@ -1,0 +1,40 @@
+id: master-il
+program: master
+code: IL
+name: { fr: "Ingénierie du Logiciel", en: "Software Engineering" }
+department: dsinf
+years:
+  - id: m1
+    semesters:
+      - id: s1
+        modules:
+          - { id: il-asgbd, code: "ASGBD", name: { fr: "Administration des SGBD", en: "DBMS Administration" }, confidence: inferred }
+          - { id: il-complexite, code: "COMPLEXITE", name: { fr: "Complexité algorithmique", en: "Algorithmic Complexity" }, confidence: inferred }
+          - { id: il-meps, code: "MEPS", name: { fr: "MEPS", en: "MEPS" }, confidence: unknown }
+          - { id: il-gp, code: "GP", name: { fr: "Gestion de projet", en: "Project Management" }, confidence: inferred }
+          - { id: il-syst, code: "SYST", name: { fr: "Systèmes d'exploitation avancés", en: "Advanced Operating Systems" }, confidence: inferred }
+          - { id: il-web-av, code: "WEB AV", name: { fr: "Web avancé", en: "Advanced Web" }, confidence: inferred }
+          - { id: il-anglais1, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s2
+        modules:
+          - { id: il-bda, code: "BDA", name: { fr: "Bases de données avancées", en: "Advanced Databases" }, confidence: inferred }
+          - { id: il-compil, code: "COMPIL", name: { fr: "Compilation", en: "Compilers" }, confidence: inferred }
+          - { id: il-ia, code: "IA", name: { fr: "Intelligence artificielle", en: "Artificial Intelligence" }, confidence: inferred }
+          - { id: il-modal, code: "MODAL", name: { fr: "Modélisation", en: "Modeling" }, confidence: unknown }
+          - { id: il-sec-inf, code: "SEC INF", name: { fr: "Sécurité informatique", en: "Computer Security" }, confidence: inferred }
+          - { id: il-syst-mult, code: "SYST MULT", name: { fr: "Systèmes multi-agents", en: "Multi-Agent Systems" }, confidence: unknown }
+          - { id: il-anglais2, code: "ANG", name: { fr: "Anglais", en: "English" } }
+  - id: m2
+    semesters:
+      - id: s3
+        modules:
+          - { id: il-ass-qual, code: "ASS QUAL", name: { fr: "Assurance qualité logicielle", en: "Software Quality Assurance" }, confidence: inferred }
+          - { id: il-cpt-avanc, code: "CPT AVANC", name: { fr: "Conception avancée", en: "Advanced Design" }, confidence: inferred }
+          - { id: il-entrepots, code: "ENTREPOTS", name: { fr: "Entrepôts de données", en: "Data Warehouses" }, confidence: inferred }
+          - { id: il-mpdl, code: "MPDL", name: { fr: "MPDL", en: "MPDL" }, confidence: unknown }
+          - { id: il-rep-con, code: "REP CON", name: { fr: "Représentation des connaissances", en: "Knowledge Representation" }, confidence: inferred }
+          - { id: il-sic, code: "SIC", name: { fr: "Systèmes d'information coopératifs", en: "Cooperative Information Systems" }, confidence: inferred }
+          - { id: il-anglais3, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s4
+        modules:
+          - { id: il-memoire, code: "PFE", name: { fr: "Mémoire de fin d'études", en: "Master's Thesis" } }

@@ -1,0 +1,53 @@
+# Engineering common core (ING1–ING2). Source: Arrêté n° 060 du 15 janvier 2023 + current timetables.
+id: ing-tc
+program: ingenieur
+code: TC
+name: { fr: Ingénieur Informatique — tronc commun, en: Computer Engineering — common core }
+years:
+  - id: ing1
+    semesters:
+      - id: s1
+        modules:
+          - { id: ing-algo1, code: ALGO1, name: { fr: Algorithmique et structure de données 1, en: Algorithms and Data Structures 1 }, aliases: [algo, asd1], unit: UEF, credits: 6, coefficient: 6 }
+          - { id: ing-analyse1, code: ANAL1, name: { fr: Analyse mathématique 1, en: Calculus 1 }, aliases: [analyse], unit: UEF, credits: 6, coefficient: 6 }
+          - { id: ing-archi1, code: ARCHI1, name: { fr: Architecture des ordinateurs 1, en: Computer Architecture 1 }, aliases: [archi], unit: UEF, credits: 5, coefficient: 4 }
+          - { id: ing-ise1, code: ISE1, name: { fr: Introduction aux systèmes d'exploitation 1, en: Introduction to Operating Systems 1 }, aliases: [se, os], unit: UEF, credits: 5, coefficient: 4 }
+          - { id: ing-algebre1, code: ALG1, name: { fr: Algèbre 1, en: Algebra 1 }, unit: UEF, credits: 3, coefficient: 4 }
+          - { id: ing-strm, code: STRM, name: { fr: Structure machine, en: Computer Structure }, confidence: inferred }
+          - { id: ing-tee, code: TEE, name: { fr: Technique d'expression écrite, en: Written Communication }, unit: UEM, credits: 2, coefficient: 1 }
+          - { id: ing-bweb, code: BWEB, name: { fr: Bureautique et Web, en: Office Tools and Web }, unit: UED, credits: 3, coefficient: 1 }
+      - id: s2
+        modules:
+          - { id: ing-algo2, code: ALGO2, name: { fr: Algorithmique et structure de données 2, en: Algorithms and Data Structures 2 }, aliases: [algo, asd2], unit: UEF, credits: 6, coefficient: 6 }
+          - { id: ing-analyse2, code: ANAL2, name: { fr: Analyse mathématique 2, en: Calculus 2 }, unit: UEF, credits: 6, coefficient: 6 }
+          - { id: ing-ise2, code: ISE2, name: { fr: Introduction aux systèmes d'exploitation 2, en: Introduction to Operating Systems 2 }, unit: UEF, credits: 6, coefficient: 6 }
+          - { id: ing-algebre2, code: ALG2, name: { fr: Algèbre 2, en: Algebra 2 }, unit: UEF, credits: 3, coefficient: 4 }
+          - { id: ing-logique, code: L.MATH, name: { fr: Logique mathématique, en: Mathematical Logic }, unit: UEF, credits: 3, coefficient: 4 }
+          - { id: ing-proba-stat1, code: STAT, name: { fr: Probabilités et statistique 1, en: Probability and Statistics 1 }, unit: UEM, credits: 4, coefficient: 4 }
+          - { id: ing-archi-s2, code: ARCHI, name: { fr: Architecture (S2) }, confidence: unknown }
+          - { id: ing-teo, code: TEO, name: { fr: Technique d'expression orale, en: Oral Communication }, unit: UEM, credits: 2, coefficient: 1 }
+  - id: ing2
+    semesters:
+      - id: s3
+        modules:
+          - { id: ing-sfsd, code: SFSD, name: { fr: Structures de fichiers et structures de données, en: File and Data Structures }, unit: UEF, credits: 5, coefficient: 5 }
+          - { id: ing-algebre3, code: ALG3, name: { fr: Algèbre 3, en: Algebra 3 }, unit: UEF, credits: 3, coefficient: 4 }
+          - { id: ing-poo1, code: POO1, name: { fr: Programmation orientée objet 1, en: Object-Oriented Programming 1 }, aliases: [oop, java], unit: UEF, credits: 5, coefficient: 5 }
+          - { id: ing-algo-complexite, code: ALGO-COMP, name: { fr: Algorithmique et complexité, en: Algorithms and Complexity }, aliases: [complexite], unit: UEF, credits: 3, coefficient: 4 }
+          - { id: ing-archi2, code: ARCHI2, name: { fr: Architecture des ordinateurs 2, en: Computer Architecture 2 }, unit: UEF, credits: 5, coefficient: 5 }
+          - { id: ing-analyse3, code: ANAL3, name: { fr: Analyse mathématique 3, en: Calculus 3 }, unit: UEF, credits: 5, coefficient: 4 }
+          - { id: ing-proba-stat2, code: PS2, name: { fr: Probabilités et statistiques 2, en: Probability and Statistics 2 }, unit: UEM, credits: 3, coefficient: 2 }
+          - { id: ing-si, code: SI, name: { fr: Systèmes d'information, en: Information Systems }, confidence: inferred }
+          - { id: ing-entrepreneuriat, code: ENTR, name: { fr: Entrepreneuriat, en: Entrepreneurship }, unit: UET, credits: 1, coefficient: 1 }
+      - id: s4
+        modules:
+          - { id: ing-poo2, code: POO2, name: { fr: Programmation orientée objet 2, en: Object-Oriented Programming 2 }, unit: UEF, credits: 6, coefficient: 6 }
+          - { id: ing-isi, code: ISI, name: { fr: Introduction aux systèmes d'information, en: Introduction to Information Systems }, unit: UEF, credits: 3, coefficient: 3 }
+          - { id: ing-reseaux, code: IRES, name: { fr: Introduction aux réseaux informatiques, en: Introduction to Computer Networks }, aliases: [reseaux], unit: UEF, credits: 5, coefficient: 4 }
+          - { id: ing-bd, code: IBD, name: { fr: Introduction aux bases de données, en: Introduction to Databases }, aliases: [bdd, sql], unit: UEF, credits: 3, coefficient: 3 }
+          - { id: ing-thl, code: THL, name: { fr: Théorie des langages, en: Formal Language Theory }, aliases: [automates], unit: UEF, credits: 3, coefficient: 3 }
+          - { id: ing-graphes, code: TG, name: { fr: Théorie des graphes, en: Graph Theory }, unit: UEM, credits: 3, coefficient: 3 }
+          - { id: ing-projet, code: PROJ, name: { fr: Projet pluridisciplinaire, en: Multidisciplinary Project }, unit: UEM, credits: 6, coefficient: 6 }
+          - { id: ing-anglais, code: ANG, name: { fr: Anglais, en: English }, unit: UET, credits: 1, coefficient: 1 }
+          - { id: ing-se2, code: ISE EXP2, name: { fr: Systèmes d'exploitation 2, en: Operating Systems 2 }, confidence: inferred }
+          - { id: ing-deontologie, code: DÉONTO, name: { fr: Déontologie de l'informatique, en: Computing Ethics }, confidence: inferred }

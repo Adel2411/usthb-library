@@ -1,0 +1,5 @@
+# Registry of faculties. Only active faculties are built. See docs/13-expansion.md.
+- id: informatique
+  name: { fr: Faculté d'Informatique, en: Faculty of Computer Science }
+  short: { fr: Informatique, en: Computer Science }
+  status: active

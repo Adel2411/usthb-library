@@ -1,0 +1,42 @@
+id: master-iv
+program: master
+code: IV
+name: { fr: "Informatique Visuelle", en: "Visual Computing" }
+department: diasd
+years:
+  - id: m1
+    semesters:
+      - id: s1
+        modules:
+          - { id: iv-abdd, code: "ABDD", name: { fr: "ABDD", en: "ABDD" }, confidence: unknown }
+          - { id: iv-algo, code: "ALGO", name: { fr: "Algorithmique", en: "Algorithms" }, confidence: inferred }
+          - { id: iv-multimedia, code: "MULTIMEDIA", name: { fr: "Multimédia", en: "Multimedia" }, confidence: inferred }
+          - { id: iv-res-pb, code: "RES PB", name: { fr: "Résolution de problèmes", en: "Problem Solving" }, confidence: inferred }
+          - { id: iv-syst, code: "SYST", name: { fr: "Systèmes d'exploitation", en: "Operating Systems" }, confidence: inferred }
+          - { id: iv-tai, code: "TAI", name: { fr: "Traitement et analyse d'images", en: "Image Processing and Analysis" }, confidence: inferred }
+          - { id: iv-anglais1, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s2
+        modules:
+          - { id: iv-ana-don, code: "ANA DON", name: { fr: "Analyse de données", en: "Data Analysis" }, confidence: inferred }
+          - { id: iv-compil, code: "COMP", name: { fr: "Compilation", en: "Compilers" }, confidence: inferred }
+          - { id: iv-fouille, code: "FOUILLE DON", name: { fr: "Fouille de données", en: "Data Mining" }, confidence: inferred }
+          - { id: iv-rv, code: "RÉALITÉ VIRT", name: { fr: "Réalité virtuelle", en: "Virtual Reality" }, confidence: inferred }
+          - { id: iv-reseaux, code: "RESEAUX", name: { fr: "Réseaux", en: "Computer Networks" }, confidence: inferred }
+          - { id: iv-res-neur, code: "RES NEUR", name: { fr: "Réseaux de neurones", en: "Neural Networks" }, confidence: inferred }
+          - { id: iv-vision, code: "VISION", name: { fr: "Vision artificielle", en: "Computer Vision" }, confidence: inferred }
+          - { id: iv-anglais2, code: "ANG", name: { fr: "Anglais", en: "English" } }
+  - id: m2
+    semesters:
+      - id: s3
+        modules:
+          - { id: iv-atelier, code: "ATELIER", name: { fr: "Atelier créatif", en: "Creative Workshop" }, confidence: inferred }
+          - { id: iv-connaissances, code: "CONN RAIS", name: { fr: "Connaissances et raisonnement", en: "Knowledge and Reasoning" }, confidence: inferred }
+          - { id: iv-mobile, code: "MOBILE", name: { fr: "Développement mobile", en: "Mobile Development" }, confidence: inferred }
+          - { id: iv-prog-res, code: "PROG RES", name: { fr: "PROG RES", en: "PROG RES" }, confidence: unknown }
+          - { id: iv-synthese, code: "SYNTH IMG", name: { fr: "Synthèse d'images", en: "Image Synthesis" }, confidence: inferred }
+          - { id: iv-th-jeu, code: "TH JEU", name: { fr: "Théorie des jeux", en: "Game Theory" }, confidence: inferred }
+          - { id: iv-visu, code: "VISU DON", name: { fr: "Visualisation de données", en: "Data Visualization" }, confidence: inferred }
+          - { id: iv-gp, code: "GP", name: { fr: "Gestion de projet", en: "Project Management" }, confidence: inferred }
+      - id: s4
+        modules:
+          - { id: iv-memoire, code: "PFE", name: { fr: "Mémoire de fin d'études", en: "Master's Thesis" } }

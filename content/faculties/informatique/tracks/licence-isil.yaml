@@ -1,0 +1,43 @@
+id: licence-isil
+program: licence
+code: ISIL
+name: { fr: Ingénierie des Systèmes d'Information et des Logiciels, en: Information Systems and Software Engineering }
+department: dsinf
+inherits:
+  - { year: l1, from: licence-l1 }
+years:
+  - id: l2
+    semesters:
+      - id: s3
+        modules:
+          - { id: isil-asd, code: ALGO2, name: { fr: Algorithmique et structures de données, en: Algorithms and Data Structures }, aliases: [asd, algo], confidence: inferred }
+          - { id: isil-archi1, code: ARCHI1, name: { fr: Architecture des ordinateurs 1, en: Computer Architecture 1 }, aliases: [archi], confidence: inferred }
+          - { id: isil-calcul-num, code: CAL. NUM, name: { fr: Calcul numérique, en: Numerical Computing }, aliases: [analyse numerique], confidence: inferred }
+          - { id: isil-logique, code: LOGIQUE, name: { fr: Logique mathématique, en: Mathematical Logic }, confidence: inferred }
+          - { id: isil-poo, code: POO, name: { fr: Programmation orientée objet, en: Object-Oriented Programming }, aliases: [oop, java], confidence: inferred }
+          - { id: isil-si1, code: SI1, name: { fr: Systèmes d'information 1, en: Information Systems 1 }, aliases: [si], confidence: inferred }
+          - { id: isil-stat, code: STA, name: { fr: Statistiques, en: Statistics }, aliases: [proba, stat], confidence: inferred }
+      - id: s4
+        modules:
+          - { id: isil-archi2, code: ARCHI, name: { fr: Architecture des ordinateurs 2, en: Computer Architecture 2 }, aliases: [archi], confidence: inferred }
+          - { id: isil-bd1, code: BD1, name: { fr: Bases de données 1, en: Databases 1 }, aliases: [bdd, sql], confidence: inferred }
+          - { id: isil-gl1, code: GL, name: { fr: Génie logiciel 1, en: Software Engineering 1 }, aliases: [genie logiciel, uml], confidence: unknown }
+          - { id: isil-web, code: PROG.WEB, name: { fr: Programmation web, en: Web Programming }, aliases: [web], confidence: inferred }
+          - { id: isil-se1, code: SYS1, name: { fr: Systèmes d'exploitation 1, en: Operating Systems 1 }, aliases: [se1, os], confidence: inferred }
+          - { id: isil-graphes, code: T.GRAPH, name: { fr: Théorie des graphes, en: Graph Theory }, aliases: [graphes], confidence: inferred }
+  - id: l3
+    semesters:
+      - id: s5
+        modules:
+          - { id: isil-bd2, code: BD2, name: { fr: Bases de données 2, en: Databases 2 }, aliases: [bdd], confidence: inferred }
+          - { id: isil-se2, code: SYS2, name: { fr: Systèmes d'exploitation 2, en: Operating Systems 2 }, aliases: [se2, os], confidence: inferred }
+          - { id: isil-gl2, code: GL2, name: { fr: Génie logiciel 2, en: Software Engineering 2 }, aliases: [genie logiciel], confidence: inferred }
+          - { id: isil-compil, code: COMPIL, name: { fr: Compilation, en: Compilers }, confidence: inferred }
+          - { id: isil-reseaux, code: RESEAUX, name: { fr: Réseaux, en: Computer Networks }, aliases: [reseau], confidence: inferred }
+          - { id: isil-si2, code: SI2, name: { fr: Systèmes d'information 2, en: Information Systems 2 }, aliases: [si], confidence: inferred }
+      - id: s6
+        modules:
+          - { id: isil-gl3, code: GL3, name: { fr: Génie logiciel 3, en: Software Engineering 3 }, aliases: [genie logiciel], confidence: inferred }
+          - { id: isil-orad, code: ORAD, name: { fr: Recherche opérationnelle et aide à la décision, en: Operations Research and Decision Support }, confidence: unknown }
+          - { id: isil-reseaux2, code: RÉSEAUX 2, name: { fr: Réseaux 2, en: Computer Networks 2 }, confidence: unknown }
+          - { id: isil-pfe, code: PFE, name: { fr: Projet de fin d'études, en: Final Year Project }, aliases: [memoire, projet] }

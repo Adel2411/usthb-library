@@ -1,0 +1,41 @@
+id: master-sii
+program: master
+code: SII
+name: { fr: "Systèmes Informatiques Intelligents", en: "Intelligent Computer Systems" }
+department: diasd
+years:
+  - id: m1
+    semesters:
+      - id: s1
+        modules:
+          - { id: sii-asgbd, code: "ASGBD", name: { fr: "Administration des SGBD", en: "DBMS Administration" }, confidence: inferred }
+          - { id: sii-compil, code: "COMPIL", name: { fr: "Compilation", en: "Compilers" }, confidence: inferred }
+          - { id: sii-complexite, code: "COMPLEXITE", name: { fr: "Complexité algorithmique", en: "Algorithmic Complexity" }, confidence: inferred }
+          - { id: sii-meps, code: "MEPS", name: { fr: "MEPS", en: "MEPS" }, confidence: unknown }
+          - { id: sii-res-pb, code: "RES PB", name: { fr: "Résolution de problèmes", en: "Problem Solving" }, confidence: inferred }
+          - { id: sii-syst, code: "SYST", name: { fr: "Systèmes d'exploitation", en: "Operating Systems" }, confidence: inferred }
+          - { id: sii-anglais1, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s2
+        modules:
+          - { id: sii-bda, code: "BDA", name: { fr: "Bases de données avancées", en: "Advanced Databases" }, confidence: inferred }
+          - { id: sii-com-elec, code: "COM ELEC", name: { fr: "Commerce électronique", en: "E-Commerce" }, confidence: inferred }
+          - { id: sii-metaheuristiques, code: "META.H", name: { fr: "Métaheuristiques", en: "Metaheuristics" }, confidence: inferred }
+          - { id: sii-rep-connais, code: "REP CONNAIS", name: { fr: "Représentation des connaissances", en: "Knowledge Representation" }, confidence: inferred }
+          - { id: sii-res-neur, code: "RES NEUR", name: { fr: "Réseaux de neurones", en: "Neural Networks" }, confidence: inferred }
+          - { id: sii-sec-inf, code: "SEC INF", name: { fr: "Sécurité informatique", en: "Computer Security" }, confidence: inferred }
+          - { id: sii-tech-ag, code: "TECH AG", name: { fr: "Techniques agents", en: "Agent Techniques" }, confidence: inferred }
+          - { id: sii-anglais2, code: "ANG", name: { fr: "Anglais", en: "English" } }
+  - id: m2
+    semesters:
+      - id: s3
+        modules:
+          - { id: sii-data-mining, code: "D.MINING", name: { fr: "Data mining", en: "Data Mining" }, confidence: inferred }
+          - { id: sii-ri, code: "RI", name: { fr: "Recherche d'information", en: "Information Retrieval" }, confidence: inferred }
+          - { id: sii-vision, code: "VISION", name: { fr: "Vision artificielle", en: "Computer Vision" }, confidence: inferred }
+          - { id: sii-tal, code: "TAL", name: { fr: "Traitement automatique du langage", en: "Natural Language Processing" }, confidence: inferred }
+          - { id: sii-p-contr, code: "P.CONTR", name: { fr: "Programmation par contraintes", en: "Constraint Programming" }, confidence: inferred }
+          - { id: sii-rep-con2, code: "REP CON", name: { fr: "Représentation des connaissances 2", en: "Knowledge Representation 2" }, confidence: inferred }
+          - { id: sii-anglais3, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s4
+        modules:
+          - { id: sii-memoire, code: "PFE", name: { fr: "Mémoire de fin d'études", en: "Master's Thesis" } }

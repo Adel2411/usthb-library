@@ -1,0 +1,61 @@
+# Distance-learning licence with its own L1–L3. Codes come from timetables; many names need confirmation.
+id: licence-sigl
+program: licence
+code: SIGL
+name: { fr: Systèmes d'Information et Génie Logiciel (à distance), en: Information Systems and Software Engineering (distance) }
+mode: distance
+years:
+  - id: l1
+    semesters:
+      - id: s1
+        modules:
+          - { id: sigl-algo1, code: ALGO1, name: { fr: Algorithmique 1, en: Algorithms 1 }, aliases: [algo], confidence: inferred }
+          - { id: sigl-algebre1, code: ALGEB1, name: { fr: Algèbre 1, en: Algebra 1 }, confidence: inferred }
+          - { id: sigl-analyse1, code: ANA1, name: { fr: Analyse 1, en: Calculus 1 }, confidence: inferred }
+          - { id: sigl-mp, code: MP, name: { fr: Mécanique du point, en: Point Mechanics }, confidence: inferred }
+          - { id: sigl-tic1, code: TIC, name: { fr: Technologies de l'information et de la communication, en: Information and Communication Technologies }, confidence: inferred }
+          - { id: sigl-cri, code: CRI, name: { fr: CRI }, confidence: unknown }
+      - id: s2
+        modules:
+          - { id: sigl-algo2, code: ALGO2, name: { fr: Algorithmique 2, en: Algorithms 2 }, aliases: [algo], confidence: inferred }
+          - { id: sigl-algebre2, code: ALGEB2, name: { fr: Algèbre 2, en: Algebra 2 }, confidence: inferred }
+          - { id: sigl-analyse2, code: ANA2, name: { fr: Analyse 2, en: Calculus 2 }, confidence: inferred }
+          - { id: sigl-sm, code: SM, name: { fr: Structure machine, en: Computer Structure }, confidence: inferred }
+          - { id: sigl-stat, code: STAT, name: { fr: Statistiques, en: Statistics }, confidence: inferred }
+          - { id: sigl-elec, code: ELEC, name: { fr: Électricité, en: Electricity }, confidence: inferred }
+          - { id: sigl-tic2, code: TIC 2, name: { fr: Technologies de l'information et de la communication 2, en: ICT 2 }, confidence: inferred }
+          - { id: sigl-opt3, code: OPT3, name: { fr: OPT3 }, confidence: unknown }
+  - id: l2
+    semesters:
+      - id: s3
+        modules:
+          - { id: sigl-acsi, code: ACSI, name: { fr: Analyse et conception des systèmes d'information, en: Information Systems Analysis and Design }, confidence: inferred }
+          - { id: sigl-asd, code: ALGO 2, name: { fr: Algorithmique et structures de données, en: Algorithms and Data Structures }, confidence: inferred }
+          - { id: sigl-anglais2, code: ANGLAIS 2, name: { fr: Anglais 2, en: English 2 }, confidence: inferred }
+          - { id: sigl-archi, code: ARCH, name: { fr: Architecture des ordinateurs, en: Computer Architecture }, confidence: inferred }
+          - { id: sigl-mopd2, code: MOPD 2, name: { fr: MOPD 2 }, confidence: unknown }
+          - { id: sigl-thor, code: THOR, name: { fr: THOR }, confidence: unknown }
+      - id: s4
+        modules:
+          - { id: sigl-bdr, code: BDR, name: { fr: Bases de données relationnelles, en: Relational Databases }, aliases: [bdd, sql], confidence: inferred }
+          - { id: sigl-cmp, code: CMP, name: { fr: CMP }, confidence: unknown }
+          - { id: sigl-gl1, code: GL1, name: { fr: Génie logiciel 1, en: Software Engineering 1 }, confidence: inferred }
+          - { id: sigl-poo2, code: POO 2, name: { fr: Programmation orientée objet 2, en: Object-Oriented Programming 2 }, confidence: inferred }
+          - { id: sigl-se, code: SYS, name: { fr: Systèmes d'exploitation, en: Operating Systems }, confidence: inferred }
+          - { id: sigl-urasi, code: URASI, name: { fr: URASI }, confidence: unknown }
+  - id: l3
+    semesters:
+      - id: s5
+        modules:
+          - { id: sigl-abd, code: ABD, name: { fr: Administration des bases de données, en: Database Administration }, confidence: inferred }
+          - { id: sigl-compil, code: COMPIL 3, name: { fr: Compilation, en: Compilers }, confidence: inferred }
+          - { id: sigl-dev-mob, code: DEV MOB, name: { fr: Développement mobile, en: Mobile Development }, confidence: inferred }
+          - { id: sigl-gl2, code: GL2, name: { fr: Génie logiciel 2, en: Software Engineering 2 }, confidence: inferred }
+          - { id: sigl-web, code: P WEB, name: { fr: Programmation web, en: Web Programming }, confidence: inferred }
+          - { id: sigl-reseaux, code: RESEAUX 3, name: { fr: Réseaux, en: Computer Networks }, confidence: inferred }
+      - id: s6
+        modules:
+          - { id: sigl-aos, code: AOS, name: { fr: AOS }, confidence: unknown }
+          - { id: sigl-gl3, code: GL, name: { fr: Génie logiciel 3, en: Software Engineering 3 }, confidence: inferred }
+          - { id: sigl-sig2, code: SIG2, name: { fr: SIG2 }, confidence: unknown }
+          - { id: sigl-pfe, code: PFE, name: { fr: Projet de fin d'études, en: Final Year Project } }

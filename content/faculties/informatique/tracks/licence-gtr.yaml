@@ -1,0 +1,10 @@
+# Legacy track: no 2026-27 timetable. Modules are added on demand when resources arrive.
+id: licence-gtr
+program: licence
+code: GTR
+name: { fr: Génie des Télécommunications et Réseaux, en: Telecommunications and Network Engineering }
+department: dsinf
+status: archived
+inherits:
+  - { year: l1, from: licence-l1 }
+years: []

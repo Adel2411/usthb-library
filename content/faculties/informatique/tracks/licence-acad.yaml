@@ -1,0 +1,49 @@
+id: licence-acad
+program: licence
+code: ACAD
+name: { fr: Informatique académique, en: Computer Science (Academic) }
+department: diasd
+inherits:
+  - { year: l1, from: licence-l1 }
+years:
+  - id: l2
+    semesters:
+      - id: s3
+        modules:
+          - { id: acad-asd, code: ALGO.S.D, name: { fr: Algorithmique et structures de données, en: Algorithms and Data Structures }, aliases: [asd, algo], unit: UEF, credits: 6, coefficient: 3 }
+          - { id: acad-archi1, code: ARCHI1, name: { fr: Architecture des ordinateurs 1, en: Computer Architecture 1 }, aliases: [archi], unit: UEF, credits: 5, coefficient: 3 }
+          - { id: acad-si, code: SYS.INFO, name: { fr: Systèmes d'information, en: Information Systems }, aliases: [si], unit: UEF, credits: 5, coefficient: 3 }
+          - { id: acad-logique, code: LOG.MATH, name: { fr: Logique mathématique, en: Mathematical Logic }, aliases: [logique], unit: UEF, credits: 4, coefficient: 3 }
+          - { id: acad-proba-stat, code: PROB.STAT, name: { fr: Probabilités et statistiques, en: Probability and Statistics }, aliases: [proba, stat], unit: UEF, credits: 4, coefficient: 3 }
+          - { id: acad-math-info, code: MATH.INFO, name: { fr: Mathématiques pour l'informatique, en: Mathematics for Computer Science }, confidence: unknown }
+          - { id: acad-anglais1, code: ANG1, name: { fr: Anglais 1, en: English 1 }, aliases: [anglais], unit: UET }
+      - id: s4
+        modules:
+          - { id: acad-poo, code: POO, name: { fr: Programmation orientée objet, en: Object-Oriented Programming }, aliases: [oop, java], unit: UEF, credits: 5, coefficient: 3 }
+          - { id: acad-bdd, code: B.D.D, name: { fr: Bases de données, en: Databases }, aliases: [bdd, bd, sql], unit: UEF, credits: 5, coefficient: 3 }
+          - { id: acad-thl, code: THL, name: { fr: Théorie des langages, en: Formal Language Theory }, aliases: [langages formels, automates], unit: UEF, credits: 5, coefficient: 3 }
+          - { id: acad-se1, code: SYS.EXP1, name: { fr: Systèmes d'exploitation 1, en: Operating Systems 1 }, aliases: [se1, os], unit: UEF, credits: 5, coefficient: 3 }
+          - { id: acad-archi2, code: ARCHI2, name: { fr: Architecture des ordinateurs 2, en: Computer Architecture 2 }, aliases: [archi], unit: UEF, credits: 5, coefficient: 3 }
+          - { id: acad-python, code: PYTHON, name: { fr: Programmation Python, en: Python Programming }, unit: UED, confidence: inferred }
+          - { id: acad-anglais2, code: ANG2, name: { fr: Anglais 2, en: English 2 }, aliases: [anglais], unit: UET }
+  - id: l3
+    semesters:
+      - id: s5
+        modules:
+          - { id: acad-se2, code: SYS.EXP2, name: { fr: Systèmes d'exploitation 2, en: Operating Systems 2 }, aliases: [se2, os], unit: UEF, credits: 6, coefficient: 3 }
+          - { id: acad-reseaux, code: RESEAUX, name: { fr: Réseaux, en: Computer Networks }, aliases: [reseau, networks], unit: UEF, credits: 5, coefficient: 3 }
+          - { id: acad-compil, code: COMPIL, name: { fr: Compilation, en: Compilers }, aliases: [compilateur], unit: UEF, credits: 6, coefficient: 3 }
+          - { id: acad-gl, code: GL, name: { fr: Génie logiciel et POO, en: Software Engineering }, aliases: [genie logiciel, uml], unit: UEF, credits: 5, coefficient: 3 }
+          - { id: acad-graphes, code: TG, name: { fr: Théorie des graphes, en: Graph Theory }, aliases: [graphes], unit: UEF, credits: 4, coefficient: 3, confidence: inferred }
+          - { id: acad-ro, code: ROP, name: { fr: Recherche opérationnelle, en: Operations Research }, aliases: [ro], confidence: inferred }
+          - { id: acad-extr-info, code: EXTR INFOR, name: { fr: EXTR INFOR }, confidence: unknown }
+          - { id: acad-anglais3, code: ANG3, name: { fr: Anglais 3, en: English 3 }, aliases: [anglais], unit: UET }
+      - id: s6
+        modules:
+          - { id: acad-ia, code: IA, name: { fr: Introduction à l'intelligence artificielle, en: Introduction to Artificial Intelligence }, aliases: [ai, intelligence artificielle], confidence: inferred }
+          - { id: acad-web, code: P.WEB, name: { fr: Programmation web, en: Web Programming }, aliases: [web, html, javascript], confidence: inferred }
+          - { id: acad-securite, code: SÉCU, name: { fr: Sécurité informatique, en: Computer Security }, aliases: [securite], confidence: inferred }
+          - { id: acad-client-serveur, code: C SERV, name: { fr: Applications client/serveur, en: Client/Server Applications }, confidence: unknown }
+          - { id: acad-doc-struct, code: DOC STR, name: { fr: Documents structurés, en: Structured Documents }, aliases: [xml], confidence: unknown }
+          - { id: acad-ia-optim, code: IA OPTIM, name: { fr: IA et optimisation, en: AI and Optimization }, confidence: unknown }
+          - { id: acad-pfe, code: PFE, name: { fr: Projet de fin d'études, en: Final Year Project }, aliases: [memoire, projet] }

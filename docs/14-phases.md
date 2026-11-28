@@ -1,6 +1,6 @@
 # 14 — Implementation phases (scaffold → production MVP)
 
-Status: PRD approved on 2026-11-28. This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
+Status: PRD approved on 2026-11-28. Phase 0 done (2026-11-28). Phase 1 done (2026-11-28): 18 tracks, 417 modules (325 still `inferred`/`unknown`, see B1). This plan takes the repository from the current scaffold to a production MVP on GitHub Pages, ready for USTHB Computer Science students.
 
 ## Principles of the plan
 
@@ -56,9 +56,9 @@ Tasks:
 
 Exit checklist:
 
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm e2e` pass locally and in CI
-- [ ] <https://adel2411.github.io/usthb-library/> shows the placeholder, with favicon and assets loading under the base path
-- [ ] A PR shows the CI check; merging to `main` deploys automatically
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm e2e` pass locally and in CI
+- [x] <https://adel2411.github.io/usthb-library/> shows the placeholder, with favicon and assets loading under the base path
+- [x] A PR shows the CI check; merging to `main` deploys automatically
 
 ## Phase 1 — Content layer
 
@@ -79,10 +79,10 @@ Tasks:
 
 Exit checklist:
 
-- [ ] `pnpm validate` passes; a broken ref, duplicate ID or bad semester fails with a clear message (tested)
-- [ ] Drive normalization and resource ID tests pass (≥ 95 % coverage on `src/lib`)
-- [ ] `out/data/catalog.json` and `out/data/modules.csv` are produced by the build and deployed
-- [ ] Module count per track matches the taxonomy doc
+- [x] `pnpm validate` passes; a broken ref, duplicate ID or bad semester fails with a clear message (tested)
+- [x] Drive normalization and resource ID tests pass (≥ 95 % coverage on `src/lib`)
+- [x] `out/data/catalog.json` and `out/data/modules.csv` are produced by the build and deployed
+- [x] Module count per track matches the taxonomy doc
 
 Track B starts here: **B1** — send the "to confirm" list ([02-academic-taxonomy.md](02-academic-taxonomy.md) §7) to class representatives. Answers flow into the YAML by PR whenever they arrive.
 

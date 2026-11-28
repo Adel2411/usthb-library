@@ -189,7 +189,7 @@ export const Resource = z.object({
   description: z.string().max(500).optional(),
   url: z.url(),                           // canonical Drive URL (see section 5)
   driveId: z.string().regex(/^[A-Za-z0-9_-]{10,}$/),
-  driveType: z.enum(["folder", "file", "doc"]),
+  driveType: z.enum(["folder", "file", "doc", "unknown"]),   // "unknown" = /open?id= links
   academicYear: z.string().regex(/^(20\d{2})-(20\d{2})$/).optional(),   // "2024-2025"
   types: z.array(ResourceType).min(1),
   languages: z.array(z.enum(["fr", "en", "ar"])).default(["fr"]),
@@ -234,7 +234,7 @@ Accepted inputs (after trimming and removing tracking parameters):
 |---|---|---|
 | `https://drive.google.com/drive/folders/<id>` (also `/drive/u/<n>/folders/<id>`, `?usp=…`, `?resourcekey=…`) | folder | `https://drive.google.com/drive/folders/<id>` (+ `?resourcekey=<k>` if present) |
 | `https://drive.google.com/file/d/<id>/view` (also `/edit`, `/preview`) | file | `https://drive.google.com/file/d/<id>/view` |
-| `https://drive.google.com/open?id=<id>` | folder or file (unknown) | `https://drive.google.com/open?id=<id>` |
+| `https://drive.google.com/open?id=<id>` | `unknown` | `https://drive.google.com/open?id=<id>` |
 | `https://docs.google.com/{document,presentation,spreadsheets}/d/<id>/…` | doc | `https://docs.google.com/<kind>/d/<id>/view` |
 
 Rejected: any other host, `http://`, shortened links (`goo.gl`, `bit.ly`), `forms` URLs, links with credentials, and IDs shorter than 10 characters.
@@ -264,12 +264,27 @@ type Catalog = {
   tracks: { id: string; f: string; p: Program; c: string; n: LocalizedText; st?: "archived";
             y: { id: YearId; s: { id: SemesterId; m: string[] }[] }[] }[];   // module ids, inheritance resolved
   modules: Record<string, { c: string; n: LocalizedText; cf?: "inferred" | "unknown"; st?: "archived" }>;
-  resources: { id: string; t: string /* targetKey */; ti: string; u: string; dt: "folder"|"file"|"doc";
+  resources: { id: string; t: string /* targetKey */; ti: string; u: string; dt: "folder"|"file"|"doc"|"unknown";
                ay?: string; ty: ResourceType[]; co?: string; st?: "reported" }[];
 };
 ```
 
-## 7. Query layer (`src/lib/content/queries.ts`)
+## 7. Query layer
+
+Files in `src/lib/content/`:
+
+| File | Role |
+|---|---|
+| `schemas.ts` | Zod schemas (this document) |
+| `model.ts` | pure graph builder + integrity checks (`buildFacultyContent`, `ContentError`) |
+| `load.ts` | reads `content/` from disk (Node only); used by the build, `pnpm validate` and tests |
+| `queries.ts` | `import "server-only"`; memoized `getContent()` + page queries + `staticParams` helpers |
+| `ids.ts` | resource IDs, dedup, stable sort |
+| `catalog.ts` | `catalog.json` and `modules.csv` builders |
+
+`load.ts` deliberately has no `server-only` import, so plain `node` scripts can use it. Relative imports inside `src/lib/content` keep the `.ts` extension for the same reason (`allowImportingTsExtensions`). Set `USE_FIXTURES=1` to build with `tests/fixtures/resources/informatique.json` instead of the real resources.
+
+Queries:
 
 These are build-time functions. They are also used by `generateStaticParams`.
 

@@ -1,0 +1,39 @@
+id: master-rsd
+program: master
+code: RSD
+name: { fr: "Réseaux et Systèmes Distribués", en: "Networks and Distributed Systems" }
+department: dsinf
+years:
+  - id: m1
+    semesters:
+      - id: s1
+        modules:
+          - { id: rsd-asgbd, code: "ASGBD", name: { fr: "Administration des SGBD", en: "DBMS Administration" }, confidence: inferred }
+          - { id: rsd-algo-av, code: "ALGO.AV", name: { fr: "Algorithmique avancée et complexité", en: "Advanced Algorithms and Complexity" }, confidence: inferred }
+          - { id: rsd-gp, code: "GP", name: { fr: "Gestion de projet", en: "Project Management" }, confidence: inferred }
+          - { id: rsd-meps, code: "MEPS", name: { fr: "MEPS", en: "MEPS" }, confidence: unknown }
+          - { id: rsd-res-prot, code: "RES PROT", name: { fr: "Réseaux et protocoles", en: "Networks and Protocols" }, confidence: inferred }
+          - { id: rsd-se, code: "SYST", name: { fr: "Systèmes d'exploitation", en: "Operating Systems" }, confidence: inferred }
+          - { id: rsd-anglais1, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s2
+        modules:
+          - { id: rsd-algo-rep, code: "ALGO.REP", name: { fr: "Algorithmique répartie", en: "Distributed Algorithms" }, confidence: inferred }
+          - { id: rsd-multimedia, code: "MULTIMEDIA", name: { fr: "Multimédia", en: "Multimedia" }, confidence: inferred }
+          - { id: rsd-sec-inf, code: "SEC INF", name: { fr: "Sécurité informatique", en: "Computer Security" }, confidence: inferred }
+          - { id: rsd-tech-opt, code: "TECH OPT", name: { fr: "Techniques d'optimisation", en: "Optimization Techniques" }, confidence: inferred }
+          - { id: rsd-verif-for, code: "VERIF FOR", name: { fr: "Vérification formelle", en: "Formal Verification" }, confidence: inferred }
+          - { id: rsd-anglais2, code: "ANG", name: { fr: "Anglais", en: "English" } }
+  - id: m2
+    semesters:
+      - id: s3
+        modules:
+          - { id: rsd-cal-par, code: "CAL.PAR", name: { fr: "Calcul parallèle", en: "Parallel Computing" }, confidence: inferred }
+          - { id: rsd-car, code: "CAR", name: { fr: "CAR", en: "CAR" }, confidence: unknown }
+          - { id: rsd-ing-res, code: "ING-RES", name: { fr: "Ingénierie des réseaux", en: "Network Engineering" }, confidence: inferred }
+          - { id: rsd-res-sf, code: "RES S F", name: { fr: "Réseaux sans fil", en: "Wireless Networks" }, confidence: inferred }
+          - { id: rsd-res-mob, code: "RES MOB", name: { fr: "Réseaux mobiles", en: "Mobile Networks" }, confidence: inferred }
+          - { id: rsd-sys-distr, code: "SYS.DISTR", name: { fr: "Systèmes distribués", en: "Distributed Systems" }, confidence: inferred }
+          - { id: rsd-anglais3, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s4
+        modules:
+          - { id: rsd-memoire, code: "PFE", name: { fr: "Mémoire de fin d'études", en: "Master's Thesis" } }

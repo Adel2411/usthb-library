@@ -1,0 +1,58 @@
+id: ing-soft
+program: ingenieur
+code: SOFT
+name: { fr: Ingénieur Informatique — Génie logiciel, en: Computer Engineering — Software Engineering }
+department: dsinf
+inherits:
+  - { year: ing1, from: ing-tc }
+  - { year: ing2, from: ing-tc }
+years:
+  - id: ing3
+    semesters:
+      - id: s5
+        modules:
+          - { id: soft-gl, code: "GL", name: { fr: "Génie logiciel", en: "Software Engineering" }, confidence: inferred }
+          - { id: soft-algo-avancee, code: "ALGO AV", name: { fr: "Algorithmique et complexité avancées", en: "Advanced Algorithms and Complexity" }, confidence: inferred }
+          - { id: soft-algo-optim, code: "ALGO OPT", name: { fr: "Algorithmique et optimisation", en: "Algorithms and Optimization" }, confidence: inferred }
+          - { id: soft-archi, code: "ARCHI", name: { fr: "Architecture avancée", en: "Advanced Architecture" }, confidence: unknown }
+          - { id: soft-synchro, code: "SYNCHRO", name: { fr: "Synchronisation et programmation concurrente", en: "Synchronization and Concurrent Programming" }, confidence: inferred }
+      - id: s6
+        modules:
+          - { id: soft-compil, code: "COMPIL", name: { fr: "Compilation", en: "Compilers" } }
+          - { id: soft-bdd, code: "BDD", name: { fr: "Bases de données", en: "Databases" } }
+          - { id: soft-analyse-num, code: "ANAL.NUM", name: { fr: "Analyse numérique", en: "Numerical Analysis" } }
+          - { id: soft-conception, code: "CPT.LOG", name: { fr: "Conception logicielle", en: "Software Design" }, confidence: inferred }
+          - { id: soft-web, code: "PWEB", name: { fr: "Programmation web", en: "Web Programming" } }
+          - { id: soft-isec, code: "ISEC", name: { fr: "Introduction à la sécurité", en: "Introduction to Security" }, confidence: inferred }
+  - id: ing4
+    semesters:
+      - id: s7
+        modules:
+          - { id: soft-compil2, code: "COMPIL2", name: { fr: "Compilation 2", en: "Compilers 2" }, confidence: inferred }
+          - { id: soft-bd-avancee, code: "CONCEPT AV BD", name: { fr: "Concepts avancés des bases de données", en: "Advanced Database Concepts" }, confidence: inferred }
+          - { id: soft-data-mining, code: "DATA MINING", name: { fr: "Data mining", en: "Data Mining" }, confidence: inferred }
+          - { id: soft-gp, code: "GP", name: { fr: "Gestion de projet", en: "Project Management" }, confidence: inferred }
+          - { id: soft-ihm, code: "IHM", name: { fr: "Interaction homme-machine", en: "Human-Computer Interaction" }, confidence: inferred }
+          - { id: soft-management, code: "METHOD MAN", name: { fr: "Méthodes de management", en: "Management Methods" }, confidence: inferred }
+          - { id: soft-reseaux, code: "RES-PROT", name: { fr: "Réseaux et protocoles", en: "Networks and Protocols" }, confidence: inferred }
+          - { id: soft-web-avance, code: "WEB AV", name: { fr: "Web avancé et microservices", en: "Advanced Web and Microservices" }, confidence: inferred }
+      - id: s8
+        modules:
+          - { id: soft-archi-log, code: "ARCHI LOG", name: { fr: "Architecture logicielle", en: "Software Architecture" }, confidence: inferred }
+          - { id: soft-archi-sys, code: "ARCHI GEST SYS", name: { fr: "Architecture et gestion des systèmes", en: "Systems Architecture and Management" }, confidence: inferred }
+          - { id: soft-big-data, code: "BIG DATA", name: { fr: "Big Data et bases de données NoSQL", en: "Big Data and NoSQL Databases" }, confidence: inferred }
+          - { id: soft-perf, code: "MEP", name: { fr: "Modélisation et évaluation des performances", en: "Performance Modeling and Evaluation" }, confidence: inferred }
+          - { id: soft-se-mobile, code: "SE MOB", name: { fr: "Systèmes d'exploitation mobiles", en: "Mobile Operating Systems" }, confidence: inferred }
+          - { id: soft-procedes, code: "MGPL", name: { fr: "Modélisation et gestion des procédés logiciels", en: "Software Process Modeling and Management" }, confidence: inferred }
+  - id: ing5
+    semesters:
+      - id: s9
+        modules:
+          - { id: soft-devops, code: "DEVOPS", name: { fr: "DevOps", en: "DevOps" }, confidence: inferred }
+          - { id: soft-securite-log, code: "SÉCU LOG", name: { fr: "Sécurité logicielle", en: "Software Security" }, confidence: inferred }
+          - { id: soft-mobile, code: "DEV MOB", name: { fr: "Développement mobile", en: "Mobile Development" }, confidence: inferred }
+          - { id: soft-embarque, code: "SYS EMB", name: { fr: "Systèmes embarqués", en: "Embedded Systems" }, confidence: inferred }
+          - { id: soft-outils-gl, code: "OUTILS GL", name: { fr: "Concepts et outils pour le génie logiciel", en: "Software Engineering Concepts and Tools" }, confidence: unknown }
+      - id: s10
+        modules:
+          - { id: soft-pfe, code: "PFE", name: { fr: "Projet de fin d'études", en: "Final Year Project" } }

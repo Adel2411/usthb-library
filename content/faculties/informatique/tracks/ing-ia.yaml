@@ -1,0 +1,50 @@
+# AI engineering. ING1 has its own common core since 2026-27; current ING3+ cohorts came through ing-tc.
+id: ing-ia
+program: ingenieur
+code: IA
+name: { fr: Ingénieur Intelligence Artificielle, en: Artificial Intelligence Engineering }
+department: diasd
+inherits:
+  - { year: ing2, from: ing-tc }
+years:
+  - id: ing1
+    semesters:
+      - id: s1
+        modules:
+          - { id: ia-algo, code: "ALGO", name: { fr: "Algorithmique", en: "Algorithms" }, confidence: inferred }
+          - { id: ia-archi, code: "ARCHI", name: { fr: "Architecture des ordinateurs", en: "Computer Architecture" }, confidence: inferred }
+          - { id: ia-algebre-lin, code: "L.ALGEBRA", name: { fr: "Algèbre linéaire", en: "Linear Algebra" }, confidence: inferred }
+          - { id: ia-math, code: "MATH", name: { fr: "Analyse mathématique", en: "Mathematical Analysis" }, confidence: inferred }
+          - { id: ia-stat, code: "STATISTICS", name: { fr: "Statistiques", en: "Statistics" }, confidence: inferred }
+  - id: ing3
+    semesters:
+      - id: s5
+        modules:
+          - { id: ia-analyse-num, code: "ANALYSE NUM", name: { fr: "Analyse numérique", en: "Numerical Analysis" }, confidence: inferred }
+          - { id: ia-admin-bd, code: "ARCHIT ADM", name: { fr: "Architecture et administration des bases de données", en: "Database Architecture and Administration" }, confidence: unknown }
+          - { id: ia-compil, code: "COMPILATION", name: { fr: "Compilation", en: "Compilers" }, confidence: inferred }
+          - { id: ia-jeux-video, code: "CONCEPT.JEUX.VID", name: { fr: "Conception de jeux vidéo", en: "Video Game Design" }, confidence: inferred }
+          - { id: ia-fondements, code: "FONDEMENT IA", name: { fr: "Fondements de l'intelligence artificielle", en: "Foundations of Artificial Intelligence" }, confidence: inferred }
+          - { id: ia-gl, code: "GENIE LOGICIEL", name: { fr: "Génie logiciel", en: "Software Engineering" }, confidence: inferred }
+          - { id: ia-bdd, code: "BDD", name: { fr: "Bases de données", en: "Databases" }, confidence: inferred }
+          - { id: ia-prog-dyn, code: "DYNAMIQUE", name: { fr: "Programmation dynamique", en: "Dynamic Programming" }, confidence: unknown }
+      - id: s6
+        modules:
+          - { id: ia-analyse-num2, code: "ANAL NUM2", name: { fr: "Analyse numérique 2", en: "Numerical Analysis 2" }, confidence: inferred }
+          - { id: ia-ethique, code: "ÉTHIQUE IA", name: { fr: "Éthique de l'IA", en: "AI Ethics" }, confidence: inferred }
+          - { id: ia-gp, code: "GEST PROJ", name: { fr: "Gestion de projet", en: "Project Management" }, confidence: inferred }
+          - { id: ia-securite, code: "INTR SÉCU", name: { fr: "Introduction à la sécurité informatique", en: "Introduction to Computer Security" }, confidence: inferred }
+          - { id: ia-web, code: "PROG WEB", name: { fr: "Programmation web", en: "Web Programming" }, confidence: inferred }
+          - { id: ia-se, code: "SYST EXP", name: { fr: "Systèmes d'exploitation", en: "Operating Systems" }, confidence: inferred }
+          - { id: ia-bd-reparties, code: "BD RÉPARTIES", name: { fr: "Gestion des bases de données réparties", en: "Distributed Database Management" }, confidence: inferred }
+  - id: ing4
+    semesters:
+      - id: s7
+        modules:
+          - { id: ia-hpc, code: "CAL HAUT PERF", name: { fr: "Calcul haute performance", en: "High Performance Computing" }, confidence: inferred }
+          - { id: ia-rcr, code: "REPT CON RAISON", name: { fr: "Représentation des connaissances et raisonnement", en: "Knowledge Representation and Reasoning" }, confidence: inferred }
+          - { id: ia-bi, code: "BUS INTL", name: { fr: "Business Intelligence", en: "Business Intelligence" }, confidence: inferred }
+          - { id: ia-ml, code: "MACH LEARNING", name: { fr: "Machine learning", en: "Machine Learning" }, confidence: inferred }
+          - { id: ia-mod-sim, code: "MOD SIM", name: { fr: "Modélisation et simulation", en: "Modeling and Simulation" }, confidence: inferred }
+          - { id: ia-ro, code: "RECH OPER", name: { fr: "Recherche opérationnelle", en: "Operations Research" }, confidence: inferred }
+          - { id: ia-redaction, code: "TECH REDACTION", name: { fr: "Techniques de rédaction", en: "Technical Writing" }, confidence: inferred }

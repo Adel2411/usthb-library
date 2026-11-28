@@ -1,0 +1,130 @@
+// Builds the resolved, cross-checked content graph from parsed files. Pure (no I/O).
+// Integrity rules: docs/04-data-model.md §3.4.
+import type { Faculty, FacultyRegistry, ModuleDef, Resource, SemesterId, Track, YearId } from "./schemas.ts";
+import { programYears } from "./schemas.ts";
+import type { z } from "zod";
+
+export type Slot = { trackId: string; yearId: YearId; semesterId: SemesterId };
+export type Module = ModuleDef & { slots: Slot[] };
+export type ResolvedSemester = { id: SemesterId; moduleIds: string[] };
+export type ResolvedYear = { id: YearId; inheritedFrom?: string; semesters: ResolvedSemester[] };
+export type ResolvedTrack = Omit<Track, "years" | "inherits"> & { years: ResolvedYear[] };
+
+export type FacultyContent = {
+  faculty: Faculty;
+  tracks: Map<string, ResolvedTrack>;
+  modules: Map<string, Module>;
+  resources: Resource[];
+  resourcesByModule: Map<string, Resource[]>;
+  /** Collection (whole track / year) resources keyed by track id. */
+  collectionsByTrack: Map<string, Resource[]>;
+};
+
+export type Content = {
+  faculties: z.infer<typeof FacultyRegistry>;
+  byFaculty: Map<string, FacultyContent>;
+};
+
+export class ContentError extends Error {
+  readonly issues: string[];
+  constructor(issues: string[]) {
+    super(`Invalid content:\n${issues.map((i) => `  - ${i}`).join("\n")}`);
+    this.name = "ContentError";
+    this.issues = issues;
+  }
+}
+
+function push<K, V>(map: Map<K, V[]>, key: K, value: V) {
+  const list = map.get(key);
+  if (list) list.push(value);
+  else map.set(key, [value]);
+}
+
+export function buildFacultyContent(faculty: Faculty, rawTracks: Track[], resources: Resource[]): { content: FacultyContent; issues: string[] } {
+  const issues: string[] = [];
+  const at = (where: string, msg: string) => issues.push(`[${faculty.id}] ${where}: ${msg}`);
+
+  // 1. Tracks: unique ids, every track listed exactly once in its program's trackOrder.
+  const rawById = new Map<string, Track>();
+  for (const t of rawTracks) {
+    if (rawById.has(t.id)) at(`track ${t.id}`, "duplicate track id");
+    rawById.set(t.id, t);
+  }
+  const ordered = faculty.programs.flatMap((p) => p.trackOrder.map((id) => ({ program: p.id, id })));
+  const listed = new Set<string>();
+  for (const { program, id } of ordered) {
+    const t = rawById.get(id);
+    if (listed.has(id)) at(`trackOrder`, `"${id}" listed twice`);
+    listed.add(id);
+    if (!t) at(`trackOrder`, `unknown track "${id}"`);
+    else if (t.program !== program) at(`trackOrder`, `"${id}" is a ${t.program} track, listed under ${program}`);
+  }
+  for (const id of rawById.keys()) if (!listed.has(id)) at(`track ${id}`, "missing from its program trackOrder");
+
+  // 2. Module definitions: globally unique ids.
+  const modules = new Map<string, Module>();
+  for (const t of rawTracks)
+    for (const y of t.years)
+      for (const s of y.semesters)
+        for (const entry of s.modules) {
+          if ("ref" in entry) continue;
+          if (modules.has(entry.id)) at(`track ${t.id}`, `duplicate module id "${entry.id}"`);
+          else modules.set(entry.id, { ...entry, slots: [] });
+        }
+
+  // 3. Refs resolve; record slots.
+  for (const t of rawTracks)
+    for (const y of t.years)
+      for (const s of y.semesters)
+        for (const entry of s.modules) {
+          const id = "ref" in entry ? entry.ref : entry.id;
+          const mod = modules.get(id);
+          if (!mod) at(`track ${t.id} ${y.id} ${s.id}`, `unknown module ref "${id}"`);
+          else mod.slots.push({ trackId: t.id, yearId: y.id, semesterId: s.id });
+        }
+
+  // 4. Inheritance resolves (same program, year defined by the source, no chains/cycles).
+  const tracks = new Map<string, ResolvedTrack>();
+  for (const t of rawTracks) {
+    const own = new Map(t.years.map((y) => [y.id, y]));
+    const years: ResolvedYear[] = [];
+    for (const yearId of programYears[t.program]) {
+      const ownYear = own.get(yearId);
+      const inh = t.inherits.find((i) => i.year === yearId);
+      if (ownYear) {
+        years.push({ id: yearId, semesters: ownYear.semesters.map((s) => ({ id: s.id, moduleIds: s.modules.map((e) => ("ref" in e ? e.ref : e.id)) })) });
+      } else if (inh) {
+        const src = rawById.get(inh.from);
+        const srcYear = src?.years.find((y) => y.id === yearId);
+        if (!src) at(`track ${t.id}`, `inherits from unknown track "${inh.from}"`);
+        else if (src.program !== t.program) at(`track ${t.id}`, `inherits from "${inh.from}" of another program`);
+        else if (src.id === t.id) at(`track ${t.id}`, "inherits from itself");
+        else if (!srcYear) at(`track ${t.id}`, `"${inh.from}" does not define year ${yearId} (inheritance cannot chain)`);
+        else years.push({ id: yearId, inheritedFrom: src.id, semesters: srcYear.semesters.map((s) => ({ id: s.id, moduleIds: s.modules.map((e) => ("ref" in e ? e.ref : e.id)) })) });
+      }
+    }
+    tracks.set(t.id, { id: t.id, program: t.program, code: t.code, name: t.name, department: t.department, status: t.status, mode: t.mode, years });
+  }
+
+  // 5. Resources: unique ids, faculty matches, targets exist.
+  const seen = new Set<string>();
+  const resourcesByModule = new Map<string, Resource[]>();
+  const collectionsByTrack = new Map<string, Resource[]>();
+  for (const r of resources) {
+    if (seen.has(r.id)) at(`resource ${r.id}`, "duplicate resource id");
+    seen.add(r.id);
+    if (r.faculty !== faculty.id) at(`resource ${r.id}`, `belongs to faculty "${r.faculty}"`);
+    if (r.target.kind === "module") {
+      if (!modules.has(r.target.moduleId)) at(`resource ${r.id}`, `unknown module "${r.target.moduleId}"`);
+      push(resourcesByModule, r.target.moduleId, r);
+    } else {
+      const { trackId, year } = r.target;
+      const track = tracks.get(trackId);
+      if (!track) at(`resource ${r.id}`, `unknown track "${trackId}"`);
+      else if (year && !track.years.some((y) => y.id === year)) at(`resource ${r.id}`, `track "${track.id}" has no year ${year}`);
+      push(collectionsByTrack, trackId, r);
+    }
+  }
+
+  return { content: { faculty, tracks, modules, resources, resourcesByModule, collectionsByTrack }, issues };
+}

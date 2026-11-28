@@ -1,0 +1,65 @@
+# Security track is taught in English: French names repeat the English ones.
+id: ing-sec
+program: ingenieur
+code: SEC
+name: { fr: Ingénieur Informatique — Sécurité, en: Computer Engineering — Security }
+department: dsinf
+inherits:
+  - { year: ing1, from: ing-tc }
+  - { year: ing2, from: ing-tc }
+years:
+  - id: ing3
+    semesters:
+      - id: s5
+        modules:
+          - { id: sec-adv-prog, code: "ADV PROG", name: { fr: "Advanced Programming", en: "Advanced Programming" }, confidence: inferred }
+          - { id: sec-bi, code: "BI", name: { fr: "Business Intelligence", en: "Business Intelligence" }, confidence: unknown }
+          - { id: sec-compil, code: "COMPIL", name: { fr: "Compilation", en: "Compilation" }, confidence: inferred }
+          - { id: sec-crypto, code: "CRYPTO", name: { fr: "Cryptography", en: "Cryptography" }, confidence: inferred }
+          - { id: sec-or, code: "OR", name: { fr: "Operational Research", en: "Operational Research" }, confidence: inferred }
+          - { id: sec-se, code: "SE", name: { fr: "Software Engineering", en: "Software Engineering" }, confidence: inferred }
+          - { id: sec-web, code: "WEB DEV", name: { fr: "Web Development", en: "Web Development" }, confidence: inferred }
+          - { id: sec-theory, code: "THEORY", name: { fr: "Theory of Computation", en: "Theory of Computation" }, confidence: unknown }
+          - { id: sec-coding, code: "CODING", name: { fr: "Coding Theory", en: "Coding Theory" }, confidence: unknown }
+      - id: s6
+        modules:
+          - { id: sec-adv-db, code: "ADV DB", name: { fr: "Advanced Databases", en: "Advanced Databases" }, confidence: inferred }
+          - { id: sec-adv-crypto, code: "ADV CRYPT", name: { fr: "Advanced Cryptography", en: "Advanced Cryptography" }, confidence: inferred }
+          - { id: sec-ai, code: "AI NOTIONS", name: { fr: "AI Notions", en: "AI Notions" }, confidence: inferred }
+          - { id: sec-cloud, code: "CLOUD", name: { fr: "Cloud Computing", en: "Cloud Computing" }, confidence: inferred }
+          - { id: sec-mobile, code: "MOB DEV", name: { fr: "Mobile Development", en: "Mobile Development" }, confidence: inferred }
+          - { id: sec-mod-sim, code: "MOD-SIM", name: { fr: "Modeling and Simulation", en: "Modeling and Simulation" }, confidence: inferred }
+          - { id: sec-signal, code: "SIGNAL", name: { fr: "Signal Processing", en: "Signal Processing" }, confidence: inferred }
+          - { id: sec-principles, code: "PRINCIPLES", name: { fr: "Security Principles", en: "Security Principles" }, confidence: inferred }
+  - id: ing4
+    semesters:
+      - id: s7
+        modules:
+          - { id: sec-adv-os, code: "ADV OS", name: { fr: "Advanced Operating Systems", en: "Advanced Operating Systems" }, confidence: inferred }
+          - { id: sec-sys-sec, code: "COMP SYS SEC", name: { fr: "Computer Systems Security", en: "Computer Systems Security" }, confidence: inferred }
+          - { id: sec-constraint, code: "CONSTRAINT", name: { fr: "Constraint Programming", en: "Constraint Programming" }, confidence: unknown }
+          - { id: sec-contract, code: "PROG BY CONTRACT", name: { fr: "Programming by Contract", en: "Programming by Contract" }, confidence: unknown }
+          - { id: sec-adv-net, code: "ADV NET", name: { fr: "Advanced Networks", en: "Advanced Networks" }, confidence: inferred }
+          - { id: sec-malware, code: "MALWARE", name: { fr: "Malware Analysis", en: "Malware Analysis" }, confidence: inferred }
+          - { id: sec-critical, code: "CRITICAL THINKING", name: { fr: "Critical Thinking and Creativity Skills", en: "Critical Thinking and Creativity Skills" }, confidence: inferred }
+      - id: s8
+        modules:
+          - { id: sec-iam, code: "IAM", name: { fr: "Identity and Access Management", en: "Identity and Access Management" }, confidence: inferred }
+          - { id: sec-net-sec, code: "NET SEC", name: { fr: "Network Security", en: "Network Security" }, confidence: inferred }
+          - { id: sec-secure-dev, code: "SEC SOFT DEV", name: { fr: "Secure Software Development", en: "Secure Software Development" }, confidence: inferred }
+          - { id: sec-wireless, code: "WIR MOB NET SEC", name: { fr: "Wireless and Mobile Network Security", en: "Wireless and Mobile Network Security" }, confidence: inferred }
+          - { id: sec-cyber, code: "CYBER SEC", name: { fr: "Cyber Security", en: "Cyber Security" }, confidence: inferred }
+          - { id: sec-os-sec, code: "OS SEC", name: { fr: "Operating Systems Security", en: "Operating Systems Security" }, confidence: inferred }
+  - id: ing5
+    semesters:
+      - id: s9
+        modules:
+          - { id: sec-devops, code: "DEVOPS", name: { fr: "DevOps", en: "DevOps" }, confidence: inferred }
+          - { id: sec-forensics, code: "FORENSICS", name: { fr: "Digital Forensics", en: "Digital Forensics" }, confidence: inferred }
+          - { id: sec-embedded, code: "EMB SEC", name: { fr: "Embedded Systems Security", en: "Embedded Systems Security" }, confidence: inferred }
+          - { id: sec-ethical-hacking, code: "ETHICAL HACKING", name: { fr: "Ethical Hacking", en: "Ethical Hacking" }, confidence: inferred }
+          - { id: sec-pm, code: "PM", name: { fr: "Project Management", en: "Project Management" }, confidence: inferred }
+          - { id: sec-research, code: "RESEARCH", name: { fr: "Research Methodology", en: "Research Methodology" }, confidence: unknown }
+      - id: s10
+        modules:
+          - { id: sec-pfe, code: "PFE", name: { fr: "Projet de fin d'études", en: "Final Year Project" } }

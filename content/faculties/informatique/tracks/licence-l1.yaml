@@ -1,0 +1,25 @@
+# L1 Informatique — common first year of the presential licences (ACAD, ISIL).
+id: licence-l1
+program: licence
+code: L1
+name: { fr: L1 Informatique (tronc commun), en: L1 Computer Science (common year) }
+years:
+  - id: l1
+    semesters:
+      - id: s1
+        modules:
+          - { id: l1-algo1, code: ALGO1, name: { fr: Algorithmique et structures de données 1, en: Algorithms and Data Structures 1 }, aliases: [algo, asd1, algorithmique] }
+          - { id: l1-analyse1, code: ANALY1, name: { fr: Analyse 1, en: Calculus 1 }, aliases: [analyse, ana1] }
+          - { id: l1-algebre1, code: ALG1, name: { fr: Algèbre 1, en: Algebra 1 }, aliases: [algebre] }
+          - { id: l1-strm1, code: STR M1, name: { fr: Structure machine 1, en: Computer Structure 1 }, aliases: [structure machine, sm1], confidence: inferred }
+          - { id: l1-mp, code: MP, name: { fr: Mécanique du point, en: Point Mechanics (Physics 1) }, aliases: [physique, mecanique], confidence: inferred }
+          - { id: l1-tce1, code: TCE1, name: { fr: Terminologie et techniques de communication et d'expression 1 }, confidence: unknown }
+      - id: s2
+        modules:
+          - { id: l1-algo2, code: ALGO2, name: { fr: Algorithmique et structures de données 2, en: Algorithms and Data Structures 2 }, aliases: [algo, asd2] }
+          - { id: l1-analyse2, code: ANALY2, name: { fr: Analyse 2, en: Calculus 2 }, aliases: [analyse, ana2] }
+          - { id: l1-algebre2, code: ALG2, name: { fr: Algèbre 2, en: Algebra 2 }, aliases: [algebre] }
+          - { id: l1-strm2, code: STR M2, name: { fr: Structure machine 2, en: Computer Structure 2 }, aliases: [structure machine, sm2], confidence: inferred }
+          - { id: l1-proba-stat, code: STAT, name: { fr: Probabilités et statistiques, en: Probability and Statistics }, aliases: [proba, statistiques], confidence: inferred }
+          - { id: l1-elec, code: ELEC, name: { fr: Électricité, en: Electricity (Physics 2) }, aliases: [physique 2], confidence: inferred }
+          - { id: l1-opm, code: OPM, name: { fr: Outils de programmation pour les mathématiques, en: Programming Tools for Mathematics }, confidence: unknown }

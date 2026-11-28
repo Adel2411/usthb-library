@@ -1,0 +1,555 @@
+{
+  "generated": true,
+  "faculty": "informatique",
+  "syncedAt": "2026-11-01T00:00:00.000Z",
+  "count": 25,
+  "resources": [
+    {
+      "id": "res_k55h4ejxiv",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "licence-acad",
+        "year": "l2"
+      },
+      "title": "Drive complet L2 ACAD",
+      "url": "https://drive.google.com/drive/folders/124dW2tXAV7995HjfnGTgHKsdYgE",
+      "driveId": "124dW2tXAV7995HjfnGTgHKsdYgE",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_dpizrrseez",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "licence-isil"
+      },
+      "title": "Drive ISIL (L2 + L3)",
+      "url": "https://drive.google.com/drive/folders/1eguNT9k3N98U1DOJrNtWyZCmgXQ",
+      "driveId": "1eguNT9k3N98U1DOJrNtWyZCmgXQ",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_q2uakhikfo",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "licence-l1",
+        "year": "l1"
+      },
+      "title": "Drive L1 Informatique",
+      "url": "https://drive.google.com/drive/folders/1ZcXATHjlHyOhOyLnfy2XF-F4H2Q",
+      "driveId": "1ZcXATHjlHyOhOyLnfy2XF-F4H2Q",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_ijw62vxjxc",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "acad-bdd"
+      },
+      "title": "TD SQL corrigés",
+      "url": "https://drive.google.com/drive/folders/1hPHW8AbnqHG70Ti5BY7VLO8LEDY",
+      "driveId": "1hPHW8AbnqHG70Ti5BY7VLO8LEDY",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_s22mvye3i7",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "acad-compil"
+      },
+      "title": "Examens 2019–2025",
+      "url": "https://drive.google.com/drive/folders/1DJHw1AJVC1tAL1-IQ6BUEcDXUe8",
+      "driveId": "1DJHw1AJVC1tAL1-IQ6BUEcDXUe8",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_tea5lj3goa",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "acad-poo"
+      },
+      "title": "Projets Java",
+      "url": "https://drive.google.com/drive/folders/1tdhMx-Mv-YZR6OqJNH9rhsNLQLY",
+      "driveId": "1tdhMx-Mv-YZR6OqJNH9rhsNLQLY",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "projets"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_qhar7dkiil",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "acad-reseaux"
+      },
+      "title": "Cours réseaux",
+      "url": "https://drive.google.com/drive/folders/141ZwaDJ5ZMHzd5EELplylIPR7jI",
+      "driveId": "141ZwaDJ5ZMHzd5EELplylIPR7jI",
+      "driveType": "folder",
+      "academicYear": "2023-2024",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "reported"
+    },
+    {
+      "id": "res_icns7md4u5",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "acad-se1"
+      },
+      "title": "Cours et TP Linux",
+      "url": "https://drive.google.com/drive/folders/1M-TEf2fY5dxTbfYOfbR-pijZtf8",
+      "driveId": "1M-TEf2fY5dxTbfYOfbR-pijZtf8",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_6ybe6jtp6i",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "acad-thl"
+      },
+      "title": "EMD + corrigés",
+      "url": "https://drive.google.com/drive/folders/1J-EY88NDcnkyvYfZ9cPvyXtApzM",
+      "driveId": "1J-EY88NDcnkyvYfZ9cPvyXtApzM",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "contributor": "Club Algo",
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_toogujavpm",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "acad-thl"
+      },
+      "title": "Séries de TD",
+      "url": "https://drive.google.com/drive/folders/13EY2zvSh1fsJK4Xqwd_CjA2xnzA",
+      "driveId": "13EY2zvSh1fsJK4Xqwd_CjA2xnzA",
+      "driveType": "folder",
+      "academicYear": "2023-2024",
+      "types": [
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_rqynlwcddi",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "acad-thl"
+      },
+      "title": "Cours (slides)",
+      "url": "https://drive.google.com/drive/folders/1Sx_g-PbWankekTCTxTpW-E5AKwI",
+      "driveId": "1Sx_g-PbWankekTCTxTpW-E5AKwI",
+      "driveType": "folder",
+      "academicYear": "2022-2023",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_zzgsiar2gg",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "il-asgbd"
+      },
+      "title": "Oracle : cours et TP",
+      "url": "https://drive.google.com/drive/folders/1EUa0f1MDHW4YOynqahL5AAz75Js",
+      "driveId": "1EUa0f1MDHW4YOynqahL5AAz75Js",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_bckuqgezrg",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-sfsd"
+      },
+      "title": "TP SFSD",
+      "url": "https://drive.google.com/drive/folders/1EqWgIVw7K717z6SFZAF4ZvaovnM",
+      "driveId": "1EqWgIVw7K717z6SFZAF4ZvaovnM",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "tp"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_vzmt75puff",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-thl"
+      },
+      "title": "Examens THL ingénieur",
+      "url": "https://drive.google.com/drive/folders/1E3gvt0lpXKZc64nU0XAqp12egtA",
+      "driveId": "1E3gvt0lpXKZc64nU0XAqp12egtA",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_wgverx63dx",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "isil-bd1"
+      },
+      "title": "Cours BD1",
+      "url": "https://drive.google.com/drive/folders/1e2I4vtq2l5_lwoIN4moC3qkTHes",
+      "driveId": "1e2I4vtq2l5_lwoIN4moC3qkTHes",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_hucrwranje",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "isil-gl2"
+      },
+      "title": "UML : TD + examens",
+      "url": "https://drive.google.com/drive/folders/1e3DT6PzOpLox_4cG32hZTmrobsw",
+      "driveId": "1e3DT6PzOpLox_4cG32hZTmrobsw",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "td",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_5de2eq6eiw",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "l1-algebre1"
+      },
+      "title": "Cours complet + exercices",
+      "url": "https://drive.google.com/drive/folders/1tHS2lKvV1-D4sw1eI1T0eKNl_2o",
+      "driveId": "1tHS2lKvV1-D4sw1eI1T0eKNl_2o",
+      "driveType": "folder",
+      "academicYear": "2023-2024",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "contributor": "Yasmine B.",
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_uyca6j76ev",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "l1-algo1"
+      },
+      "title": "Cours et TD corrigés",
+      "url": "https://drive.google.com/drive/folders/1R2jH81VaxKcmIE7tRpbMbqWTnhI",
+      "driveId": "1R2jH81VaxKcmIE7tRpbMbqWTnhI",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "contributor": "Club Algo",
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_6xy3hpetea",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "l1-algo1"
+      },
+      "title": "Examens EMD 2018–2024",
+      "url": "https://drive.google.com/drive/folders/1zwPobMqGHNSeLKlDvHStPvKZEDs",
+      "driveId": "1zwPobMqGHNSeLKlDvHStPvKZEDs",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_ndoy33iesr",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "l1-algo2"
+      },
+      "title": "TP en C",
+      "url": "https://drive.google.com/drive/folders/1-_yBIl8Rb6T3fA9vp8YrfSq4bnM",
+      "driveId": "1-_yBIl8Rb6T3fA9vp8YrfSq4bnM",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "tp"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_o66mmnwoej",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "l1-analyse1"
+      },
+      "title": "Séries de TD",
+      "url": "https://drive.google.com/drive/folders/1eWw52sH-TOBEWlWi2lCyicMPGD4",
+      "driveId": "1eWw52sH-TOBEWlWi2lCyicMPGD4",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_fdc6p2n2nm",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "l1-strm1"
+      },
+      "title": "Résumés structure machine",
+      "url": "https://drive.google.com/drive/folders/1rUde-2bKTf7SUTuTAiUlx0V9dwU",
+      "driveId": "1rUde-2bKTf7SUTuTAiUlx0V9dwU",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "resumes"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_xwwvdauyxj",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-crypto"
+      },
+      "title": "Cryptography lectures",
+      "url": "https://drive.google.com/drive/folders/1KnmeYBNz8poX_HwLefuutno8z7A",
+      "driveId": "1KnmeYBNz8poX_HwLefuutno8z7A",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_gwjw4x6chr",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sii-metaheuristiques"
+      },
+      "title": "Cours métaheuristiques",
+      "url": "https://drive.google.com/drive/folders/1etbMVicrEfKGJ0RLx4Y4KTMZqI4",
+      "driveId": "1etbMVicrEfKGJ0RLx4Y4KTMZqI4",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "livres"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    },
+    {
+      "id": "res_36mlhfptzy",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sii-tal"
+      },
+      "title": "TP NLP",
+      "url": "https://drive.google.com/drive/folders/1OJK59Ez7KUbToVkKQ_X1v-n0d7s",
+      "driveId": "1OJK59Ez7KUbToVkKQ_X1v-n0d7s",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "tp",
+        "projets"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-01",
+      "status": "active"
+    }
+  ]
+}

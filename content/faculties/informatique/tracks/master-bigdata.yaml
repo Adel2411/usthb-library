@@ -1,0 +1,46 @@
+id: master-bigdata
+program: master
+code: BIGDATA
+name: { fr: "Big Data Analytics", en: "Big Data Analytics" }
+department: dsinf
+years:
+  - id: m1
+    semesters:
+      - id: s1
+        modules:
+          - { id: bd-bado, code: "BADO", name: { fr: "BADO", en: "BADO" }, confidence: unknown }
+          - { id: bd-cpsi, code: "CPSI", name: { fr: "CPSI", en: "CPSI" }, confidence: unknown }
+          - { id: bd-gp, code: "GP", name: { fr: "Gestion de projet", en: "Project Management" }, confidence: inferred }
+          - { id: bd-graphes, code: "GR.BIGD", name: { fr: "Graphes et big data", en: "Graphs and Big Data" }, confidence: inferred }
+          - { id: bd-opl, code: "OPL", name: { fr: "OPL", en: "OPL" }, confidence: unknown }
+          - { id: bd-poo, code: "POO", name: { fr: "Programmation orientée objet", en: "Object-Oriented Programming" }, confidence: inferred }
+          - { id: bd-prog-av, code: "PRAVAN", name: { fr: "Programmation avancée", en: "Advanced Programming" }, confidence: inferred }
+          - { id: bd-ssad, code: "SSAD", name: { fr: "SSAD", en: "SSAD" }, confidence: unknown }
+          - { id: bd-ordonnancement, code: "TH.ORD", name: { fr: "Théorie de l'ordonnancement", en: "Scheduling Theory" }, confidence: inferred }
+          - { id: bd-veille, code: "VT", name: { fr: "Veille technologique", en: "Technology Watch" }, confidence: inferred }
+          - { id: bd-anglais1, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s2
+        modules:
+          - { id: bd-ana-don, code: "ANAL DON", name: { fr: "Analyse de données", en: "Data Analysis" }, confidence: inferred }
+          - { id: bd-arch-bdd, code: "ARCH BDD", name: { fr: "Architecture des bases de données", en: "Database Architecture" }, confidence: inferred }
+          - { id: bd-entreposage, code: "ENTR DON", name: { fr: "Entreposage de données", en: "Data Warehousing" }, confidence: inferred }
+          - { id: bd-etuc, code: "ETUC", name: { fr: "ETUC", en: "ETUC" }, confidence: unknown }
+          - { id: bd-sig-edg, code: "SIG-EDG", name: { fr: "SIG-EDG", en: "SIG-EDG" }, confidence: unknown }
+          - { id: bd-amp, code: "AMP", name: { fr: "AMP", en: "AMP" }, confidence: unknown }
+          - { id: bd-tca, code: "TCA", name: { fr: "TCA", en: "TCA" }, confidence: unknown }
+          - { id: bd-anglais2, code: "ANG", name: { fr: "Anglais", en: "English" } }
+  - id: m2
+    semesters:
+      - id: s3
+        modules:
+          - { id: bd-anadiss, code: "ANADISS", name: { fr: "ANADISS", en: "ANADISS" }, confidence: unknown }
+          - { id: bd-bdabd, code: "BDABD", name: { fr: "BDABD", en: "BDABD" }, confidence: unknown }
+          - { id: bd-desin, code: "DESIN", name: { fr: "DESIN", en: "DESIN" }, confidence: unknown }
+          - { id: bd-optdis, code: "OPTDIS", name: { fr: "Optimisation distribuée", en: "Distributed Optimization" }, confidence: inferred }
+          - { id: bd-solo, code: "SOLO", name: { fr: "SOLO", en: "SOLO" }, confidence: unknown }
+          - { id: bd-tbi-sig, code: "TBI-SIG", name: { fr: "TBI-SIG", en: "TBI-SIG" }, confidence: unknown }
+          - { id: bd-tiad, code: "TIAD", name: { fr: "TIAD", en: "TIAD" }, confidence: unknown }
+          - { id: bd-anglais3, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s4
+        modules:
+          - { id: bd-memoire, code: "PFE", name: { fr: "Mémoire de fin d'études", en: "Master's Thesis" } }

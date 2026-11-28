@@ -1,0 +1,42 @@
+id: master-ssi
+program: master
+code: SSI
+name: { fr: "Sécurité des Systèmes Informatiques", en: "Computer Systems Security" }
+department: dsinf
+years:
+  - id: m1
+    semesters:
+      - id: s1
+        modules:
+          - { id: ssi-arch-res, code: "ARCH.RES", name: { fr: "Architecture des réseaux", en: "Network Architecture" }, confidence: inferred }
+          - { id: ssi-arith-mod, code: "ARITH.MOD", name: { fr: "Arithmétique modulaire", en: "Modular Arithmetic" }, confidence: inferred }
+          - { id: ssi-complexite, code: "COMPLEXITE", name: { fr: "Complexité algorithmique", en: "Algorithmic Complexity" }, confidence: inferred }
+          - { id: ssi-intr-secu, code: "INTR.SECU", name: { fr: "Introduction à la sécurité", en: "Introduction to Security" }, confidence: inferred }
+          - { id: ssi-syst, code: "SYST", name: { fr: "Systèmes d'exploitation", en: "Operating Systems" }, confidence: inferred }
+          - { id: ssi-vtbda, code: "VTBDA", name: { fr: "VTBDA", en: "VTBDA" }, confidence: unknown }
+          - { id: ssi-anglais1, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s2
+        modules:
+          - { id: ssi-admin-tun, code: "ADMIN TUN", name: { fr: "ADMIN TUN", en: "ADMIN TUN" }, confidence: unknown }
+          - { id: ssi-algo-rep, code: "ALGO REP", name: { fr: "Algorithmique répartie", en: "Distributed Algorithms" }, confidence: inferred }
+          - { id: ssi-crypto, code: "CRYPTO", name: { fr: "Cryptographie", en: "Cryptography" }, confidence: inferred }
+          - { id: ssi-pol-cont-acc, code: "POL CONT ACC", name: { fr: "Politiques de contrôle d'accès", en: "Access Control Policies" }, confidence: inferred }
+          - { id: ssi-sec-res, code: "SEC RES", name: { fr: "Sécurité des réseaux", en: "Network Security" }, confidence: inferred }
+          - { id: ssi-sec-res-sf, code: "SEC RES S.F", name: { fr: "Sécurité des réseaux sans fil", en: "Wireless Network Security" }, confidence: inferred }
+          - { id: ssi-sec-system, code: "SEC SYSTEM", name: { fr: "Sécurité système", en: "System Security" }, confidence: inferred }
+          - { id: ssi-sur-ff, code: "SUR F.F", name: { fr: "Sûreté de fonctionnement", en: "Dependability" }, confidence: inferred }
+  - id: m2
+    semesters:
+      - id: s3
+        modules:
+          - { id: ssi-aut-sec, code: "AUT SEC", name: { fr: "AUT SEC", en: "AUT SEC" }, confidence: unknown }
+          - { id: ssi-meop, code: "MEOP", name: { fr: "MEOP", en: "MEOP" }, confidence: unknown }
+          - { id: ssi-modelisation, code: "MODELISATION", name: { fr: "Modélisation", en: "Modeling" }, confidence: inferred }
+          - { id: ssi-pssr, code: "PSSR", name: { fr: "PSSR", en: "PSSR" }, confidence: unknown }
+          - { id: ssi-sec-ctrl-traf, code: "SEC CTRL TRAF", name: { fr: "Sécurité et contrôle de trafic", en: "Traffic Security and Control" }, confidence: inferred }
+          - { id: ssi-sec-apl, code: "SEC.APL", name: { fr: "Sécurité applicative", en: "Application Security" }, confidence: inferred }
+          - { id: ssi-sec-sys-av, code: "SEC.SYS AV", name: { fr: "Sécurité système avancée", en: "Advanced System Security" }, confidence: inferred }
+          - { id: ssi-anglais3, code: "ANG", name: { fr: "Anglais", en: "English" } }
+      - id: s4
+        modules:
+          - { id: ssi-memoire, code: "PFE", name: { fr: "Mémoire de fin d'études", en: "Master's Thesis" } }

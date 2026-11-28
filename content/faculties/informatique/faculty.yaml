@@ -1,0 +1,24 @@
+id: informatique
+name: { fr: Faculté d'Informatique, en: Faculty of Computer Science }
+departments:
+  - { id: dsinf, code: DSINF, name: { fr: Département des Systèmes Informatiques, en: Department of Computer Systems } }
+  - { id: diasd, code: DIASD, name: { fr: Département d'Intelligence Artificielle et Sciences des Données, en: Department of Artificial Intelligence and Data Science } }
+programs:
+  - id: licence
+    name: { fr: Licence, en: Bachelor (Licence) }
+    description: { fr: "3 ans (L1–L3), système LMD.", en: "3 years (L1–L3), LMD system." }
+    trackOrder: [licence-l1, licence-acad, licence-isil, licence-sigl, licence-gtr]
+  - id: ingenieur
+    name: { fr: Ingénieur, en: Engineering }
+    description: { fr: "5 ans (ING1–ING5).", en: "5 years (ING1–ING5)." }
+    trackOrder: [ing-tc, ing-soft, ing-sec, ing-ia]
+  - id: master
+    name: { fr: Master, en: Master }
+    description: { fr: "2 ans (M1–M2), système LMD.", en: "2 years (M1–M2), LMD system." }
+    trackOrder: [master-il, master-rsd, master-sii, master-ssi, master-hpc, master-bioinfo, master-iv, master-bigdata, master-mind]
+links:
+  - { label: { fr: Site de la faculté, en: Faculty website }, url: "https://finfo.usthb.dz/" }
+  - { label: { fr: Emplois du temps, en: Timetables }, url: "https://finfo.usthb.dz/etudes/emploi-du-temps" }
+  - { label: { fr: Planning des examens, en: Exam schedules }, url: "https://finfo.usthb.dz/etudes/planning-des-examens" }
+  - { label: { fr: Espace étudiant (ENT), en: Student portal (ENT) }, url: "https://ent.usthb.dz/" }
+  - { label: { fr: Campus virtuel, en: Virtual campus }, url: "https://campusvirtuel.usthb.dz/" }
