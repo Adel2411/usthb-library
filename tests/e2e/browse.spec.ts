@@ -3,11 +3,11 @@ import { expect, test } from "@playwright/test";
 
 // These tests need the fixture resources: build with USE_FIXTURES=1 (CI does this for e2e).
 
-test("home → track → year → module → Drive in 3 clicks", async ({ page }) => {
+test("home → year → specialty → module → Drive in 3 clicks", async ({ page }) => {
   await page.goto("fr/");
-  await page.getByRole("link", { name: /Informatique académique/ }).click();
-  await expect(page).toHaveURL(/\/fr\/informatique\/licence-acad\/$/);
-  await page.getByRole("link", { name: /^L2/ }).click();
+  await page.getByRole("link", { name: "L2", exact: true }).click();
+  await expect(page).toHaveURL(/\/fr\/browse\/#l2$/);
+  await page.locator("#l2").getByRole("link", { name: /ACAD/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("L2 ACAD");
   await page.getByRole("link", { name: /THL/ }).first().click();
   await expect(page).toHaveURL(/\/fr\/informatique\/m\/acad-thl\/$/);

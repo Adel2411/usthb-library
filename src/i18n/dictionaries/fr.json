@@ -43,7 +43,8 @@
     "examples": "Exemples :",
     "contributeTitle": "Tu as un Drive utile ?",
     "contributeBody": "Partage-le en une minute. Les modérateurs le vérifient, puis il apparaît ici.",
-    "titleLine2": "Réussis tes examens."
+    "titleLine2": "Réussis tes examens.",
+    "yearsLabel": "Ou va directement à ton année"
   },
   "resource": {
     "open": "Ouvrir",
@@ -153,7 +154,9 @@
     "isMine": "C'est mon parcours",
     "semester": "Semestre {n}",
     "loading": "Chargement…",
-    "error": "Impossible de charger le catalogue."
+    "error": "Impossible de charger le catalogue.",
+    "settingTitle": "Mon parcours",
+    "saved": "Enregistré. L'accueil s'ouvre maintenant sur tes modules."
   },
   "favorites": {
     "title": "Favoris",
@@ -242,5 +245,10 @@
     "dark": "Sombre",
     "light": "Clair",
     "language": "Langue"
+  },
+  "browse": {
+    "title": "Parcourir",
+    "body": "Choisis ton année, puis ta spécialité.",
+    "cycles": "Cycles"
   }
 }

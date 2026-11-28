@@ -43,7 +43,8 @@
     "examples": "Examples:",
     "contributeTitle": "Got a useful Drive?",
     "contributeBody": "Share it in a minute. Moderators check it, then it shows up here.",
-    "titleLine2": "Ace your exams."
+    "titleLine2": "Ace your exams.",
+    "yearsLabel": "Or jump to your year"
   },
   "resource": {
     "open": "Open",
@@ -153,7 +154,9 @@
     "isMine": "This is my track",
     "semester": "Semester {n}",
     "loading": "Loading…",
-    "error": "Couldn't load the catalog."
+    "error": "Couldn't load the catalog.",
+    "settingTitle": "My track",
+    "saved": "Saved. Home now opens on your modules."
   },
   "favorites": {
     "title": "Favorites",
@@ -242,5 +245,10 @@
     "dark": "Dark",
     "light": "Light",
     "language": "Language"
+  },
+  "browse": {
+    "title": "Browse",
+    "body": "Pick your year, then your specialty.",
+    "cycles": "Programs"
   }
 }

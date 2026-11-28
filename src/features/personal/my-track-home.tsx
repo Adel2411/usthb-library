@@ -4,7 +4,7 @@ import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { useState } from "react";
 import { ModuleTile } from "@/components/catalog/module-tile";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { routes } from "@/features/catalog/routes";
 import { useCatalog } from "@/features/catalog/use-catalog";
 import { format, pick, plural } from "@/i18n/format";
@@ -12,23 +12,22 @@ import { useI18n } from "@/i18n/i18n-provider";
 import { useStoredValue } from "@/lib/storage";
 import { FavoriteButton } from "./favorite-button";
 import { isOddSemesterTime, myTrack } from "./stores";
-import { TrackPicker } from "./track-picker";
 
-/** Home block: picker when no track is saved, otherwise the student's modules for the current semester. */
+/** Home block: the student's modules for the current semester. Nothing until a track is saved (Settings or a year page). */
 export function MyTrackHome() {
   const { locale, messages } = useI18n();
   const t = messages.myTrack;
   const saved = useStoredValue(myTrack);
-  const { catalog, failed } = useCatalog();
-  const [editing, setEditing] = useState(false);
+  const { catalog, failed } = useCatalog(saved !== null);
   const [semesterChoice, setSemesterChoice] = useState<string | null>(null);
 
   const card = "flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 shadow-inset";
+  if (!saved) return null;
   if (failed) return <section className={card}><p className="text-sm text-danger">{t.error}</p></section>;
   // Reserve the final height while the catalog loads (no layout shift): picker card, or the modules grid.
   if (!catalog) {
     return (
-      <section aria-busy="true" className={`${card} ${saved ? "min-h-[34rem] md:min-h-[26rem]" : "min-h-[24.5rem] md:min-h-[13.625rem]"}`}>
+      <section aria-busy="true" className={`${card} min-h-[34rem] md:min-h-[26rem]`}>
         <p className="text-sm text-fg-subtle">{t.loading}</p>
       </section>
     );
@@ -37,17 +36,7 @@ export function MyTrackHome() {
   const track = saved ? catalog.tracks.find((tr) => tr.id === saved.track) : undefined;
   const year = track?.y.find((y) => y.id === saved?.year);
 
-  if (!saved || !track || !year || editing) {
-    return (
-      <section aria-labelledby="my-track-title" className={card}>
-        <div className="flex flex-col gap-1">
-          <h2 id="my-track-title" className="text-base text-fg">{t.title}</h2>
-          <p className="text-sm text-fg-muted">{t.body}</p>
-        </div>
-        <TrackPicker catalog={catalog} initial={saved} onDone={() => setEditing(false)} />
-      </section>
-    );
-  }
+  if (!track || !year) return null;
 
   const label = `${year.id.toUpperCase()} ${track.c}`;
   const defaultSemester = year.s.find((_, i) => (i % 2 === 0) === isOddSemesterTime())?.id ?? year.s[0]?.id;
@@ -74,7 +63,7 @@ export function MyTrackHome() {
               ))}
             </ToggleGroup>
           )}
-          <Button size="sm" variant="ghost" onClick={() => setEditing(true)}>{t.change}</Button>
+          <ButtonLink size="sm" variant="ghost" href={`/${locale}/settings/`}>{t.change}</ButtonLink>
         </div>
       </div>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4">

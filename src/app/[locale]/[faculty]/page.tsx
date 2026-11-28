@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/layout/page-header";
-import { BrowsePrograms } from "@/features/catalog/browse-programs";
+import { BrowseYears } from "@/features/catalog/browse-years";
 import { pageMetadata } from "@/features/catalog/metadata";
 import { routes } from "@/features/catalog/routes";
 import { format, pick } from "@/i18n/format";
@@ -34,7 +34,7 @@ export default async function FacultyPage({ params }: PageProps<"/[locale]/[facu
       >
         <p className="text-sm text-fg-muted">{t.home.browseBody}</p>
       </PageHeader>
-      <BrowsePrograms locale={locale} facultyId={faculty} t={t} />
+      <BrowseYears locale={locale} facultyId={faculty} t={t} />
     </>
   );
 }

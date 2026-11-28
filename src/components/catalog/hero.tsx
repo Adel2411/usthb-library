@@ -1,18 +1,16 @@
 import { HeroArt } from "./hero-art";
 
-/** Glass hero card (Mass "Get Inspired" card): headline, subtitle, slot for search/examples, chrome art. */
+/** Centered hero (search first, like Trésor ESI): mark, headline, subtitle, then the search slot. */
 export function Hero({ title, subtitle, children }: { title: React.ReactNode; subtitle: string; children?: React.ReactNode }) {
   return (
-    // z-10 (no overflow clip on the card): the search dropdown must float over the sections below.
-    <section className="relative isolate z-10 rounded-xl border border-line bg-surface bg-[linear-gradient(135deg,rgb(255_255_255/0.07),rgb(255_255_255/0.01)_60%)] p-6 shadow-inset md:p-8 lg:min-h-56">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-xl">
-        <HeroArt className="absolute end-4 top-1/2 hidden h-52 w-auto -translate-y-1/2 md:block lg:end-8 lg:h-60" />
+    // z-10 and no overflow clip: the search dropdown must float over the sections below.
+    <section className="relative isolate z-10 flex min-h-[min(68dvh,38rem)] flex-col items-center justify-center gap-5 rounded-2xl border border-line bg-surface bg-[linear-gradient(160deg,rgb(255_255_255/0.07),rgb(255_255_255/0.01)_60%)] px-4 py-8 text-center shadow-inset md:px-10 md:py-12">
+      <HeroArt className="h-20 w-auto md:h-24" />
+      <div className="flex flex-col gap-2">
+        <h1 className="text-[1.875rem] leading-tight font-normal text-balance text-fg md:text-[2.5rem]">{title}</h1>
+        <p className="text-sm text-pretty text-fg-muted md:text-base">{subtitle}</p>
       </div>
-      <div className="flex max-w-md flex-col gap-3">
-        <h1 className="text-[1.75rem] leading-tight font-normal text-fg lg:text-[2.25rem]">{title}</h1>
-        <p className="text-sm text-fg-muted">{subtitle}</p>
-        {children}
-      </div>
+      <div className="flex w-full max-w-xl flex-col gap-5 text-start">{children}</div>
     </section>
   );
 }

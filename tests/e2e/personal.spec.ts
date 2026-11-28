@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("pick my track once, then home opens on my modules", async ({ page }) => {
-  await page.goto("fr/");
+test("pick my track once in settings, then home opens on my modules", async ({ page }) => {
+  await page.goto("fr/settings/");
   await page.getByLabel("Spécialité").selectOption("licence-acad");
   await page.getByLabel("Année").selectOption("l2");
   await page.getByRole("button", { name: "Enregistrer" }).click();
-  await expect(page.getByRole("heading", { name: "Tes modules — L2 ACAD" })).toBeVisible();
-  await page.reload();
+  await page.goto("fr/");
   await expect(page.getByRole("heading", { name: "Tes modules — L2 ACAD" })).toBeVisible();
   await page.getByRole("button", { name: "S4" }).click();
   await expect(page.getByRole("link", { name: /THL/ }).first()).toBeVisible();

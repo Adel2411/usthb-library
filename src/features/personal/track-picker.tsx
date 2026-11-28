@@ -13,6 +13,7 @@ const select = "h-11 w-full rounded-md border border-line-strong bg-surface-2 px
 
 /** Program → specialty → year, saved on the device. */
 export function TrackPicker({ catalog, initial, onDone }: { catalog: Catalog; initial: MyTrack | null; onDone: () => void }) {
+  // Saving is the only action: the picker lives on the Settings page.
   const { locale, messages } = useI18n();
   const t = messages.myTrack;
   const initialTrack = initial ? catalog.tracks.find((tr) => tr.id === initial.track) : undefined;
@@ -64,7 +65,6 @@ export function TrackPicker({ catalog, initial, onDone }: { catalog: Catalog; in
       </div>
       <div className="flex gap-2">
         <Button type="submit" variant="primary">{t.save}</Button>
-        {initial && <Button variant="ghost" onClick={onDone}>{t.cancel}</Button>}
       </div>
     </form>
   );
