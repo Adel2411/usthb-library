@@ -6,7 +6,7 @@ const production = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://docs.google.com",
   "manifest-src 'self'",
   "worker-src 'self'",
   "base-uri 'self'",

@@ -7,7 +7,8 @@ export const routes = {
   track: (locale: Locale, faculty: string, track: string) => `/${locale}/${faculty}/${track}/`,
   trackYear: (locale: Locale, faculty: string, track: string, year: string) => `/${locale}/${faculty}/${track}/${year}/`,
   module: (locale: Locale, faculty: string, module: string) => `/${locale}/${faculty}/m/${module}/`,
-  contribute: (locale: Locale) => `/${locale}/contribute/`,
+  contribute: (locale: Locale, query?: Record<string, string>) => `/${locale}/contribute/${query ? `?${new URLSearchParams(query)}` : ""}`,
+  report: (locale: Locale, query?: Record<string, string>) => `/${locale}/report/${query ? `?${new URLSearchParams(query)}` : ""}`,
   browse: (locale: Locale, year?: string) => `/${locale}/browse/${year ? `#${year}` : ""}`,
   about: (locale: Locale) => `/${locale}/about/`,
 } as const;

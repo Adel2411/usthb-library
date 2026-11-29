@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-// Mobile first, every screen (docs/15-ux-research.md D7). Runs once (desktop project) with explicit viewports.
+// Mobile first, every screen. Runs once (desktop project) with explicit viewports.
 const widths = [320, 360, 375, 390, 414, 768, 820, 1024, 1280, 1440, 1920, 2560];
 const pages = [
   "en/",

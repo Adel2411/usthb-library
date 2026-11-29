@@ -13,7 +13,7 @@ const icon = { "aria-hidden": true, strokeWidth: 1.75 } as const;
 
 /**
  * Top bar on every screen; bottom tab bar on phones (< 768 px). No sidebar: 4 destinations only.
- * Content width scales with the root font size (docs/15-ux-research.md D2, D5).
+ * Content width scales with the root font size.
  */
 export function AppShell({ locale, t, children }: { locale: Locale; t: Dictionary; children: React.ReactNode }) {
   const base = `/${locale}`;

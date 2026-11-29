@@ -1,29 +1,13 @@
-// Where "Ajouter une ressource" leads: the prefilled Google Form when configured, else the Contribute page.
-import { trackLabel, yearLabel } from "@/features/catalog/labels";
+// Where "Add a resource" leads: the site's own form, with the module or year already picked.
 import { routes } from "@/features/catalog/routes";
 import type { Locale } from "@/i18n/config";
 import type { Module, ResolvedTrack } from "@/lib/content/model";
-import type { SemesterId, YearId } from "@/lib/content/schemas";
-import { submitFormUrl, type SubmitPrefill } from "@/lib/forms";
+import type { YearId } from "@/lib/content/schemas";
 
-export type ContributeAction = { href: string; external: boolean };
+export type ContributeAction = { href: string };
 
-function action(locale: Locale, prefill?: SubmitPrefill): ContributeAction {
-  const url = submitFormUrl(prefill);
-  return url ? { href: url, external: true } : { href: routes.contribute(locale), external: false };
-}
+const action = (locale: Locale, query?: Record<string, string>): ContributeAction => ({ href: routes.contribute(locale, query)});
 
 export const genericContribute = (locale: Locale) => action(locale);
-
-export function moduleContribute(locale: Locale, mod: Module, slot?: { track: ResolvedTrack; yearId: YearId; semesterId: SemesterId }) {
-  return action(locale, {
-    moduleId: mod.id,
-    moduleName: `${mod.code} · ${mod.name.fr}`,
-    scope: "module",
-    ...(slot ? { track: trackLabel(slot.track), year: yearLabel(slot.yearId), semester: slot.semesterId.toUpperCase() } : {}),
-  });
-}
-
-export function trackYearContribute(locale: Locale, track: ResolvedTrack, yearId: YearId) {
-  return action(locale, { track: trackLabel(track), year: yearLabel(yearId), scope: "collection" });
-}
+export const moduleContribute = (locale: Locale, mod: Module) => action(locale, { module: mod.id });
+export const trackYearContribute = (locale: Locale, track: ResolvedTrack, yearId: YearId) => action(locale, { track: track.id, year: yearId });

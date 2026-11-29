@@ -2,7 +2,7 @@ import { InlineScript } from "@/components/inline-script";
 import { storageKey } from "@/lib/storage-key";
 import { basePath } from "@/lib/base-path";
 
-// "/" redirects to the saved language, English by default. docs/15-ux-research.md D3.
+// "/" redirects to the saved language, English by default.
 const redirectScript = `(function(){var l="en";try{if(JSON.parse(localStorage.getItem(${JSON.stringify(storageKey("locale"))}))==="fr")l="fr"}catch(e){}location.replace(${JSON.stringify(basePath)}+"/"+l+"/")})()`;
 
 export default function RootRedirect() {

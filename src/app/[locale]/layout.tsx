@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     description: t.meta.description,
     applicationName: site.name,
     alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}/`])) },
-    openGraph: { siteName: site.name, locale, type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }] },
+    openGraph: { siteName: site.name, locale, type: "website", images: [{ url: `/og/${locale}/home.png`, width: 1200, height: 630, alt: site.name }] },
     twitter: { card: "summary_large_image" },
   };
 }

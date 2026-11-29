@@ -1,18 +1,16 @@
 // Maps published Sheet rows to validated resources. Pure; used by scripts/sync-resources.ts.
 // Column contract and rules: docs/05-contribution-pipeline.md §4–5.
-import { formOptions } from "../../config/forms.ts";
+import { CONTACT } from "../contact.ts";
 import { normalizeDriveUrl } from "../drive.ts";
 import { dedupeResources, resourceId, sortResources } from "./ids.ts";
-import type { FacultyContent, ResolvedTrack } from "./model.ts";
+import type { FacultyContent } from "./model.ts";
 import { Resource, ResourceType, SemesterId, YearId, type ResourceTarget } from "./schemas.ts";
 
-// Published tab headers. form_* columns are the contributor's answers (module ID pre-filled by the site);
-// module_id / collection_* are optional moderator overrides that win when filled.
+// Published tab headers = Form A question titles (values are IDs sent by the site) plus moderator columns
+// (*_final, status, approved_at) that win when filled.
 export const SHEET_COLUMNS = [
-  "status", "url", "title", "title_final",
-  "form_module_id", "form_track", "form_year", "form_semester", "form_scope",
-  "module_id", "collection_track", "collection_year", "collection_semester",
-  "types", "types_final", "academic_year", "languages", "contributor", "approved_at",
+  "status", "url", "title", "title_final", "types", "types_final", "academic_year", "languages",
+  "scope", "module_id", "module_id_final", "track", "year", "semester", "contributor", "approved_at",
 ] as const;
 export type SheetRow = Partial<Record<(typeof SHEET_COLUMNS)[number], string>>;
 export type Rejected = { row: number; reason: string };
@@ -20,7 +18,6 @@ export type Rejected = { row: number; reason: string };
 const clean = (s: string | undefined, max: number) =>
   (s ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
-const CONTACT = /@|https?:|www\.|\d{6,}|\+?\d[\d\s.-]{7,}\d/i;
 
 /** Sheets dates come as "2026-11-02", "02/11/2026" or "2/11/2026 14:03:00". */
 export function parseSheetDate(value: string | undefined, fallback: string): string {
@@ -32,28 +29,22 @@ export function parseSheetDate(value: string | undefined, fallback: string): str
   return fallback;
 }
 
+const ids = (value: string | undefined) => (value ?? "").split(/[,;]/).map((v) => v.trim().toLowerCase()).filter(Boolean);
+
 function parseTypes(row: SheetRow): ResourceType[] {
-  const final = (row.types_final ?? "").split(/[,;]/).map((t) => t.trim().toLowerCase()).filter(Boolean);
-  if (final.length) return final.filter((t): t is ResourceType => ResourceType.safeParse(t).success);
-  const labels = formOptions.types as Record<string, ResourceType>;
-  return (row.types ?? "").split(",").map((t) => labels[t.trim()]).filter((t): t is ResourceType => !!t);
+  const valid = (list: string[]) => [...new Set(list.filter((t): t is ResourceType => ResourceType.safeParse(t).success))];
+  const final = valid(ids(row.types_final));
+  return final.length ? final : valid(ids(row.types));
 }
 
 function parseLanguages(row: SheetRow): ("fr" | "en")[] {
-  const map = formOptions.languages as Record<string, "fr" | "en">;
-  const langs = (row.languages ?? "").split(",").map((l) => map[l.trim()]).filter((l): l is "fr" | "en" => !!l);
+  const langs = ids(row.languages).filter((l): l is "fr" | "en" => l === "fr" || l === "en");
   return langs.length ? [...new Set(langs)] : ["fr"];
 }
 
-export type SyncOptions = {
-  /** Track option label used in the form (e.g. "L2–L3 ACAD"), to map form answers back to track ids. */
-  trackLabel: (track: ResolvedTrack) => string;
-};
-
-export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today: string, { trackLabel }: SyncOptions): { resources: Resource[]; rejected: Rejected[] } {
+export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today: string): { resources: Resource[]; rejected: Rejected[] } {
   const rejected: Rejected[] = [];
   const accepted: Resource[] = [];
-  const trackByLabel = new Map([...faculty.tracks.values()].map((t) => [trackLabel(t), t.id]));
 
   rows.forEach((row, i) => {
     const n = i + 2; // spreadsheet row number (header is row 1)
@@ -65,23 +56,20 @@ export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today
     if (!link) return reject("not a Google Drive/Docs link");
 
     let target: ResourceTarget;
-    // Moderator overrides first, then the contributor's answers.
-    const moduleId = (row.module_id || row.form_module_id || "").trim().toLowerCase();
-    const wholeYear = (row.form_scope ?? "").trim() === formOptions.scope.collection;
-    const trackId = (row.collection_track || (wholeYear ? trackByLabel.get((row.form_track ?? "").trim()) : "") || "").trim();
-    const yearValue = row.collection_year || (wholeYear ? row.form_year : "") || "";
-    const semesterValue = row.collection_semester || (wholeYear && row.form_semester !== formOptions.wholeYear ? row.form_semester : "") || "";
+    // Moderator override first, then the contributor's answers.
+    const moduleId = (row.module_id_final || row.module_id || "").trim().toLowerCase();
+    const trackId = (row.scope ?? "").trim() === "collection" ? (row.track ?? "").trim().toLowerCase() : "";
     if (moduleId) {
       if (!faculty.modules.has(moduleId)) return reject(`unknown module_id "${moduleId}"`);
       target = { kind: "module", moduleId };
     } else if (trackId) {
       const track = faculty.tracks.get(trackId);
-      if (!track) return reject(`unknown collection_track "${trackId}"`);
-      const year = YearId.safeParse(yearValue.trim().toLowerCase());
-      const semester = SemesterId.safeParse(semesterValue.trim().toLowerCase());
+      if (!track) return reject(`unknown track "${trackId}"`);
+      const year = YearId.safeParse((row.year ?? "").trim().toLowerCase());
+      const semester = SemesterId.safeParse((row.semester ?? "").trim().toLowerCase());
       if (year.success && !track.years.some((y) => y.id === year.data)) return reject(`track "${trackId}" has no year ${year.data}`);
       target = { kind: "collection", trackId, ...(year.success ? { year: year.data } : {}), ...(semester.success ? { semester: semester.data } : {}) };
-    } else return reject("no module: fill module_id (or collection_track for a whole-year drive)");
+    } else return reject("no module: fill module_id_final");
 
     const contributor = clean(row.contributor, 60);
     const academicYear = clean(row.academic_year, 9);

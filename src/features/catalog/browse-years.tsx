@@ -8,7 +8,7 @@ import { yearLabel } from "./labels";
 import { routes } from "./routes";
 
 /**
- * Year first, then specialty (docs/15-ux-research.md D4): every student knows their year;
+ * Year first, then specialty: every student knows their year;
  * many L1 students have no specialty yet. Each year lists the specialties taught that year.
  */
 export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyId: string; t: Dictionary }) {

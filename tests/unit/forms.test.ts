@@ -1,26 +1,20 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { forms } from "@/config/forms";
-import { reportFormUrl, submitFormUrl } from "@/lib/forms";
+import { formBody } from "@/lib/forms";
 
-const submit = { ...forms.submit };
-afterEach(() => Object.assign(forms.submit, submit));
-
-describe("prefilled form URLs", () => {
-  it("returns null while the form is not configured", () => {
-    expect(forms.submit.url === null ? submitFormUrl({ moduleId: "acad-thl" }) : null).toBeNull();
-    expect(forms.report.url === null ? reportFormUrl("res_x", "https://drive.google.com/x") : null).toBeNull();
+describe("formBody", () => {
+  it("maps keys to entry IDs and skips empty answers", () => {
+    const body = formBody("submit", { url: " https://drive.google.com/x ", types: "td,examens", notes: "  " });
+    expect(body.get(forms.submit.fields.url)).toBe("https://drive.google.com/x");
+    expect(body.get(forms.submit.fields.types)).toBe("td,examens");
+    expect(body.has(forms.submit.fields.notes)).toBe(false);
   });
 
-  it("encodes prefilled values with the form's exact option labels", () => {
-    Object.assign(forms.submit, {
-      url: "https://docs.google.com/forms/d/e/FORM/viewform",
-      fields: { moduleId: "entry.1", track: "entry.2", year: "entry.3", semester: "entry.4", moduleName: "entry.5", scope: "entry.6" },
-    });
-    const url = new URL(submitFormUrl({ moduleId: "acad-thl", track: "L2–L3 ACAD", year: "L2", semester: "S4", moduleName: "THL · Théorie des langages", scope: "module" }) ?? "");
-    expect(url.searchParams.get("usp")).toBe("pp_url");
-    expect(url.searchParams.get("entry.1")).toBe("acad-thl");
-    expect(url.searchParams.get("entry.2")).toBe("L2–L3 ACAD");
-    expect(url.searchParams.get("entry.6")).toBe("One module");
-    expect(url.searchParams.has("entry.0")).toBe(false);
+  it("posts to formResponse endpoints with unique entry IDs", () => {
+    for (const form of Object.values(forms)) {
+      expect(form.action).toMatch(/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/);
+      const ids = Object.values(form.fields);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
   });
 });

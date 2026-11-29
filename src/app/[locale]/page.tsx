@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return pageMetadata({ locale, path: "/" });
 }
 
-/** One task: search. Personal blocks appear only once they have content (docs/15-ux-research.md D1). */
+/** One task: search. Personal blocks appear only once they have content. */
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();

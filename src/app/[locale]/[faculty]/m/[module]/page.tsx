@@ -11,7 +11,6 @@ import { pageMetadata } from "@/features/catalog/metadata";
 import { ResourceList } from "@/features/catalog/resource-list";
 import { FavoriteButton } from "@/features/personal/favorite-button";
 import { moduleContribute } from "@/features/contribute/contribute-action";
-import { ExternalButton } from "@/components/ui/button";
 import { routes } from "@/features/catalog/routes";
 import { format, pick } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
@@ -53,10 +52,8 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
   const slots = slotLabels(faculty, moduleId);
   const primary = slots[0];
   const resources = getModuleResources(faculty, moduleId);
-  const contribute = moduleContribute(locale, mod, primary ? { track: primary.track, yearId: primary.slot.yearId, semesterId: primary.slot.semesterId } : undefined);
-  const addButton = contribute.external ? (
-    <ExternalButton href={contribute.href} variant="primary" size="sm">{t.cta.action}</ExternalButton>
-  ) : (
+  const contribute = moduleContribute(locale, mod);
+  const addButton = (
     <ButtonLink href={contribute.href} variant="primary" size="sm">{t.cta.action}</ButtonLink>
   );
   const yearDrives = primary ? (getTrackYear(faculty, primary.track.id, primary.slot.yearId)?.collections ?? []) : [];

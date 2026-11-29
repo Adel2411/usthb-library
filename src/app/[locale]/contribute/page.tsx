@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/layout/page-header";
-import { ExternalButton } from "@/components/ui/button";
+import { Suspense } from "react";
 import { pageMetadata } from "@/features/catalog/metadata";
-import { genericContribute } from "@/features/contribute/contribute-action";
+import { ContributeForm } from "@/features/contribute/contribute-form";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { routes } from "@/features/catalog/routes";
@@ -24,21 +24,16 @@ export default async function ContributePage({ params }: PageProps<"/[locale]/co
   if (!isLocale(locale)) notFound();
   const t = await getDictionary(locale);
   const c = t.contribute;
-  const form = genericContribute(locale);
 
   return (
     <>
-      <PageHeader crumbs={[{ label: t.nav.home, href: routes.home(locale) }, { label: c.title }]} breadcrumbLabel={t.nav.breadcrumb} action={{ ...form, label: t.cta.action }} title={c.title}>
+      <PageHeader crumbs={[{ label: t.nav.home, href: routes.home(locale) }, { label: c.title }]} breadcrumbLabel={t.nav.breadcrumb} title={c.title}>
         <p className={`${p} max-w-prose`}>{c.intro}</p>
       </PageHeader>
 
-      <div className="flex flex-col items-start gap-2 rounded-xl border border-line bg-surface p-5 shadow-inset">
-        {form.external ? (
-          <ExternalButton href={form.href} variant="primary" size="lg">{c.open}</ExternalButton>
-        ) : (
-          <p className={p}>{c.notReady}</p>
-        )}
-      </div>
+      <Suspense>
+        <ContributeForm t={c.form} />
+      </Suspense>
 
       <section className={section}>
         <h2 className={h2}>{c.stepsTitle}</h2>
