@@ -1,0 +1,136 @@
+---
+name: add-drive
+description: Turn public Google Drive links of USTHB study material into USTHB Library contributions. Reads each Drive, works out the program, year, semester, module and content type (lectures, TD, TP, exams…), shows the entries for approval, then submits them to library.microclub.info. Use when someone shares USTHB Drive links, optionally with hints like "2025-2026 M2 MIV".
+argument-hint: <drive-link> [more links…] [hints, e.g. "2024-2025 ING3 SEC"]
+allowed-tools: Bash(node *) Read Write
+license: MIT
+compatibility: Needs Node.js 18+ and internet access. No browser, account or API key.
+---
+
+# Add Drive links to USTHB Library
+
+[USTHB Library](https://library.microclub.info) is a free catalog of Google Drive study resources for USTHB Computer Science students. Each catalog entry is one Drive link placed on one **module** (for example THL in L2 ACAD S4) or one **whole year or track** (a "collection"). Moderators approve every submission before it goes live.
+
+Input: $ARGUMENTS
+
+The input holds one or more Drive links plus optional free-text hints (academic year, program, specialty, module).
+
+## Golden rule: only certain entries
+
+The goal is **correct** entries, not many entries. Create an entry only when the folder or file names make the placement obvious. When in doubt, leave it out and list it under "Skipped" with the reason. Never guess a module from a vague name like "Cours", "Drive", "Divers" or "New folder". Never submit:
+
+- links you could not open (private, deleted, sign-in required);
+- personal data: student lists, groups, teams, mailing lists, grades, phone numbers, attendance sheets (often Google Sheets named "groups", "binômes", "teams", "responses", "liste");
+- links that are not Google Drive or Google Docs;
+- non-study content (club events, administrative forms, PFE company contacts).
+
+## Scripts
+
+They live in `scripts/` next to this file. In Claude Code, use `${CLAUDE_SKILL_DIR}/scripts/…`.
+
+| Script | Does |
+|---|---|
+| `node scripts/list-drive.mjs <link> [depth=3]` | Lists a public folder as a tree (names, sub-folder links). For a single file or Doc link, prints its title. No browser needed. |
+| `node scripts/catalog.mjs [filter…]` | Prints the live catalog: tracks, years, semesters, module IDs and names. Filter by words, e.g. `master iv`, `ing-sec ing4`, `licence-acad`. |
+| `node scripts/submit.mjs <entries.json> --dry-run` | Validates entries against the live catalog (module exists, semester matches, link not already published, no duplicates). Sends nothing. |
+| `node scripts/submit.mjs <entries.json>` | Sends the valid entries to the contribution form. Only after the user approves. |
+
+## Workflow
+
+1. **Read every link.** Run `list-drive.mjs` on each one (depth 3 is usually enough; go deeper on a sub-folder only when its name is not clear yet). Mark inaccessible links as skipped.
+2. **Load the catalog** for the programs involved: `catalog.mjs <filter>` (or no filter if the program is unknown). Use only module IDs and track IDs printed by this script.
+3. **Map folders to entries**, following "Mapping rules" below. Prefer one entry per module folder. Add a whole-year collection for a top folder only when it clearly covers one year of one track and has no personal data inside.
+4. **Write the entries** to a JSON file in a temporary location (see "Entry format") and run `submit.mjs entries.json --dry-run`. Fix or drop every invalid entry. An entry marked "already published" is dropped, not resent.
+5. **Show the user** a summary and wait for an explicit yes. Use the "Report" format below.
+6. **On approval**, run `submit.mjs entries.json` (no `--dry-run`). Report how many were sent, and that they go live after a moderator approves them. Do not resubmit on a partial failure without asking: list what failed.
+
+## Mapping rules
+
+### Programs, years and semesters
+
+USTHB Computer Science has three programs. Semesters are numbered per program:
+
+| Program | Years | Semesters |
+|---|---|---|
+| Licence (LMD) | `l1`, `l2`, `l3` | L1 = s1 s2, L2 = s3 s4, L3 = s5 s6 |
+| Ingénieur (ING, 5 years) | `ing1` … `ing5` | ING1 = s1 s2, ING2 = s3 s4, ING3 = s5 s6, ING4 = s7 s8, ING5 = s9 s10 |
+| Master | `m1`, `m2` | M1 = s1 s2, M2 = s3 s4 |
+
+- A folder named "S1" inside an ING5 drive means the first semester of that year, so `s9`. Convert relative semester names (S1/S2, "1st semester", "2ème semestre") to the program's numbering.
+- "3rd year" is `l3` in Licence but `ing3` in the engineering program: the program must be clear from names or hints.
+- Common hint words: MIV or IV = `master-iv`, SII = `master-sii`, SSI = `master-ssi`, RSD = `master-rsd`, IL = `master-il`, HPC = `master-hpc`, BIOINFO = `master-bioinfo`, BIGDATA = `master-bigdata`, ACAD = `licence-acad`, ISIL = `licence-isil`, SIGL = `licence-sigl`, Cyber/Security/SEC = `ing-sec`, Software/GL/SOFT = `ing-soft`, IA/AI = `ing-ia`, tronc commun/TC (ING1-ING2) = `ing-tc`. Confirm with `catalog.mjs`.
+- When `catalog.mjs` says a year is "shared with track X", use track X's modules for that year.
+
+### Modules
+
+Match a folder to a module when its name is the module's code, name or an obvious variant in French or English: "BDD" = bases de données, "Compile" = compilation, "RO" = recherche opérationnelle / operational research, "GL" = génie logiciel / software engineering, "SE" can be système d'exploitation or software engineering (decide from the track's module list), "Anum" = analyse numérique, "DM" = data mining when the semester has that module. The module must be in the **same track, year and semester** as the folder's location. If two modules could fit, or none, skip the folder.
+
+### Content types
+
+Set `types` from what is inside the folder (sub-folder and file names). Use only these values:
+
+| Value | Name hints |
+|---|---|
+| `cours` | cours, cour, lectures, chapitres, slides, support |
+| `td` | TD, série, exercices, tutorial |
+| `tp` | TP, lab, labo, practical |
+| `examens` | examen, exam, EMD, interro, contrôle, test, partiel, rattrapage |
+| `corriges` | corrigé, correction, solution, sol |
+| `resumes` | résumé, summary, fiche, cheat sheet |
+| `projets` | projet, mini-projet, project |
+| `livres` | livre, book, ouvrage |
+| `autre` | videos, records, playlists, articles, anything else |
+
+A folder that only holds exams of several modules of one semester becomes a **collection** for that semester with `types` `examens` (plus `corriges` when solutions are there).
+
+### Academic year
+
+Fill `academic_year` only when names or hints give it ("2024-2025", "2025", a promo year from which the year can be computed). A student promo that started year 1 in 2022-2023 was in year 3 in 2024-2025. Otherwise leave it empty. Use `several` for drives that mix many years.
+
+### Language
+
+`fr` by default. `en` when the course and file names are in English (common in ING SEC, ING IA and some masters). Both (`fr,en`) when clearly mixed.
+
+### Titles
+
+3 to 120 characters, in the language of the material, in the form "Module name: what it contains", for example `Bases de données: cours, TD, TP et solutions` or `ING3 SOFT S6: examens et corrigés`. No emojis, no personal names unless they are part of a meaningful label.
+
+## Entry format
+
+`entries.json` is an array. Every entry has these fields:
+
+| Field | Required | Value |
+|---|---|---|
+| `url` | yes | Google Drive folder/file or Google Docs link |
+| `title` | yes | 3 to 120 characters |
+| `types` | yes | array or comma list from the content types table |
+| `scope` | yes | `module` or `collection` |
+| `module_id` | for `module` | module ID from `catalog.mjs` |
+| `track` | for `collection` | track ID from `catalog.mjs` (optional for `module`: helps when a module is shared by several tracks) |
+| `year` | no | year ID (`l2`, `ing4`, `m1`…). Empty on a collection means the whole track |
+| `semester` | no | semester ID (`s1` … `s10`). Empty on a collection means the whole year |
+| `academic_year` | no | `2024-2025`, `several` or empty |
+| `languages` | no | `fr`, `en` or both (default `fr`) |
+| `contributor` | no | a name or club to credit, only if the user gives one (max 60 characters, no email or phone) |
+| `notes` | no | short note for moderators, never published |
+
+Example:
+
+```json
+[
+  { "url": "https://drive.google.com/drive/folders/1AbC…", "title": "Théorie des langages: examens et corrigés", "types": ["examens", "corriges"], "scope": "module", "module_id": "acad-thl", "academic_year": "2024-2025", "languages": ["fr"] },
+  { "url": "https://drive.google.com/drive/folders/1XyZ…", "title": "M2 IV S3: examens", "types": ["examens"], "scope": "collection", "track": "master-iv", "year": "m2", "semester": "s3" }
+]
+```
+
+These fields map one to one to the website's contribution form (<https://library.microclub.info/en/contribute/>), which `submit.mjs` posts to. The form has no other fields.
+
+## Report
+
+Before submitting, show:
+
+1. **Ready to submit (N)**: a table with title, placement (module code and name, or "track year semester"), types, academic year.
+2. **Skipped (M)**: each link or folder with a short reason (ambiguous, no matching module, private, personal data, not study material).
+3. One question: submit the N entries?
+
+After submitting: "Sent N entries. They appear on library.microclub.info after a moderator approves them." List any failures.

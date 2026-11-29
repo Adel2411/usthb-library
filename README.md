@@ -26,6 +26,22 @@ Every course, tutorial, lab and past exam of your year, in one place. **USTHB Li
 
 Got a useful Drive? Open [the contribution page](https://library.microclub.info/en/contribute/), paste the link and pick the module. It goes live after a quick check.
 
+### Lots of Drives and no time to sort them?
+
+Let your AI coding agent do it. The `add-drive` skill reads public Drive links, works out the year, specialty, module and content (lectures, TD, exams…), shows you what it found, and submits only the entries it is sure about once you approve.
+
+```bash
+npx skills add Adel2411/usthb-library --skill add-drive
+```
+
+Then, in Claude Code, Codex, Cursor or any agent that supports skills:
+
+```text
+/add-drive https://drive.google.com/drive/folders/... https://drive.google.com/drive/folders/... "2025-2026 M2 MIV"
+```
+
+Hints are optional. Unclear or private folders are skipped, never guessed.
+
 ---
 
 <p align="center"><sub>Independent student project, not affiliated with USTHB.</sub></p>
