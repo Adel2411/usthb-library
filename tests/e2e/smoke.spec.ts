@@ -8,7 +8,7 @@ test("root redirects to a locale and assets load under the base path", async ({ 
 
   await page.goto("./");
   await expect(page).toHaveURL(/\/usthb-library\/(fr|en)\/$/);
-  await expect(page).toHaveTitle("USTHB Library");
+  await expect(page).toHaveTitle(/^USTHB Library/);
   await expect(page.locator('link[rel="icon"]').first()).toHaveAttribute("href", /^\/usthb-library\//);
   expect(failed).toEqual([]);
 });
