@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/contribu
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = await getDictionary(locale);
-  return pageMetadata({ locale, path: "/contribute/", title: t.contribute.title, description: t.contribute.intro });
+  return pageMetadata({ locale, path: "/contribute/", title: t.meta.pages.contribute.title, description: t.meta.pages.contribute.description });
 }
 
 const section = "flex flex-col gap-2";

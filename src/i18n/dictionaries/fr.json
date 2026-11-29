@@ -1,6 +1,24 @@
 {
   "meta": {
-    "description": "Cours, TD, TP et examens de l'Informatique à l'USTHB. Gratuit, sans compte, hors ligne."
+    "description": "Cours, TD, TP et examens de l'Informatique à l'USTHB. Gratuit, sans compte, hors ligne.",
+    "pages": {
+      "home": {
+        "title": "USTHB Library : cours, TD et examens d'informatique",
+        "description": "Trouve les cours, TD, TP, examens et corrigés de chaque module d'informatique de l'USTHB. Gratuit, sans compte, et disponible hors ligne."
+      },
+      "browse": {
+        "title": "Parcourir l'informatique USTHB par année",
+        "description": "Choisis ton année, puis ta spécialité : Licence, Ingénieur et Master en informatique à l'USTHB, avec chaque module et ses ressources partagées."
+      },
+      "contribute": {
+        "title": "Partage tes cours et examens Drive",
+        "description": "Partage un lien Google Drive vers des cours, TD, TP ou examens avec les étudiants de l'USTHB. Une minute, sans compte, et un modérateur vérifie chaque lien."
+      },
+      "about": {
+        "title": "À propos de la bibliothèque USTHB gratuite",
+        "description": "Un catalogue gratuit et hors ligne de ressources Google Drive partagées par les étudiants de l'USTHB, informatique d'abord. Sans compte, sans pub, sans traceur."
+      }
+    }
   },
   "nav": {
     "skipToContent": "Aller au contenu",

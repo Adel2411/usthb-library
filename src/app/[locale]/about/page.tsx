@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = await getDictionary(locale);
-  return pageMetadata({ locale, path: "/about/", title: t.about.title, description: t.about.intro });
+  return pageMetadata({ locale, path: "/about/", title: t.meta.pages.about.title, description: t.meta.pages.about.description });
 }
 
 const section = "flex flex-col gap-2";

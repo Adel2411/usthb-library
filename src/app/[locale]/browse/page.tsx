@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/browse">
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = await getDictionary(locale);
-  return pageMetadata({ locale, path: "/browse/", title: t.browse.title, description: t.browse.body });
+  return pageMetadata({ locale, path: "/browse/", title: t.meta.pages.browse.title, description: t.meta.pages.browse.description });
 }
 
 export default async function BrowsePage({ params }: PageProps<"/[locale]/browse">) {

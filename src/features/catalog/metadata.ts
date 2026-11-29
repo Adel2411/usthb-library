@@ -9,15 +9,17 @@ import { locales, type Locale } from "@/i18n/config";
  * Per-page metadata: title, description, canonical URL and hreflang alternates.
  * `path` is the locale-less path, e.g. "/informatique/m/acad-thl/".
  */
-export function pageMetadata({ locale, path, title, description, index = true }: {
+export function pageMetadata({ locale, path, title, description, index = true, absoluteTitle = false }: {
   locale: Locale;
   path: `/${string}`;
   title?: string;
   description?: string;
   index?: boolean;
+  /** Use the title as is, without the " · USTHB Library" suffix (home page). */
+  absoluteTitle?: boolean;
 }): Metadata {
   return {
-    ...(title ? { title } : {}),
+    ...(title ? { title: absoluteTitle ? { absolute: title } : title } : {}),
     ...(description ? { description } : {}),
     alternates: {
       canonical: `/${locale}${path}`,

@@ -14,7 +14,8 @@ const FACULTY = "informatique"; // single active faculty in the MVP (docs/13-exp
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return pageMetadata({ locale, path: "/" });
+  const t = await getDictionary(locale);
+  return pageMetadata({ locale, path: "/", title: t.meta.pages.home.title, description: t.meta.pages.home.description, absoluteTitle: true });
 }
 
 /** One task: search. Personal blocks appear only once they have content. */

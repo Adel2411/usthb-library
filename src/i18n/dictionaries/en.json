@@ -1,6 +1,24 @@
 {
   "meta": {
-    "description": "Courses, tutorials and past exams for USTHB Computer Science. Free, no account, works offline."
+    "description": "Courses, tutorials and past exams for USTHB Computer Science. Free, no account, works offline.",
+    "pages": {
+      "home": {
+        "title": "USTHB Library: Computer Science courses, TD and exams",
+        "description": "Find lectures, tutorials (TD), labs (TP), past exams and solutions for every USTHB Computer Science module. Free, no account, works offline."
+      },
+      "browse": {
+        "title": "Browse USTHB Computer Science by year",
+        "description": "Pick your year, then your specialty: Licence, Engineering and Master tracks of USTHB Computer Science, with every module and its shared resources."
+      },
+      "contribute": {
+        "title": "Share your Drive courses and exams",
+        "description": "Share a Google Drive link to lectures, TD, TP or past exams with USTHB students. It takes one minute, needs no account, and a moderator checks every link."
+      },
+      "about": {
+        "title": "About the free USTHB student library",
+        "description": "A free, offline-ready catalog of Google Drive resources shared by USTHB students, starting with Computer Science. No account, no ads, no trackers."
+      }
+    }
   },
   "nav": {
     "skipToContent": "Skip to content",
