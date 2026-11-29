@@ -4,6 +4,8 @@
 // Usage: node list-drive.mjs <drive-folder-url-or-id> [max-depth=3]
 // Output: one line per item, indented by depth: "[folder] Name  https://drive.google.com/drive/folders/<id>"
 
+import { decode, folderIdOf, listFolder } from "./drive.mjs";
+
 const [input, depthArg] = process.argv.slice(2);
 if (!input) {
   console.error("Usage: node list-drive.mjs <drive-folder-url-or-id> [max-depth=3]");
@@ -12,30 +14,8 @@ if (!input) {
 const maxDepth = Number(depthArg ?? 3);
 const MAX_ITEMS = 800;
 
-function folderId(value) {
-  const m = value.match(/\/folders\/([\w-]{10,})/) ?? value.match(/[?&]id=([\w-]{10,})/) ?? value.match(/^([\w-]{10,})$/);
-  return m?.[1] ?? null;
-}
 
-const decode = (s) =>
-  s.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
-
-async function list(id) {
-  const res = await fetch(`https://drive.google.com/embeddedfolderview?id=${id}`, { headers: { "accept-language": "en" } });
-  if (!res.ok) return { title: null, items: null, status: res.status };
-  const html = await res.text();
-  const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "").trim();
-  const items = [];
-  const entry = /<a href="(https:\/\/[^"]+)"[^>]*>[\s\S]*?flip-entry-title">([^<]*)</g;
-  for (const m of html.matchAll(entry)) {
-    const url = decode(m[1]).replace(/[?&]usp=drive_web$/, "");
-    const sub = url.match(/\/drive\/folders\/([\w-]{10,})/)?.[1];
-    items.push({ name: decode(m[2]).trim(), url, folder: sub ?? null });
-  }
-  return { title, items, status: res.status };
-}
-
-const rootId = folderId(input);
+const rootId = folderIdOf(input);
 if (!rootId) {
   // A single file or Google Doc: print its title from the public view page.
   if (!/^https:\/\/(drive|docs)\.google\.com\//.test(input)) {
@@ -50,7 +30,7 @@ if (!rootId) {
 
 let count = 0;
 async function walk(id, depth) {
-  const { title, items, status } = await list(id);
+  const { title, items, status } = await listFolder(id);
   if (depth === 0) {
     if (!items) {
       console.log(`[inaccessible] HTTP ${status}  https://drive.google.com/drive/folders/${id}  (private, deleted or not a folder)`);

@@ -28,6 +28,7 @@ Only a whole **specialty** that does not exist in the catalog cannot be created 
 Never submit:
 
 - links you could not open (private, deleted, sign-in required);
+- duplicates of material already on the site or already in the batch (see "Duplicates");
 - personal data: student lists, groups, teams, mailing lists, grades, phone numbers, attendance sheets (often Google Sheets named "groups", "binômes", "teams", "responses", "liste");
 - links that are not Google Drive or Google Docs;
 - non-study content (club events, administrative forms, PFE company contacts).
@@ -40,7 +41,7 @@ They live in `scripts/` next to this file. In Claude Code, use `${CLAUDE_SKILL_D
 |---|---|
 | `node scripts/list-drive.mjs <link> [depth=3]` | Lists a public folder as a tree (names, sub-folder links). For a single file or Doc link, prints its title. No browser needed. |
 | `node scripts/catalog.mjs [filter…]` | Prints the live catalog: tracks, years, semesters, module IDs and names. Filter by words, e.g. `master iv`, `ing-sec ing4`, `licence-acad`. |
-| `node scripts/submit.mjs <entries.json> --dry-run` | Validates entries against the live catalog (module exists, semester matches, link not already published, no duplicates). Sends nothing. |
+| `node scripts/submit.mjs <entries.json> --dry-run` | Validates entries against the live catalog (module exists, semester matches, link accessible) and finds duplicates (see "Duplicates"). Sends nothing. |
 | `node scripts/submit.mjs <entries.json>` | Sends the valid entries to the contribution form. Only after the user approves. |
 
 ## Workflow
@@ -48,7 +49,7 @@ They live in `scripts/` next to this file. In Claude Code, use `${CLAUDE_SKILL_D
 1. **Read every link.** Run `list-drive.mjs` on each one (depth 3 is usually enough; go deeper on a sub-folder only when its name is not clear yet). Mark inaccessible links as skipped.
 2. **Load the catalog** for the programs involved: `catalog.mjs <filter>` (or no filter if the program is unknown). Use only module IDs and track IDs printed by this script.
 3. **Map folders to entries**, following "Mapping rules" below. Prefer one entry per module folder. Add a whole-year collection for a top folder only when it clearly covers one year of one track and has no personal data inside.
-4. **Write the entries** to a JSON file in a temporary location (see "Entry format") and run `submit.mjs entries.json --dry-run`. Fix or drop every invalid entry. An entry marked "already published" is dropped, not resent.
+4. **Write the entries** to a JSON file in a temporary location (see "Entry format") and run `submit.mjs entries.json --dry-run`. Fix or drop every invalid entry. Entries marked as duplicates are dropped, never resent. Read the ⚠ warnings and drop an entry when the warning shows it adds nothing new.
 5. **Show the user** a summary and wait for an explicit yes. Use the "Report" format below.
 6. **On approval**, run `submit.mjs entries.json` (no `--dry-run`). Report how many were sent, and that they go live after a moderator approves them. Do not resubmit on a partial failure without asking: list what failed.
 
@@ -112,6 +113,20 @@ Fill `academic_year` only when names or hints give it ("2024-2025", "2025", a pr
 ### Titles
 
 3 to 120 characters, in the language of the material, in the form "Module name: what it contains", for example `Bases de données: cours, TD, TP et solutions` or `ING3 SOFT S6: examens et corrigés`. No emojis, no personal names unless they are part of a meaningful label.
+
+## Duplicates
+
+Different people share the same course material: the same folder through two drives, a copy of someone else's folder, a re-upload. A duplicate wastes a moderator's time and clutters the module page, so the dry run checks every entry against the resources already published on the **same module** (or the same track/year/semester for a collection) and against earlier entries of the batch:
+
+- **Same link** (same Drive ID) already published or already in the batch: duplicate.
+- **Inside another one**: the folder is a sub-folder of a published folder on the same module: duplicate.
+- **Same files**: 80% or more of its files (by file ID, or by file name ignoring accents, "(1)", "Copie de", "Copy of") are already in another resource of the same module: duplicate, unless both have different academic years (then a ⚠ warning: likely a newer year with the same file names, check it).
+- **Contains another one**: it holds a published folder of the same module plus more: ⚠ warning, keep it only if the extra material is substantial.
+- **Partial overlap** (50 to 80% of its files): ⚠ warning, decide from the listing.
+
+Within your own batch, when two links hold the same material, keep the most complete one (more files, solutions included) and put it first in the JSON: the checker keeps the first and flags the later ones. A whole-year drive is never a duplicate of the module folders inside it (different level): both can be submitted.
+
+Not covered: submissions that are still waiting for moderation are not public yet, so the checker cannot see them. The moderator catches those, and the site never shows the same link twice on one module.
 
 ## Entry format
 

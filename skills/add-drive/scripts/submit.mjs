@@ -6,6 +6,7 @@
 // Always run with --dry-run first. Without it, valid entries are sent.
 
 import { readFileSync } from "node:fs";
+import { coveredBy, driveIdOf, fileCount, fingerprint } from "./drive.mjs";
 
 const SITE = "https://library.microclub.info";
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLScmJX-XywJRj4wVgvauyLGNL2z10vqeVwR7bC_B49atGF32bw/formResponse";
@@ -25,7 +26,6 @@ const ENTRY = {
   notes: "entry.1628398319",
 };
 const TYPES = ["cours", "td", "tp", "examens", "corriges", "beskri", "resumes", "projets", "livres", "autre"];
-const DRIVE = /^https:\/\/(drive\.google\.com\/(drive\/(u\/\d+\/)?folders\/|file\/d\/|open\?id=)|docs\.google\.com\/(document|presentation|spreadsheets|drawings)\/d\/)([\w-]{10,})/;
 const PROGRAM_YEARS = { licence: ["l1", "l2", "l3"], master: ["m1", "m2"], ingenieur: ["ing1", "ing2", "ing3", "ing4", "ing5"] };
 const YEAR_SEMESTERS = { l1: ["s1", "s2"], l2: ["s3", "s4"], l3: ["s5", "s6"], m1: ["s1", "s2"], m2: ["s3", "s4"], ing1: ["s1", "s2"], ing2: ["s3", "s4"], ing3: ["s5", "s6"], ing4: ["s7", "s8"], ing5: ["s9", "s10"] };
 const CONTACT = /@|https?:|www\.|\d{6,}|\+?\d[\d\s.-]{7,}\d/i;
@@ -43,7 +43,6 @@ const res = await fetch(`${SITE}/data/catalog.json`);
 if (!res.ok) throw new Error(`Could not load the catalog (HTTP ${res.status})`);
 const catalog = await res.json();
 const tracks = new Map(catalog.tracks.filter((t) => t.st !== "archived").map((t) => [t.id, t]));
-const driveIdOf = (url) => url.match(DRIVE)?.[5];
 const published = new Set(catalog.resources.map((r) => driveIdOf(r.u)).filter(Boolean));
 
 /** Track/year/semester slots where a module is taught. */
@@ -136,12 +135,49 @@ function check(e) {
   };
 }
 
-const checked = entries.map((e, i) => ({ n: i + 1, ...check(e) }));
+const checked = entries.map((e, i) => ({ n: i + 1, warnings: [], ...check(e) }));
+
+// ---- Duplicates: the same material under another link (copies, re-uploads, shared sub-folders) ----
+// Compared only with resources on the same target (same module, or same track/year/semester collection):
+// a whole-year drive that contains already published module folders is not a duplicate.
+const SAME = 0.8; // share of a candidate's files already present elsewhere that makes it a duplicate
+const targetKey = (v) => (v.scope === "module" ? `module:${v.module_id || `new:${v.track}:${v.year}:${v.semester}:${v.module_name.toLowerCase()}`}` : `collection:${v.track}:${v.year}:${v.semester}`);
+const pct = (x) => `${Math.round(x * 100)}%`;
+const kept = new Map(); // target -> [{ title, url, ay, fp }] of earlier batch entries
+
+for (const c of checked) {
+  if (c.errors.length) continue;
+  const v = c.values;
+  const fp = await fingerprint(v.url);
+  if (!fp.accessible) {
+    c.errors.push("link is not accessible (private, deleted or not shared with \"Anyone with the link\")");
+    continue;
+  }
+  const key = targetKey(v);
+  const others = [
+    ...catalog.resources.filter((r) => r.t === key).map((r) => ({ title: r.ti, url: r.u, ay: r.ay, where: "published" })),
+    ...(kept.get(key) ?? []).map((k) => ({ ...k, where: `entry #${k.n}` })),
+  ];
+  for (const o of others) {
+    const ofp = o.fp ?? (await fingerprint(o.url));
+    const rootId = driveIdOf(v.url);
+    const otherId = driveIdOf(o.url);
+    const share = fileCount(fp) >= 3 ? coveredBy(fp, ofp) : 0;
+    const otherYear = o.ay && v.academic_year && o.ay !== v.academic_year && v.academic_year !== "several";
+    if (rootId && ofp.folders.has(rootId)) c.errors.push(`duplicate: this folder is inside ${o.where} "${o.title}"`);
+    else if (share >= SAME && !otherYear) c.errors.push(`duplicate: ${pct(share)} of its files are already in ${o.where} "${o.title}"`);
+    else if (share >= SAME) c.warnings.push(`same file names as ${o.where} "${o.title}" (${pct(share)}), but another academic year: check it is not a copy`);
+    else if (otherId && fp.folders.has(otherId)) c.warnings.push(`contains ${o.where} "${o.title}": fine if it adds more material`);
+    else if (share >= 0.5) c.warnings.push(`${pct(share)} of its files are also in ${o.where} "${o.title}"`);
+  }
+  if (!c.errors.length) kept.set(key, [...(kept.get(key) ?? []), { n: c.n, title: v.title, url: v.url, ay: v.academic_year, fp }]);
+}
+
 const valid = checked.filter((c) => !c.errors.length);
 for (const c of checked) {
   const v = c.values;
   const where = v.module_name ? `NEW MODULE "${v.module_name}" in ${v.track} ${v.year} ${v.semester}` : v.scope === "module" ? v.module_id : `${v.track} ${v.year || "(whole track)"} ${v.semester || ""}`.trim();
-  console.log(`${c.errors.length ? "✗" : "✓"} #${c.n} ${v.title}  →  ${where}  [${v.types}]${c.errors.length ? `\n    ${c.errors.join("\n    ")}` : ""}`);
+  console.log(`${c.errors.length ? "✗" : "✓"} #${c.n} ${v.title}  →  ${where}  [${v.types}]${c.errors.length ? `\n    ${c.errors.join("\n    ")}` : ""}${c.warnings.length ? `\n    ⚠ ${c.warnings.join("\n    ⚠ ")}` : ""}`);
 }
 console.log(`\n${valid.length} valid, ${checked.length - valid.length} invalid.`);
 
