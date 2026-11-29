@@ -4,6 +4,7 @@ import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { useEffect, useState } from "react";
 import { ModuleTile } from "@/components/catalog/module-tile";
+import { Trash2 } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { routes } from "@/features/catalog/routes";
 import { useCatalog } from "@/features/catalog/use-catalog";
@@ -69,7 +70,10 @@ export function MyTrackHome() {
             </ToggleGroup>
           )}
           <ButtonLink size="sm" variant="ghost" href={`/${locale}/settings/`}>{t.change}</ButtonLink>
-          <Button size="sm" variant="ghost" onClick={() => myTrack.write(null)}>{t.remove}</Button>
+          <Button size="sm" variant="danger" onClick={() => myTrack.write(null)}>
+            <Trash2 aria-hidden />
+            {t.remove}
+          </Button>
         </div>
       </div>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">

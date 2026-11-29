@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { pick } from "@/i18n/format";
@@ -12,7 +13,7 @@ import { myTrack, type MyTrack } from "./stores";
 const programs = ["licence", "ingenieur", "master"] as const;
 
 /** Program → specialty → year, saved on the device. */
-export function TrackPicker({ catalog, initial, onDone }: { catalog: Catalog; initial: MyTrack | null; onDone: () => void }) {
+export function TrackPicker({ catalog, initial, onDone, onRemove }: { catalog: Catalog; initial: MyTrack | null; onDone: () => void; onRemove?: () => void }) {
   // Saving is the only action: the picker lives on the Settings page.
   const { locale, messages } = useI18n();
   const t = messages.myTrack;
@@ -65,6 +66,12 @@ export function TrackPicker({ catalog, initial, onDone }: { catalog: Catalog; in
       </div>
       <div className="flex gap-2">
         <Button type="submit" variant="primary">{t.save}</Button>
+        {onRemove && (
+          <Button variant="danger" onClick={onRemove}>
+            <Trash2 aria-hidden />
+            {t.remove}
+          </Button>
+        )}
       </div>
     </form>
   );
