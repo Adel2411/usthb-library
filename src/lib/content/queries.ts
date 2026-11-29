@@ -38,7 +38,7 @@ const byYearThenTitle = (a: Resource, b: Resource) =>
   (b.academicYear ?? "").localeCompare(a.academicYear ?? "") || a.title.localeCompare(b.title, "fr");
 
 // Most useful first when years tie: exams and solutions before lecture material. docs/09-ux-flows.md §3.
-const typeOrder = ["examens", "corriges", "td", "tp", "cours", "resumes", "projets", "livres", "autre"] as const;
+const typeOrder = ["examens", "corriges", "beskri", "td", "tp", "cours", "resumes", "projets", "livres", "autre"] as const;
 const typeRank = (r: Resource) => Math.min(...r.types.map((t) => typeOrder.indexOf(t)));
 const byYearThenTypeThenTitle = (a: Resource, b: Resource) =>
   (b.academicYear ?? "").localeCompare(a.academicYear ?? "") || typeRank(a) - typeRank(b) || a.title.localeCompare(b.title, "fr");

@@ -173,7 +173,7 @@ type Resource = {
   driveId: string;            // extracted Drive folder/file ID, used for dedup
   driveType: "folder" | "file";
   academicYear?: string;      // "2024-2025"
-  types: ResourceType[];      // "cours" | "td" | "tp" | "examens" | "corriges" | "resumes" | "projets" | "livres" | "autre"
+  types: ResourceType[];      // "cours" | "td" | "tp" | "examens" | "corriges" | "beskri" | "resumes" | "projets" | "livres" | "autre"
   languages?: ("fr" | "en")[];
   contributor?: string;       // optional credit
   description?: string;

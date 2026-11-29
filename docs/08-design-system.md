@@ -99,6 +99,7 @@ Low-saturation chips, so a list of chips never shouts.
 | TP | `#5EEAD4` | `rgb(94 234 212 / 0.10)` |
 | Examens | `#FCD34D` | `rgb(252 211 77 / 0.10)` |
 | Corrigés | `#86EFAC` | `rgb(134 239 172 / 0.10)` |
+| Séries Beskri | `#67E8F9` | `rgb(103 232 249 / 0.10)` |
 | Résumés | `#F9A8D4` | `rgb(249 168 212 / 0.10)` |
 | Projets | `#FDBA74` | `rgb(253 186 116 / 0.10)` |
 | Livres | `#CBD5E1` | `rgb(203 213 225 / 0.10)` |
