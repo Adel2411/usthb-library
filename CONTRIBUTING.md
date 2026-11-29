@@ -27,7 +27,7 @@ Before sharing, set your Google Drive link to "Anyone with the link, Viewer".
 - No login, no backend, no tracking: the site is a static export (see [AGENTS.md](AGENTS.md)).
 - Resources are Google Drive links only.
 - Interface text lives in `src/i18n/dictionaries/` (English and French, same keys).
-- Mobile first and accessible: WCAG 2.2 AA, 44 px touch targets, logical CSS utilities (RTL-ready).
+- Mobile first and accessible: WCAG 2.2 AA, 44 px touch targets.
 
 ### Curriculum fixes
 

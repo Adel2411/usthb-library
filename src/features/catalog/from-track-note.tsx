@@ -17,7 +17,7 @@ export function FromTrackNote({ tracks }: { tracks: { id: string; label: string;
   if (!track) return null;
   return (
     <Link href={track.href} className="inline-flex items-center gap-1.5 text-sm text-accent-text hover:underline">
-      <ArrowLeft aria-hidden className="size-4 rtl:-scale-x-100" strokeWidth={1.75} />
+      <ArrowLeft aria-hidden className="size-4" strokeWidth={1.75} />
       {format(messages.catalog.backTo, { track: track.label })}
     </Link>
   );

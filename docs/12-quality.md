@@ -74,7 +74,7 @@ The site has no server, no secrets and no user input stored by us, so the attack
 ## 7. Code conventions
 
 - TypeScript `strict`, `noUncheckedIndexedAccess`; no `any`.
-- ESLint (`eslint-config-next` core-web-vitals + TypeScript) with the RTL-safe class rule and the no-JSX-literal rule ([10-i18n.md](10-i18n.md) §9).
+- ESLint (`eslint-config-next` core-web-vitals + TypeScript) with the no-JSX-literal rule ([10-i18n.md](10-i18n.md) §9).
 - Imports via `@/*`.
 - Server-only modules start with `import "server-only"` (content loaders, dictionaries).
 - Conventional Commits (`feat:`, `fix:`, `chore(data):`, `docs:`).

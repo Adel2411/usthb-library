@@ -49,7 +49,7 @@ Tasks:
 - Create the folder structure from [03-architecture.md](03-architecture.md) §3 (empty modules with `index.ts` only where needed).
 - `src/lib/base-path.ts` (`withBase()`), `src/config/site.ts` (name, URLs, placeholders for forms).
 - TypeScript: `strict`, `noUncheckedIndexedAccess`. Add `typecheck` script.
-- ESLint: core-web-vitals + TypeScript config; add the RTL-safe class rule ([10-i18n.md](10-i18n.md) §8).
+- ESLint: core-web-vitals + TypeScript config.
 - Vitest (unit) and Playwright (e2e) set up with one smoke test each. Scripts: `test`, `e2e`, `preview` (serve `out/` with the base path).
 - GitHub Actions: `ci.yml` (lint, typecheck, test, build, e2e smoke) and `deploy.yml` ([11-deployment.md](11-deployment.md) §3). Enable Pages (Source: GitHub Actions).
 - Dependabot for npm and GitHub Actions.
@@ -107,7 +107,6 @@ Exit checklist:
 - [x] Shell correct at 375, 810, 1200 and 1440 px widths, both themes, no horizontal scroll
 - [x] `/` redirects to `/fr/` or `/en/` by saved choice or browser language; switching locale keeps the current page
 - [x] No theme flash on reload; axe reports no violations on the gallery page in both themes
-- [x] Logical (RTL-safe) utilities only; lint rule enforced
 
 ## Phase 3 — Browse pages
 

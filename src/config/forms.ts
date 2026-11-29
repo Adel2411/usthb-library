@@ -38,5 +38,5 @@ export const formOptions = {
     Livres: "livres",
     Autre: "autre",
   },
-  languages: { Français: "fr", English: "en", العربية: "ar" },
+  languages: { French: "fr", English: "en" },
 } as const;

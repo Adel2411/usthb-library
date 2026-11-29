@@ -1,4 +1,4 @@
-# 13 — Expansion: more faculties, more locales
+# 13 — Expansion: more faculties
 
 The MVP ships with one faculty (`informatique`) and two locales (`fr`, `en`). These are the planned growth paths and what was already done to keep them cheap.
 
@@ -28,24 +28,8 @@ USTHB has 9 faculties (Biological Sciences, Chemistry, Civil Engineering, Earth 
 
 Growth estimate: about 350 modules per faculty → about 3,000 modules and 30,000 resources across USTHB. Per-faculty catalogs stay around 200 KB gzip. Build time grows linearly (about 8,000 pages ≈ 3–5 minutes), which is fine for a site rebuilt a few times a day. If builds ever become slow, resource-only changes could skip unchanged faculties (build cache) before considering anything more complex.
 
-## 2. Adding Arabic (RTL)
 
-### Already in place (MVP)
-
-- Logical CSS utilities only ([10-i18n.md](10-i18n.md) §8), and `dir` derived from locale config.
-- All UI strings in dictionaries; no concatenated sentences.
-- `LocalizedText` can take an `ar` field without breaking existing data (add it to the schema as optional).
-
-### Steps
-
-1. Add `ar` to `locales`, with `dir: "rtl"`.
-2. Create `dictionaries/ar.json` (key parity test enforces completeness).
-3. Add an Arabic font via `next/font` (for example IBM Plex Sans Arabic or Noto Kufi Arabic), applied with `:lang(ar)`. Keep Geist Mono for module codes (codes stay Latin, wrapped in `<bdi>` / `dir="ltr"` spans).
-4. Translate track names (`name.ar`). Module names stay French unless maintainers translate them.
-5. Visual QA in RTL: sidebar on the right, chevrons mirrored, chips and rows reversed, numbers.
-6. Search: Arabic normalization in `processTerm` (remove tashkeel, unify alef forms ا/أ/إ/آ, ta marbuta ة → ه, alef maqsura ى → ي).
-
-## 3. Other future ideas (not planned)
+## 2. Other future ideas (not planned)
 
 | Idea | Note |
 |---|---|

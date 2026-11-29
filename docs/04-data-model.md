@@ -192,7 +192,7 @@ export const Resource = z.object({
   driveType: z.enum(["folder", "file", "doc", "unknown"]),   // "unknown" = /open?id= links
   academicYear: z.string().regex(/^(20\d{2})-(20\d{2})$/).optional(),   // "2024-2025"
   types: z.array(ResourceType).min(1),
-  languages: z.array(z.enum(["fr", "en", "ar"])).default(["fr"]),
+  languages: z.array(z.enum(["fr", "en"])).default(["fr"]),
   contributor: z.string().max(60).optional(),
   addedAt: z.iso.date(),                  // approval date
   status: z.enum(["active", "reported"]).default("active"),

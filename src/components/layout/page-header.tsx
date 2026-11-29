@@ -34,7 +34,7 @@ export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }:
                   {i > 0 && <span aria-hidden className={`text-fg-subtle ${parent ? "max-md:hidden" : ""}`}>/</span>}
                   {c.href && !last ? (
                     <Link href={c.href} className="flex min-w-0 items-center gap-1 hover:text-fg">
-                      {parent && <ChevronLeft aria-hidden className="size-5 shrink-0 md:hidden rtl:-scale-x-100" strokeWidth={1.75} />}
+                      {parent && <ChevronLeft aria-hidden className="size-5 shrink-0 md:hidden" strokeWidth={1.75} />}
                       <span className="truncate">{c.label}</span>
                     </Link>
                   ) : (

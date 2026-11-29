@@ -35,9 +35,9 @@ function parseTypes(row: SheetRow): ResourceType[] {
   return (row.types ?? "").split(",").map((t) => labels[t.trim()]).filter((t): t is ResourceType => !!t);
 }
 
-function parseLanguages(row: SheetRow): ("fr" | "en" | "ar")[] {
-  const map = formOptions.languages as Record<string, "fr" | "en" | "ar">;
-  const langs = (row.languages ?? "").split(",").map((l) => map[l.trim()]).filter((l): l is "fr" | "en" | "ar" => !!l);
+function parseLanguages(row: SheetRow): ("fr" | "en")[] {
+  const map = formOptions.languages as Record<string, "fr" | "en">;
+  const langs = (row.languages ?? "").split(",").map((l) => map[l.trim()]).filter((l): l is "fr" | "en" => !!l);
   return langs.length ? [...new Set(langs)] : ["fr"];
 }
 

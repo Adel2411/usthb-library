@@ -154,7 +154,7 @@ export const Resource = z.object({
   driveType: z.enum(["folder", "file", "doc", "unknown"]),
   academicYear: AcademicYear.optional(),
   types: z.array(ResourceType).min(1),
-  languages: z.array(z.enum(["fr", "en", "ar"])).default(["fr"]),
+  languages: z.array(z.enum(["fr", "en"])).default(["fr"]),
   contributor: z.string().trim().max(60).optional(),
   addedAt: z.iso.date(),
   status: z.enum(["active", "reported"]).default("active"),

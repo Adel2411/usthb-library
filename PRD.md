@@ -71,7 +71,6 @@ The product has three hard rules:
 
 - Hosting files. Files stay on Google Drive.
 - Accounts, profiles, comments, ratings, upvotes.
-- Arabic UI and RTL layout (planned; the i18n layer must not block it).
 - Other faculties (planned; the data model and URLs must support them).
 - Push notifications, chat, forums.
 - Copying Drive content, mirroring, or previewing file contents inside the app.
@@ -175,7 +174,7 @@ type Resource = {
   driveType: "folder" | "file";
   academicYear?: string;      // "2024-2025"
   types: ResourceType[];      // "cours" | "td" | "tp" | "examens" | "corriges" | "resumes" | "projets" | "livres" | "autre"
-  languages?: ("fr" | "en" | "ar")[];
+  languages?: ("fr" | "en")[];
   contributor?: string;       // optional credit
   description?: string;
   addedAt: string;            // ISO date of approval

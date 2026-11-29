@@ -37,7 +37,7 @@ Before finishing any task: `pnpm lint && pnpm typecheck && pnpm test && pnpm bui
 - `params` and `searchParams` are Promises: `const { locale } = await params`. Use the global `PageProps<"/[locale]">` / `LayoutProps` helper types.
 - Static data files are route handlers with `export const dynamic = "force-static"`.
 - **React 19.3 + React Compiler** (enabled). Do not add `useMemo`/`useCallback`/`memo` for performance. No `forwardRef` (pass `ref` as a prop). Use `use()` and `useSyncExternalStore` where they fit; avoid `useEffect` for derived state or data fetching.
-- **Tailwind CSS 4**: tokens in `src/app/globals.css` via `@theme`; no `tailwind.config.*`. Logical utilities only (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`) so Arabic RTL works later.
+- **Tailwind CSS 4**: tokens in `src/app/globals.css` via `@theme`; no `tailwind.config.*`.
 - **TypeScript strict** with `noUncheckedIndexedAccess`. No `any`, no non-null `!` without a comment, no enums (use `as const` unions). Validate untrusted data (YAML, JSON, CSV, `localStorage`) with **Zod 4** (`z.url()`, `z.iso.date()`).
 - Server-only modules start with `import "server-only"`.
 - Headless UI: `@base-ui/react` (docs: `node_modules/@base-ui/react/docs/`). Icons: `lucide-react`.

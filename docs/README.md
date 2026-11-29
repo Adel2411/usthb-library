@@ -16,7 +16,7 @@ Start with the product view in [`../PRD.md`](../PRD.md). These documents go deep
 | 10 | [Internationalization](10-i18n.md) | add or change UI strings, or add a locale |
 | 11 | [Deployment](11-deployment.md) | deploy, configure GitHub Pages, base path or a custom domain |
 | 12 | [Quality](12-quality.md) | write tests, check performance budgets, accessibility, SEO, privacy |
-| 13 | [Expansion](13-expansion.md) | add a new faculty or a new locale (Arabic, RTL) |
+| 13 | [Expansion](13-expansion.md) | add a new faculty |
 | 14 | [Implementation phases](14-phases.md) | plan or pick up implementation work |
 | 15 | [UX research](15-ux-research.md) | change layout, navigation or copy (decisions and their evidence) |
 | 16 | [Market study](16-market-study.md) | plan launch, messaging or outreach |

@@ -49,7 +49,7 @@ Fields (in order):
 | 8 | Portée / Scope | Multiple choice | yes | "Un module / One module" · "Toute l'année ou tout le parcours / Whole year or track" |
 | 9 | Contenu / Content | Checkboxes | yes | Cours, TD, TP, Examens, Corrigés, Résumés, Projets, Livres, Autre |
 | 10 | Année universitaire / Academic year | Dropdown | no | 2026-2027 … 2015-2016, "Plusieurs / Several", "Je ne sais pas" |
-| 11 | Langue | Checkboxes | no | Français, English, العربية |
+| 11 | Language | Checkboxes | no | French, English |
 | 12 | Crédit (nom ou club) / Credit | Short answer | no | Max 60 characters. Shown publicly. Help text: "Optional. Do not enter personal contact info." |
 | 13 | Remarques / Notes | Paragraph | no | For moderators only, never published |
 
