@@ -21,6 +21,8 @@ The goal: students add resources **without an account**, moderators approve them
      └──────────── GitHub Pages ◀── deploy ────┘
 ```
 
+> **Exact form content, Sheet columns and the Published query are in [17-google-forms-setup.md](17-google-forms-setup.md). It wins over this file where they differ.**
+
 ## 1. Google accounts and ownership
 
 - Create one Google account for the project (for example `usthb.library@gmail.com`). It owns the Form and the Sheet. Moderators are added as **editors** of the Sheet only.
@@ -160,7 +162,7 @@ Code side is done (Phase 6). What remains is track B2, done by a maintainer in G
 
 1. Create Form A and Form B with the fields above. **Copy the option labels from `/data/form-options.txt`** on the deployed site (track, year, semester, scope, content, language) — prefilled links and the sync script depend on those exact strings.
 2. Put the form URLs and `entry.N` IDs into `src/config/forms.ts` (until then, every "Ajouter une ressource" button and "Signaler" link falls back to the Contribute page).
-3. Build the Sheet tabs. The `Published` tab must expose these **header names** (any order): `status, url, title, title_final, module_id, collection_track, collection_year, collection_semester, types, types_final, academic_year, languages, contributor, approved_at`.
+3. Build the Sheet tabs. The `Published` tab must expose these **header names** (any order): `status, url, title, title_final, form_module_id, form_track, form_year, form_semester, form_scope, module_id, collection_track, collection_year, collection_semester, types, types_final, academic_year, languages, contributor, approved_at`.
 4. Publish the `Published` tab as CSV and set the repository variable `RESOURCES_CSV_URL`. The sync workflow skips cleanly until it exists.
 
 Code map: `src/config/forms.ts` (IDs + option labels), `src/lib/forms.ts` (prefill URLs), `src/lib/csv.ts` (CSV parser, no dependency), `src/lib/content/sync.ts` (row → resource rules), `scripts/sync-resources.ts`, `.github/workflows/sync-resources.yml`.
