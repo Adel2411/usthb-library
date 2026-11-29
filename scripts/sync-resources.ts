@@ -6,6 +6,7 @@ import { parseCsvObjects } from "../src/lib/csv.ts";
 import { loadContent } from "../src/lib/content/load.ts";
 import { rowsToResources } from "../src/lib/content/sync.ts";
 import { ResourceFile } from "../src/lib/content/schemas.ts";
+import { trackLabel } from "../src/features/catalog/labels.ts";
 
 const FACULTY = "informatique";
 const url = process.env.RESOURCES_CSV_URL;
@@ -46,7 +47,7 @@ if (rows.length === 0 && previous.count > 20) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-const { resources, rejected } = rowsToResources(rows, faculty, today);
+const { resources, rejected } = rowsToResources(rows, faculty, today, { trackLabel });
 
 const before = new Set(previous.resources.map((r) => r.id));
 const after = new Set(resources.map((r) => r.id));

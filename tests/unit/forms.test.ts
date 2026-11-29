@@ -20,7 +20,7 @@ describe("prefilled form URLs", () => {
     expect(url.searchParams.get("usp")).toBe("pp_url");
     expect(url.searchParams.get("entry.1")).toBe("acad-thl");
     expect(url.searchParams.get("entry.2")).toBe("L2–L3 ACAD");
-    expect(url.searchParams.get("entry.6")).toBe("Un module / One module");
+    expect(url.searchParams.get("entry.6")).toBe("One module");
     expect(url.searchParams.has("entry.0")).toBe(false);
   });
 });

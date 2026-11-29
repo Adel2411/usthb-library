@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { parseCsv, parseCsvObjects } from "@/lib/csv";
 import { loadContent } from "@/lib/content/load";
-import { parseSheetDate, rowsToResources, type SheetRow } from "@/lib/content/sync";
+import { trackLabel } from "@/features/catalog/labels";
+import { parseSheetDate, rowsToResources as sync, type SheetRow } from "@/lib/content/sync";
+
+const rowsToResources = (rows: SheetRow[], f: NonNullable<typeof faculty>, today: string) => sync(rows, f, today, { trackLabel });
 
 const faculty = loadContent().byFaculty.get("informatique");
 if (!faculty) throw new Error("no faculty");
@@ -23,8 +26,8 @@ describe("parseSheetDate", () => {
 });
 
 const row = (over: SheetRow): SheetRow => ({
-  status: "approved", url: `https://drive.google.com/drive/folders/${ID}?usp=sharing`, title: "  TD   corrigés ", module_id: "acad-thl",
-  types: "TD, Corrigés", academic_year: "2024-2025", languages: "Français", contributor: "Club Algo", approved_at: "2026-11-02", ...over,
+  status: "approved", url: `https://drive.google.com/drive/folders/${ID}?usp=sharing`, title: "  TD   corrigés ", form_module_id: "acad-thl",
+  types: "Tutorials (TD), Solutions", academic_year: "2024-2025", languages: "French", contributor: "Club Algo", approved_at: "2026-11-02", ...over,
 });
 
 describe("rowsToResources", () => {
@@ -45,19 +48,19 @@ describe("rowsToResources", () => {
 
   it("rejects bad links, unknown modules and missing targets with row numbers", () => {
     const { rejected } = rowsToResources(
-      [row({ url: "https://evil.com/x" }), row({ module_id: "ghost" }), row({ module_id: "", collection_track: "" })],
+      [row({ url: "https://evil.com/x" }), row({ form_module_id: "ghost" }), row({ form_module_id: "", collection_track: "" })],
       faculty,
       "2026-11-28",
     );
     expect(rejected).toEqual([
       { row: 2, reason: "not a Google Drive/Docs link" },
       { row: 3, reason: 'unknown module_id "ghost"' },
-      { row: 4, reason: "no module_id or collection_track" },
+      { row: 4, reason: "no module: fill module_id (or collection_track for a whole-year drive)" },
     ]);
   });
 
   it("supports whole-year collections and moderator overrides", () => {
-    const { resources } = rowsToResources([row({ module_id: "", collection_track: "licence-acad", collection_year: "L2", title_final: "Drive L2 ACAD", types_final: "cours,examens" })], faculty, "2026-11-28");
+    const { resources } = rowsToResources([row({ form_module_id: "", collection_track: "licence-acad", collection_year: "L2", title_final: "Drive L2 ACAD", types_final: "cours,examens" })], faculty, "2026-11-28");
     expect(resources[0]).toMatchObject({ target: { kind: "collection", trackId: "licence-acad", year: "l2" }, title: "Drive L2 ACAD", types: ["cours", "examens"] });
   });
 
@@ -74,5 +77,20 @@ describe("rowsToResources", () => {
 
   it("marks reported rows", () => {
     expect(rowsToResources([row({ status: "Reported" })], faculty, "2026-11-28").resources[0]?.status).toBe("reported");
+  });
+
+  it("lets the moderator's module_id override the contributor's", () => {
+    const { resources } = rowsToResources([row({ form_module_id: "acad-thl", module_id: "ing-thl" })], faculty, "2026-11-28");
+    expect(resources[0]?.target).toEqual({ kind: "module", moduleId: "ing-thl" });
+  });
+
+  it("maps a whole-year drive from the form answers alone", () => {
+    const { resources, rejected } = rowsToResources(
+      [row({ form_module_id: "", form_scope: "A whole year or track", form_track: "L2–L3 ISIL", form_year: "L3", form_semester: "Whole year" })],
+      faculty,
+      "2026-11-28",
+    );
+    expect(rejected).toEqual([]);
+    expect(resources[0]?.target).toEqual({ kind: "collection", trackId: "licence-isil", year: "l3" });
   });
 });

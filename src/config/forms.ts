@@ -21,22 +21,29 @@ export const forms = {
 };
 
 /**
- * Exact option labels used in Form A. The prefilled values and the sync script both depend on them,
- * so the Google Form must use these strings verbatim (listed at /data/form-options.txt).
+ * Exact option labels used in Form A, in English. The site pre-fills them and the sync script reads them back,
+ * so the Google Form must use these strings verbatim. Full list: /data/form-options.txt (docs/17-google-forms-setup.md).
  */
 export const formOptions = {
-  scope: { module: "Un module / One module", collection: "Toute l'année ou tout le parcours / Whole year or track" },
-  wholeYear: "Toute l'année / Whole year",
+  scope: { module: "One module", collection: "A whole year or track" },
+  wholeYear: "Whole year",
+  otherTrack: "Other",
   types: {
-    Cours: "cours",
-    TD: "td",
-    TP: "tp",
-    Examens: "examens",
-    Corrigés: "corriges",
-    Résumés: "resumes",
-    Projets: "projets",
-    Livres: "livres",
-    Autre: "autre",
+    Lectures: "cours",
+    "Tutorials (TD)": "td",
+    "Labs (TP)": "tp",
+    Exams: "examens",
+    Solutions: "corriges",
+    Summaries: "resumes",
+    Projects: "projets",
+    Books: "livres",
+    Other: "autre",
   },
   languages: { French: "fr", English: "en" },
+  academicYearExtras: ["Several years", "Not sure"],
 } as const;
+
+/** Academic year options, newest first: "2026-2027" … "2015-2016". */
+export function academicYearOptions(newest = 2026, oldest = 2015): string[] {
+  return Array.from({ length: newest - oldest + 1 }, (_, i) => `${newest - i}-${newest - i + 1}`);
+}

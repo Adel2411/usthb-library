@@ -3,11 +3,15 @@
 import { formOptions } from "../../config/forms.ts";
 import { normalizeDriveUrl } from "../drive.ts";
 import { dedupeResources, resourceId, sortResources } from "./ids.ts";
-import type { FacultyContent } from "./model.ts";
+import type { FacultyContent, ResolvedTrack } from "./model.ts";
 import { Resource, ResourceType, SemesterId, YearId, type ResourceTarget } from "./schemas.ts";
 
+// Published tab headers. form_* columns are the contributor's answers (module ID pre-filled by the site);
+// module_id / collection_* are optional moderator overrides that win when filled.
 export const SHEET_COLUMNS = [
-  "status", "url", "title", "title_final", "module_id", "collection_track", "collection_year", "collection_semester",
+  "status", "url", "title", "title_final",
+  "form_module_id", "form_track", "form_year", "form_semester", "form_scope",
+  "module_id", "collection_track", "collection_year", "collection_semester",
   "types", "types_final", "academic_year", "languages", "contributor", "approved_at",
 ] as const;
 export type SheetRow = Partial<Record<(typeof SHEET_COLUMNS)[number], string>>;
@@ -41,9 +45,15 @@ function parseLanguages(row: SheetRow): ("fr" | "en")[] {
   return langs.length ? [...new Set(langs)] : ["fr"];
 }
 
-export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today: string): { resources: Resource[]; rejected: Rejected[] } {
+export type SyncOptions = {
+  /** Track option label used in the form (e.g. "L2–L3 ACAD"), to map form answers back to track ids. */
+  trackLabel: (track: ResolvedTrack) => string;
+};
+
+export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today: string, { trackLabel }: SyncOptions): { resources: Resource[]; rejected: Rejected[] } {
   const rejected: Rejected[] = [];
   const accepted: Resource[] = [];
+  const trackByLabel = new Map([...faculty.tracks.values()].map((t) => [trackLabel(t), t.id]));
 
   rows.forEach((row, i) => {
     const n = i + 2; // spreadsheet row number (header is row 1)
@@ -55,19 +65,23 @@ export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today
     if (!link) return reject("not a Google Drive/Docs link");
 
     let target: ResourceTarget;
-    const moduleId = (row.module_id ?? "").trim();
-    const trackId = (row.collection_track ?? "").trim();
+    // Moderator overrides first, then the contributor's answers.
+    const moduleId = (row.module_id || row.form_module_id || "").trim().toLowerCase();
+    const wholeYear = (row.form_scope ?? "").trim() === formOptions.scope.collection;
+    const trackId = (row.collection_track || (wholeYear ? trackByLabel.get((row.form_track ?? "").trim()) : "") || "").trim();
+    const yearValue = row.collection_year || (wholeYear ? row.form_year : "") || "";
+    const semesterValue = row.collection_semester || (wholeYear && row.form_semester !== formOptions.wholeYear ? row.form_semester : "") || "";
     if (moduleId) {
       if (!faculty.modules.has(moduleId)) return reject(`unknown module_id "${moduleId}"`);
       target = { kind: "module", moduleId };
     } else if (trackId) {
       const track = faculty.tracks.get(trackId);
       if (!track) return reject(`unknown collection_track "${trackId}"`);
-      const year = YearId.safeParse((row.collection_year ?? "").toLowerCase());
-      const semester = SemesterId.safeParse((row.collection_semester ?? "").toLowerCase());
+      const year = YearId.safeParse(yearValue.trim().toLowerCase());
+      const semester = SemesterId.safeParse(semesterValue.trim().toLowerCase());
       if (year.success && !track.years.some((y) => y.id === year.data)) return reject(`track "${trackId}" has no year ${year.data}`);
       target = { kind: "collection", trackId, ...(year.success ? { year: year.data } : {}), ...(semester.success ? { semester: semester.data } : {}) };
-    } else return reject("no module_id or collection_track");
+    } else return reject("no module: fill module_id (or collection_track for a whole-year drive)");
 
     const contributor = clean(row.contributor, 60);
     const academicYear = clean(row.academic_year, 9);
