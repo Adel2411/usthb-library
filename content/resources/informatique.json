@@ -1,7 +1,1549 @@
 {
   "generated": true,
   "faculty": "informatique",
-  "syncedAt": "2026-11-29T02:15:17.280Z",
-  "count": 0,
-  "resources": []
+  "syncedAt": "2026-11-29T05:06:39.661Z",
+  "count": 67,
+  "resources": [
+    {
+      "id": "res_cahxtxt63r",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "ing-sec",
+        "year": "ing3"
+      },
+      "title": "ING3 SEC: full year drive (S5 and S6)",
+      "url": "https://drive.google.com/drive/folders/1W4mFg21G8A33eFfkNSiDl_W57NiHYUtd",
+      "driveId": "1W4mFg21G8A33eFfkNSiDl_W57NiHYUtd",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_ortzcd7rcw",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "ing-sec",
+        "year": "ing5"
+      },
+      "title": "ING5 SEC: full year drive (S9 and PFE)",
+      "url": "https://drive.google.com/drive/folders/1t8klQESB8Srnr7KDh2OiNlpzfmcEjXoc",
+      "driveId": "1t8klQESB8Srnr7KDh2OiNlpzfmcEjXoc",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "tp",
+        "autre"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_toxkhdhftt",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "ing-soft",
+        "year": "ing3"
+      },
+      "title": "ING3 SOFT: full year drive (S5 and S6)",
+      "url": "https://drive.google.com/drive/folders/1xZsAyeGLDOotYhG-uqTkn44EmfDg1Hov",
+      "driveId": "1xZsAyeGLDOotYhG-uqTkn44EmfDg1Hov",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_igffosqhe6",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "ing-soft",
+        "year": "ing3",
+        "semester": "s5"
+      },
+      "title": "ING3 SOFT S5: vidéos et exercices utiles",
+      "url": "https://drive.google.com/drive/folders/1Ip5PQLAJoGZBTVkdFs17Lb82XMPXlmaq",
+      "driveId": "1Ip5PQLAJoGZBTVkdFs17Lb82XMPXlmaq",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "autre"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_2wygckb2cj",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "ing-soft",
+        "year": "ing3",
+        "semester": "s6"
+      },
+      "title": "ING3 SOFT S6: examens et corrigés",
+      "url": "https://drive.google.com/drive/folders/1e60B0lhcswEFGXII2lsF5DD06jkWeRbL",
+      "driveId": "1e60B0lhcswEFGXII2lsF5DD06jkWeRbL",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_h4bratp2mf",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "ing-soft",
+        "year": "ing4"
+      },
+      "title": "ING4 SOFT: full year drive (S7 and S8)",
+      "url": "https://drive.google.com/drive/folders/1sDHxV-ZjnBktc4muFVUBGUmb5OqiFDvJ",
+      "driveId": "1sDHxV-ZjnBktc4muFVUBGUmb5OqiFDvJ",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_bvclc4jg6c",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "ing-soft",
+        "year": "ing4",
+        "semester": "s7"
+      },
+      "title": "ING4 SOFT S7: second drive (BDD, data mining, GP, réseaux)",
+      "url": "https://drive.google.com/drive/folders/1MFablFI5HifCtBzecAZNmRB0TFbd8xGP",
+      "driveId": "1MFablFI5HifCtBzecAZNmRB0TFbd8xGP",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_mftgfsk3wd",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "ing-soft",
+        "year": "ing4",
+        "semester": "s7"
+      },
+      "title": "ING4 SOFT S7: examens et corrigés",
+      "url": "https://drive.google.com/drive/folders/1GYHRiZNCV6GpDpoJLl_62qj6e_2A_XwZ",
+      "driveId": "1GYHRiZNCV6GpDpoJLl_62qj6e_2A_XwZ",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_xogw7jftjv",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-adv-crypto"
+      },
+      "title": "Advanced Cryptography: lectures, TD, solutions, quiz",
+      "url": "https://drive.google.com/drive/folders/16Q59-ilIaYkJOkYCikPdNV7zi3uHsm3T",
+      "driveId": "16Q59-ilIaYkJOkYCikPdNV7zi3uHsm3T",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "corriges",
+        "examens"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_hipoggogia",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-adv-db"
+      },
+      "title": "Advanced Databases: lectures, TD, solutions, project",
+      "url": "https://drive.google.com/drive/folders/168KjXlihEzwze_-HbDG9jIVaUF1vORxJ",
+      "driveId": "168KjXlihEzwze_-HbDG9jIVaUF1vORxJ",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "corriges",
+        "projets"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_chhfjp6z4j",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-adv-net"
+      },
+      "title": "Advanced Networks: lectures and labs",
+      "url": "https://drive.google.com/drive/folders/1fkRjFYDmGlHQCZ4StJXrv5ktpBh_HcR4",
+      "driveId": "1fkRjFYDmGlHQCZ4StJXrv5ktpBh_HcR4",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_6r7ybf6sy5",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-adv-os"
+      },
+      "title": "Advanced Operating Systems: lectures, labs, exams",
+      "url": "https://drive.google.com/drive/folders/15k0ILgizVYuNdEoQ1NYa87Fj_MKRXYJV",
+      "driveId": "15k0ILgizVYuNdEoQ1NYa87Fj_MKRXYJV",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "tp",
+        "examens"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_avwlnfsdzx",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-adv-prog"
+      },
+      "title": "Advanced Programming: lectures",
+      "url": "https://drive.google.com/drive/folders/1FzMURYTBcv80hPfWgQKCaXeGM5-ytPsy",
+      "driveId": "1FzMURYTBcv80hPfWgQKCaXeGM5-ytPsy",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_dizzkpldlu",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-ai"
+      },
+      "title": "AI Notions: lectures and TD",
+      "url": "https://drive.google.com/drive/folders/1I3tkKo88RrHV2p3YvZbCCBXHnAN9sEef",
+      "driveId": "1I3tkKo88RrHV2p3YvZbCCBXHnAN9sEef",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_hmc5zi2pll",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-bi"
+      },
+      "title": "Business Intelligence: lectures and professor's drive",
+      "url": "https://drive.google.com/drive/folders/1WgiYcB98RiTQl7bqFi0KTcqrrRqPldjm",
+      "driveId": "1WgiYcB98RiTQl7bqFi0KTcqrrRqPldjm",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_qrivreg6g4",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-cloud"
+      },
+      "title": "Cloud Computing: lectures, labs, project",
+      "url": "https://drive.google.com/drive/folders/1mCzNs_vEIdrqnd4YND8POLmJVVGB9wdN",
+      "driveId": "1mCzNs_vEIdrqnd4YND8POLmJVVGB9wdN",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "tp",
+        "projets"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_lg37omz7wl",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-compil"
+      },
+      "title": "Compilation: lectures and TD solutions",
+      "url": "https://drive.google.com/drive/folders/1PrzjYp3vZXn4cU_DQan_9y5TtkkhzwwS",
+      "driveId": "1PrzjYp3vZXn4cU_DQan_9y5TtkkhzwwS",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "corriges"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_22un3pdiwg",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-constraint"
+      },
+      "title": "Constraint Programming: lectures and TD",
+      "url": "https://drive.google.com/drive/folders/1ItPQuxtE1tj15fks82zWrfGPuP-kmVC2",
+      "driveId": "1ItPQuxtE1tj15fks82zWrfGPuP-kmVC2",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_myy7jpdm7l",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-critical"
+      },
+      "title": "Critical Thinking: lectures and recordings",
+      "url": "https://drive.google.com/drive/folders/1BJ7CJNl5UyUj5OHf1-_GmZhp4nXj0A8N",
+      "driveId": "1BJ7CJNl5UyUj5OHf1-_GmZhp4nXj0A8N",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "autre"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_vin5mp5x4i",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-crypto"
+      },
+      "title": "Cryptography: lectures, TD, summary",
+      "url": "https://drive.google.com/drive/folders/1T2ySx9KO_nFmLBOkk2XuzjGR8nuB5KIt",
+      "driveId": "1T2ySx9KO_nFmLBOkk2XuzjGR8nuB5KIt",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "resumes"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_zdqdpg5y5u",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-cyber"
+      },
+      "title": "Cyber Security: lectures, homework, labs",
+      "url": "https://drive.google.com/drive/folders/1X48Hs3nXud5qjtRl602S5vBJ04FLE6-4",
+      "driveId": "1X48Hs3nXud5qjtRl602S5vBJ04FLE6-4",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "tp",
+        "autre"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_kccth7ywyp",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-devops"
+      },
+      "title": "DevOps: lectures and labs",
+      "url": "https://drive.google.com/drive/folders/1oySYfXyamHWmsGOCEsMaPOIfsEvKjhpM",
+      "driveId": "1oySYfXyamHWmsGOCEsMaPOIfsEvKjhpM",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_dwoa4fgfqb",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-embedded"
+      },
+      "title": "Embedded Systems Security: lectures and labs",
+      "url": "https://drive.google.com/drive/folders/1cXO34F50rNrl00Y9JZ3uWfAqKaZVkfiq",
+      "driveId": "1cXO34F50rNrl00Y9JZ3uWfAqKaZVkfiq",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_rc33a3xecc",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-ethical-hacking"
+      },
+      "title": "Ethical Hacking: lectures and labs",
+      "url": "https://drive.google.com/drive/folders/1AI_zQMqvclh9p8cKdHhu63vlzeIHbrSR",
+      "driveId": "1AI_zQMqvclh9p8cKdHhu63vlzeIHbrSR",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_gufzklucao",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-forensics"
+      },
+      "title": "Digital Forensics: lectures and labs",
+      "url": "https://drive.google.com/drive/folders/1KoTkkc0hCpIVlKUeW4bk8k8wrpCQd9KV",
+      "driveId": "1KoTkkc0hCpIVlKUeW4bk8k8wrpCQd9KV",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_5ziv7rcysh",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-iam"
+      },
+      "title": "Identity and Access Management: lectures, TD, labs",
+      "url": "https://drive.google.com/drive/folders/17j5k9-phfZtlb5z5V5S2Pt7wxskc7NhB",
+      "driveId": "17j5k9-phfZtlb5z5V5S2Pt7wxskc7NhB",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_5bhwfpbtyq",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-malware"
+      },
+      "title": "Malware Analysis: lectures and labs",
+      "url": "https://drive.google.com/drive/folders/1XkBfR4OKl0q6IEPpMxtJAam1mZANYmzV",
+      "driveId": "1XkBfR4OKl0q6IEPpMxtJAam1mZANYmzV",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_32cz57kfbw",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-mobile"
+      },
+      "title": "Mobile Development: Android lectures and labs",
+      "url": "https://drive.google.com/drive/folders/1YoNLo_lpXb_mtGpXQb4cayPAVdvryazO",
+      "driveId": "1YoNLo_lpXb_mtGpXQb4cayPAVdvryazO",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_tfgsovd22b",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-mod-sim"
+      },
+      "title": "Modeling and Simulation: lectures, TD, labs, solutions",
+      "url": "https://drive.google.com/drive/folders/1DoirBesYN1NjHKmv-m47aj7e2zJ92raN",
+      "driveId": "1DoirBesYN1NjHKmv-m47aj7e2zJ92raN",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges",
+        "examens"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_rrlccj4vc2",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-net-sec"
+      },
+      "title": "Network Security: lectures and activities",
+      "url": "https://drive.google.com/drive/folders/1Eq4G1MEUiUghoMAjkXJZDQQaZbkYEvif",
+      "driveId": "1Eq4G1MEUiUghoMAjkXJZDQQaZbkYEvif",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "autre"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_dup5bkhfg3",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-or"
+      },
+      "title": "Operational Research: lectures, TD, solutions",
+      "url": "https://drive.google.com/drive/folders/1TGO5JGDHeWNvCUhrTfYVvODXGK7xuA42",
+      "driveId": "1TGO5JGDHeWNvCUhrTfYVvODXGK7xuA42",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_jm7yputj47",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-os-sec"
+      },
+      "title": "OS Security: lectures and books",
+      "url": "https://drive.google.com/drive/folders/1twA46zyt0i1DjAH8_VfZzekECB4ug9NM",
+      "driveId": "1twA46zyt0i1DjAH8_VfZzekECB4ug9NM",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "livres"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_ubks7p5uvo",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-pfe"
+      },
+      "title": "PFE: documents and project topics",
+      "url": "https://drive.google.com/drive/folders/1_oQXzhddCDxl88xXo_jhwPKJ3tVKlmiG",
+      "driveId": "1_oQXzhddCDxl88xXo_jhwPKJ3tVKlmiG",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "autre"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_tphcqbmvbm",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-pm"
+      },
+      "title": "Project Management: lectures and TD",
+      "url": "https://drive.google.com/drive/folders/1F44tbEL1zpND4N2eXUtaOXgfO2_4dNYX",
+      "driveId": "1F44tbEL1zpND4N2eXUtaOXgfO2_4dNYX",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_sm5tzn7sle",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-research"
+      },
+      "title": "Academic Communication and Research: lectures and labs",
+      "url": "https://drive.google.com/drive/folders/1VRMrkilA5gtOngn-BCTvNVwLqLhre3b5",
+      "driveId": "1VRMrkilA5gtOngn-BCTvNVwLqLhre3b5",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_gzvnv45khg",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-se"
+      },
+      "title": "Software Engineering: lectures, TD, corrected midterm",
+      "url": "https://drive.google.com/drive/folders/1sZmA66M_Ie6PYYGi39nP2X_QYd9JbWvT",
+      "driveId": "1sZmA66M_Ie6PYYGi39nP2X_QYd9JbWvT",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_s74kpxe6f3",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-secure-dev"
+      },
+      "title": "Secure Software Development: lectures, TD, articles",
+      "url": "https://drive.google.com/drive/folders/1_bPtFBcx3rQrKL9no08hqhdaVEorF1jQ",
+      "driveId": "1_bPtFBcx3rQrKL9no08hqhdaVEorF1jQ",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "autre"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_w3z32r3fbt",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-signal"
+      },
+      "title": "Signal Processing: lectures, TD, labs, solutions",
+      "url": "https://drive.google.com/drive/folders/1ZRqcd2vq1vfCaiB_BI7vfp28EyLrWqfR",
+      "driveId": "1ZRqcd2vq1vfCaiB_BI7vfp28EyLrWqfR",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_gxf6hbelww",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-sys-sec"
+      },
+      "title": "Computer Systems Security: lectures and labs",
+      "url": "https://drive.google.com/drive/folders/1oVFPJJK0-md9mb3YbDtVXXFteM34_DCR",
+      "driveId": "1oVFPJJK0-md9mb3YbDtVXXFteM34_DCR",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_5qdtpjj3wm",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-theory"
+      },
+      "title": "Theory of Computation: TD solutions",
+      "url": "https://drive.google.com/drive/folders/1sqYMw-r40TyFRA065v7baHQx-rmP0Ntp",
+      "driveId": "1sqYMw-r40TyFRA065v7baHQx-rmP0Ntp",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "corriges"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_dn5b76mvkk",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-web"
+      },
+      "title": "Web Development: lectures and labs",
+      "url": "https://drive.google.com/drive/folders/11XH0sXUFDGyWNX7G56AbT__QPjeyVHiY",
+      "driveId": "11XH0sXUFDGyWNX7G56AbT__QPjeyVHiY",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_prll2vzvv4",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-wireless"
+      },
+      "title": "Wireless and Mobile Network Security: lectures and labs",
+      "url": "https://drive.google.com/drive/folders/1LmIAS0XB802kuB-CqaRuqQoU93Lv6H3T",
+      "driveId": "1LmIAS0XB802kuB-CqaRuqQoU93Lv6H3T",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_rbw522p6nt",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-algo-avancee"
+      },
+      "title": "Algorithmique et complexité avancées: cours, TD, TP, examens",
+      "url": "https://drive.google.com/drive/folders/1UAMENikW_k_YR30j0ZNFW5YdGznWtMQN",
+      "driveId": "1UAMENikW_k_YR30j0ZNFW5YdGznWtMQN",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens",
+        "projets"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_qdcwf3rky4",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-algo-optim"
+      },
+      "title": "Techniques d'optimisation: cours, TD, solutions, examens",
+      "url": "https://drive.google.com/drive/folders/1ch2J0vZFXcOPQcJ-ktBkh9HF2SoUdPtO",
+      "driveId": "1ch2J0vZFXcOPQcJ-ktBkh9HF2SoUdPtO",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "corriges",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_jkoon6l37t",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-analyse-num"
+      },
+      "title": "Analyse numérique: cours, TD, TP, solutions, livre",
+      "url": "https://drive.google.com/drive/folders/197rNuHnz1EqLG03ieqiq_d572oWRQv78",
+      "driveId": "197rNuHnz1EqLG03ieqiq_d572oWRQv78",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges",
+        "livres"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_7bfhl2mi32",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-archi-log"
+      },
+      "title": "Architecture logicielle: cours",
+      "url": "https://drive.google.com/drive/folders/1hHicxG2xhrWV_f7Db9lL2PJiatOj5uPt",
+      "driveId": "1hHicxG2xhrWV_f7Db9lL2PJiatOj5uPt",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_2osopr2jbq",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-archi-sys"
+      },
+      "title": "Architecture et gestion des SI: cours, TD, solutions, examens",
+      "url": "https://drive.google.com/drive/folders/1UK4CHrj669uIymGEo2nS_MYX6pLMzSDv",
+      "driveId": "1UK4CHrj669uIymGEo2nS_MYX6pLMzSDv",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "corriges",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_vl5yavpuha",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-bd-avancee"
+      },
+      "title": "Concepts avancés des BDD: cours, TD, TP, examens",
+      "url": "https://drive.google.com/drive/folders/1rVGAydU_wwbbOmojpVjwiJGg-HPCH-Yt",
+      "driveId": "1rVGAydU_wwbbOmojpVjwiJGg-HPCH-Yt",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_2lili3k4il",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-bdd"
+      },
+      "title": "Bases de données (S6): cours, TD, TP",
+      "url": "https://drive.google.com/drive/folders/1NjKhnvRo1prJMa0QD6g7vHJkDnDlwUI8",
+      "driveId": "1NjKhnvRo1prJMa0QD6g7vHJkDnDlwUI8",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_ijimmiwfqj",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-bdd"
+      },
+      "title": "Bases de données (S5): cours, TD, TP et solutions",
+      "url": "https://drive.google.com/drive/folders/171O1NnXbL9sBS3xJHRNBVqHe22sdmZFp",
+      "driveId": "171O1NnXbL9sBS3xJHRNBVqHe22sdmZFp",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_vpi647n5yu",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-big-data"
+      },
+      "title": "Big Data et NoSQL: cours, TD, TP",
+      "url": "https://drive.google.com/drive/folders/1p7bV35iLmE51daZwZoG4-OiyNWmqeXAy",
+      "driveId": "1p7bV35iLmE51daZwZoG4-OiyNWmqeXAy",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_acizqg5xps",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-compil"
+      },
+      "title": "Compilation: cours, TD, TP, examen",
+      "url": "https://drive.google.com/drive/folders/1FoY3udwvtz0UWGLameFT4k_ko4YbKvnO",
+      "driveId": "1FoY3udwvtz0UWGLameFT4k_ko4YbKvnO",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_zwr2zrypf6",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-compil2"
+      },
+      "title": "Compilation 2: cours, TD, examens et contrôle corrigé",
+      "url": "https://drive.google.com/drive/folders/1wIdW6XetRJ7frdCV83q7p2sR3fLUrJiR",
+      "driveId": "1wIdW6XetRJ7frdCV83q7p2sR3fLUrJiR",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_yyb2cskuz2",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-conception"
+      },
+      "title": "Conception logicielle: cours et TD",
+      "url": "https://drive.google.com/drive/folders/13pGIsyX712oArblZbpHolFkJZiFw4xgs",
+      "driveId": "13pGIsyX712oArblZbpHolFkJZiFw4xgs",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_x6eslofw4n",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-data-mining"
+      },
+      "title": "Data mining: cours, TD, TP, solutions",
+      "url": "https://drive.google.com/drive/folders/14sVCwodsix36h9agIshHtHi77BnjWHW9",
+      "driveId": "14sVCwodsix36h9agIshHtHi77BnjWHW9",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_3u5ghimcbb",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-gl"
+      },
+      "title": "Génie logiciel: cours, TD, solutions, interrogations",
+      "url": "https://drive.google.com/drive/folders/10O0rWfgfO20YliyMQm6vvdOWVR1mEbRe",
+      "driveId": "10O0rWfgfO20YliyMQm6vvdOWVR1mEbRe",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "corriges",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_bugbvoddjf",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-gp"
+      },
+      "title": "Gestion de projet: cours et TD",
+      "url": "https://drive.google.com/drive/folders/1jeInat51cQT6hWIJfldsTSLQkJma9Lzj",
+      "driveId": "1jeInat51cQT6hWIJfldsTSLQkJma9Lzj",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_evxi2wszo5",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-ihm"
+      },
+      "title": "IHM: cours et TD",
+      "url": "https://drive.google.com/drive/folders/1fcUbG4ZZOYDsHpHb3wy4XdYEI7l7lAr5",
+      "driveId": "1fcUbG4ZZOYDsHpHb3wy4XdYEI7l7lAr5",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_brhudofzmt",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-isec"
+      },
+      "title": "Introduction à la sécurité: cours, TD, TP, interro",
+      "url": "https://drive.google.com/drive/folders/15RcSnjFav-H9QBtltWGqcTuBBikZAX_w",
+      "driveId": "15RcSnjFav-H9QBtltWGqcTuBBikZAX_w",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_5avapc4lyy",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-management"
+      },
+      "title": "Méthodes de management agiles: cours et projet TP",
+      "url": "https://drive.google.com/drive/folders/1b0yE6W0zIcWl4MtzQfviZrun9Qv2tmZO",
+      "driveId": "1b0yE6W0zIcWl4MtzQfviZrun9Qv2tmZO",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "projets"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_szjwxmurpc",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-perf"
+      },
+      "title": "Modélisation et évaluation des performances: cours, TD, examens",
+      "url": "https://drive.google.com/drive/folders/1-js8Yu4qZyoirBf9PvXdFh8cKaLC5lIi",
+      "driveId": "1-js8Yu4qZyoirBf9PvXdFh8cKaLC5lIi",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "examens",
+        "autre"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_42ly7zx2y5",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-procedes"
+      },
+      "title": "MGPL: cours, TD, enregistrements",
+      "url": "https://drive.google.com/drive/folders/1KLlPIct6VMbk3iKleSIgW9yDRWCKw70e",
+      "driveId": "1KLlPIct6VMbk3iKleSIgW9yDRWCKw70e",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "autre"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_w5aikxtty2",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-reseaux"
+      },
+      "title": "Réseaux et protocoles: cours, TP, examens, résumé",
+      "url": "https://drive.google.com/drive/folders/1A9OFOocr4MLyV6wC7KfiIe4dWJgZJl6r",
+      "driveId": "1A9OFOocr4MLyV6wC7KfiIe4dWJgZJl6r",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "tp",
+        "examens",
+        "resumes"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_p2eopdzp7q",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-se-mobile"
+      },
+      "title": "Systèmes d'exploitation mobiles: cours",
+      "url": "https://drive.google.com/drive/folders/1__WKueoPz7WaFKwMrszCFj_NWINHVziV",
+      "driveId": "1__WKueoPz7WaFKwMrszCFj_NWINHVziV",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_7aworuh7fv",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-synchro"
+      },
+      "title": "Synchronisation (SE): cours, TD, TP, examens corrigés, résumé",
+      "url": "https://drive.google.com/drive/folders/1X_WoAhnA7bIlj_xiwKuiUeT8APqgxZ4B",
+      "driveId": "1X_WoAhnA7bIlj_xiwKuiUeT8APqgxZ4B",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens",
+        "corriges",
+        "resumes"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_sw6mgspslg",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-web"
+      },
+      "title": "Programmation web: cours et TP",
+      "url": "https://drive.google.com/drive/folders/1rNlaRsmdejOKvaz2H062A8I-kpQlqAEg",
+      "driveId": "1rNlaRsmdejOKvaz2H062A8I-kpQlqAEg",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_dtbel76zul",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-web-avance"
+      },
+      "title": "Web avancé et microservices: cours",
+      "url": "https://drive.google.com/drive/folders/1BkG7Hc0eKTnr44W0H-VZ2G5SleNtVscL",
+      "driveId": "1BkG7Hc0eKTnr44W0H-VZ2G5SleNtVscL",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    }
+  ]
 }
