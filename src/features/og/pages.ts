@@ -1,11 +1,25 @@
 import "server-only";
-import { trackLabel, trackYearLabel } from "@/features/catalog/labels";
+import { trackLabel, yearLabel } from "@/features/catalog/labels";
 import type { Locale } from "@/i18n/config";
-import { pick } from "@/i18n/format";
+import { format, pick, plural } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { getContent, getFaculties, getTracks } from "@/lib/content/queries";
+import { getContent, getFaculties, getResourceCount, getTracks } from "@/lib/content/queries";
 
-export type OgCard = { key: string; eyebrow: string; title: string };
+export type OgIcon = "browse" | "contribute" | "report" | "about" | "favorites" | "settings";
+
+/** The square on the right, drawn like a module tile: a code, an icon or the logo. */
+export type OgTile = { kind: "code"; text: string; seed: string } | { kind: "icon"; icon: OgIcon } | { kind: "logo" };
+
+export type OgCard = {
+  key: string;
+  tile: OgTile;
+  /** Context pills above the title ("L2 ACAD", "S4"). */
+  chips: string[];
+  title: string;
+  description?: string;
+  /** Footer fact, e.g. "6 resources". */
+  stat?: string;
+};
 
 /** Image file name for a locale-less page path: "/" → "home.png", "/informatique/m/acad-thl/" → "informatique-m-acad-thl.png". */
 export function ogKey(path: string): string {
@@ -13,37 +27,41 @@ export function ogKey(path: string): string {
   return `${slug || "home"}.png`;
 }
 
-/** One card per page that has metadata: the same pages as the sitemap plus the static sections. */
+/** One card per page that has metadata: the sitemap pages plus the static sections. */
 export async function ogCards(locale: Locale): Promise<OgCard[]> {
   const t = await getDictionary(locale);
-  const card = (path: string, eyebrow: string, title: string): OgCard => ({ key: ogKey(path), eyebrow, title });
-  const cards = [
-    card("/", "USTHB", `${t.home.title} ${t.home.titleLine2}`),
-    card("/browse/", t.home.subtitle, t.browse.title),
-    card("/contribute/", t.contribute.intro, t.contribute.title),
-    card("/report/", t.report.intro, t.report.title),
-    card("/about/", t.about.intro, t.about.title),
-    card("/favorites/", "USTHB", t.favorites.title),
-    card("/settings/", "USTHB", t.settings.title),
+  const count = (n: number) => (n > 0 ? plural(locale, t.resource.count, n) : undefined);
+  const page = (path: string, icon: OgIcon, title: string, description?: string): OgCard => ({ key: ogKey(path), tile: { kind: "icon", icon }, chips: [], title, ...(description ? { description } : {}) });
+
+  const cards: OgCard[] = [
+    { key: ogKey("/"), tile: { kind: "logo" }, chips: [t.programs.licence, t.programs.ingenieur, t.programs.master], title: `${t.home.title} ${t.home.titleLine2}`, description: t.home.subtitle },
+    page("/browse/", "browse", t.browse.title, t.browse.body),
+    page("/contribute/", "contribute", t.contribute.title, t.contribute.intro),
+    page("/report/", "report", t.report.title, t.report.intro),
+    page("/about/", "about", t.about.title, t.about.intro),
+    page("/favorites/", "favorites", t.favorites.title, t.home.subtitle),
+    page("/settings/", "settings", t.settings.title, t.home.subtitle),
   ];
 
   for (const f of getFaculties()) {
-    const facultyName = pick(f.name, locale);
-    cards.push(card(`/${f.id}/`, "USTHB", facultyName));
+    const name = pick(f.name, locale);
     const content = getContent().byFaculty.get(f.id);
-    const context = new Map<string, string>();
+    cards.push({ key: ogKey(`/${f.id}/`), tile: { kind: "logo" }, chips: ["USTHB"], title: name, description: format(t.catalog.facultyDescription, { name }) });
+
+    // First own slot of each module, for its context chips.
+    const slot = new Map<string, string[]>();
     for (const tr of getTracks(f.id)) {
-      const name = pick(tr.name, locale);
-      cards.push(card(`/${f.id}/${tr.id}/`, `${t.programs[tr.program]} · ${trackLabel(tr)}`, name));
-      for (const y of tr.years) {
-        if (!y.inheritedFrom) cards.push(card(`/${f.id}/${tr.id}/${y.id}/`, name, trackYearLabel(tr, y.id)));
-        for (const s of y.semesters)
-          for (const id of s.moduleIds) if (!context.has(id) && !y.inheritedFrom) context.set(id, `${trackYearLabel(tr, y.id)} · ${s.id.toUpperCase()}`);
+      const trackName = pick(tr.name, locale);
+      const own = tr.years.filter((y) => !y.inheritedFrom);
+      cards.push({ key: ogKey(`/${f.id}/${tr.id}/`), tile: { kind: "code", text: tr.code, seed: tr.id }, chips: [t.programs[tr.program], trackLabel(tr)], title: trackName, description: format(t.catalog.trackDescription, { name: trackName }) });
+      for (const y of own) {
+        cards.push({ key: ogKey(`/${f.id}/${tr.id}/${y.id}/`), tile: { kind: "code", text: yearLabel(y.id), seed: `${tr.id}-${y.id}` }, chips: [t.programs[tr.program], `${yearLabel(y.id)} ${tr.code}`], title: trackName });
+        for (const s of y.semesters) for (const id of s.moduleIds) if (!slot.has(id)) slot.set(id, [`${yearLabel(y.id)} ${tr.code}`, s.id.toUpperCase()]);
       }
     }
     for (const mod of content?.modules.values() ?? []) {
-      const where = context.get(mod.id);
-      cards.push(card(`/${f.id}/m/${mod.id}/`, where ? `${mod.code} · ${where}` : mod.code, pick(mod.name, locale)));
+      const stat = count(getResourceCount(f.id, mod.id));
+      cards.push({ key: ogKey(`/${f.id}/m/${mod.id}/`), tile: { kind: "code", text: mod.code, seed: mod.id }, chips: slot.get(mod.id) ?? [], title: pick(mod.name, locale), ...(stat ? { stat } : {}) });
     }
   }
   return cards;
