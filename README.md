@@ -37,10 +37,10 @@ npx skills add Adel2411/usthb-library --skill add-drive
 Then, in Claude Code, Codex, Cursor or any agent that supports skills:
 
 ```text
-/add-drive https://drive.google.com/drive/folders/... https://drive.google.com/drive/folders/... "2025-2026 M2 MIV"
+/add-drive here are my M2 MIV drives from 2025-2026: https://drive.google.com/drive/folders/... and https://drive.google.com/drive/folders/... (the second one is only exams)
 ```
 
-Hints are optional. Unclear or private folders are skipped, never guessed.
+Paste the links any way you like. Text around them is optional context (year, specialty, what a link holds). Private folders are skipped and unclear ones are filed at semester or year level, never guessed.
 
 ---
 

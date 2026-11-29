@@ -1,7 +1,7 @@
 ---
 name: add-drive
-description: Turn public Google Drive links of USTHB study material into USTHB Library contributions. Reads each Drive, works out the program, year, semester, module and content type (lectures, TD, TP, exams, Beskri series…), proposes modules missing from the catalog, shows the entries for approval, then submits them to library.microclub.info. Use when someone shares USTHB Drive links, optionally with hints like "2025-2026 M2 MIV".
-argument-hint: <drive-link> [more links…] [hints, e.g. "2024-2025 ING3 SEC"]
+description: Turn public Google Drive links of USTHB study material into USTHB Library contributions. Reads each Drive, works out the program, year, semester, module and content type (lectures, TD, TP, exams, Beskri series…), proposes modules missing from the catalog, shows the entries for approval, then submits them to library.microclub.info. Use when someone shares USTHB Drive links: the input is free text containing the links, with or without context around them.
+argument-hint: any text with Google Drive links (context optional)
 allowed-tools: Bash(node *) Read Write
 license: MIT
 compatibility: Needs Node.js 18+ and internet access. No browser, account or API key.
@@ -13,7 +13,14 @@ compatibility: Needs Node.js 18+ and internet access. No browser, account or API
 
 Input: $ARGUMENTS
 
-The input holds one or more Drive links plus optional free-text hints (academic year, program, specialty, module).
+## Reading the input
+
+The input has **no fixed structure**: it is whatever the user pasted or typed. It contains one or more Google Drive or Google Docs links, and possibly some text around them. The text is optional.
+
+- **Links**: collect every `https://drive.google.com/…` and `https://docs.google.com/…` link anywhere in the text, in any order, in any format (bare, in Markdown, in a sentence, on its own line, with `?usp=sharing` or trailing punctuation). Remove duplicates. Ignore any other link.
+- **Context**: everything else is context, in any language (French, English, Arabic, Darija, mixed) and any shape: a promo ("my promo started in 2022-2023"), a program or specialty ("M2 MIV", "ING3 sécu"), an academic year, a module, a note about one link ("the second one is only exams"). Context can apply to all links or to one link; work out which from the wording and the order. When context and folder names disagree, trust the folder names and say so in the report.
+- **No context**: work from the Drive folder and file names alone.
+- **No link at all**: ask the user for the Drive links, and stop.
 
 ## Golden rule: only certain entries
 
