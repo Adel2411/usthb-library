@@ -91,6 +91,10 @@ USTHB Computer Science has three programs. Semesters are numbered per program:
 
 Match a folder to a module when its name is the module's code, name or an obvious variant in French or English: "BDD" = bases de données, "Compile" = compilation, "RO" = recherche opérationnelle / operational research, "GL" = génie logiciel / software engineering, "SE" can be système d'exploitation or software engineering (decide from the track's module list), "Anum" = analyse numérique, "DM" = data mining when the semester has that module. The module must be in the **same track, year and semester** as the folder's location. If two modules could fit, place the folder at semester level (collection). If none fits but the folder is clearly a course, propose a new module.
 
+### Subject Drives (one course, several tracks)
+
+Some Drives belong to a **course**, not to a year or specialty: "Compilation" or "Théorie des graphes" collected over the years, useful to every track that teaches that course (for example L3 ACAD, L3 ISIL and ING3 SOFT). Put such a Drive on **all** the matching modules in one entry: `module_id` as a list, `["soft-compil", "acad-compil", "isil-compil"]`. Pick the modules with `catalog.mjs` (same course name, same content level); the first one is the main placement. List only modules whose course really matches the material: "Compilation" and "Compilation 2" are different courses. The site shows the Drive on each module's page.
+
 ### New modules
 
 For a course missing from the catalog, send `scope: "module"` with **no** `module_id`, and:
@@ -155,7 +159,7 @@ Not covered: submissions that are still waiting for moderation are not public ye
 | `title` | yes | 3 to 120 characters |
 | `types` | yes | array or comma list from the content types table |
 | `scope` | yes | `module` or `collection` |
-| `module_id` | for `module` | module ID from `catalog.mjs`. Leave it out for a new module |
+| `module_id` | for `module` | module ID from `catalog.mjs`, or a list of IDs for a subject Drive (see "Subject Drives"). Leave it out for a new module |
 | `module_name` | for a new module | `"CODE · Full name"` of a course missing from the catalog (see "New modules") |
 | `track` | for `collection` | track ID from `catalog.mjs` (optional for `module`: helps when a module is shared by several tracks) |
 | `year` | no | year ID (`l2`, `ing4`, `m1`…). Empty on a collection means the whole track |

@@ -246,7 +246,9 @@
       "failed": "Couldn't send. Check your connection and try again.",
       "loading": "Loading modules…",
       "loadFailed": "Couldn't load the modules. Reload the page.",
-      "older": "older curriculum"
+      "older": "older curriculum",
+      "alsoTitle": "Same course in other tracks",
+      "alsoHint": "Tick the ones this Drive also fits: it will show on each of them."
     },
     "catalogReport": "Something wrong with a module or a specialty (missing, misnamed, no longer taught)?"
   },

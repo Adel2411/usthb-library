@@ -88,6 +88,18 @@ describe("rowsToResources", () => {
     expect(resources[0]?.target).toEqual({ kind: "collection", trackId: "licence-isil", year: "l3" });
   });
 
+  it("puts one subject Drive on several modules when module_id lists them", () => {
+    const { resources, rejected } = rowsToResources([row({ module_id: "acad-compil, soft-compil" })], faculty, "2026-11-28");
+    expect(rejected).toEqual([]);
+    expect(resources.map((r) => r.target)).toEqual(expect.arrayContaining([{ kind: "module", moduleId: "acad-compil" }, { kind: "module", moduleId: "soft-compil" }]));
+    expect(new Set(resources.map((r) => r.id)).size).toBe(2);
+  });
+
+  it("rejects a module list with an unknown id", () => {
+    const { rejected } = rowsToResources([row({ module_id: "acad-compil,ghost" })], faculty, "2026-11-28");
+    expect(rejected).toEqual([{ row: 2, reason: 'unknown module_id "ghost"' }]);
+  });
+
   it("creates a module from module_name when the catalog lacks it", () => {
     const { resources, rejected, modules } = rowsToResources(
       [row({ module_id: "", module_name: "VT · Veille technologique", track: "ing-soft", year: "ing3", semester: "s5" })],

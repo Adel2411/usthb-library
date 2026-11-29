@@ -246,7 +246,9 @@
       "failed": "Envoi impossible. Vérifie ta connexion et réessaie.",
       "loading": "Chargement des modules…",
       "loadFailed": "Impossible de charger les modules. Recharge la page.",
-      "older": "ancien programme"
+      "older": "ancien programme",
+      "alsoTitle": "Même module dans d'autres parcours",
+      "alsoHint": "Coche ceux où ce Drive sert aussi : il apparaîtra sur chacun."
     },
     "catalogReport": "Un module ou une spécialité pose problème (manquant, mal nommé, plus enseigné) ?"
   },

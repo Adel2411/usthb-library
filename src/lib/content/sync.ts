@@ -112,48 +112,52 @@ export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today
     const link = normalizeDriveUrl(row.url ?? "");
     if (!link) return reject("not a Google Drive/Docs link");
 
-    let target: ResourceTarget;
-    // Moderator override first, then the contributor's answers.
-    const moduleId = (row.module_id_final || row.module_id || "").trim().toLowerCase();
+    let targets: ResourceTarget[];
+    // Moderator override first, then the contributor's answers. Several module IDs (comma-separated) put one
+    // subject Drive on every module that teaches it, e.g. the same Compilation course in L3 ACAD and ING3 SOFT.
+    const moduleIds = [...new Set((row.module_id_final || row.module_id || "").toLowerCase().split(/[,;\s]+/).filter(Boolean))];
+    const unknown = moduleIds.filter((id) => !faculty.modules.has(id));
     const trackId = (row.scope ?? "").trim() === "collection" ? (row.track ?? "").trim().toLowerCase() : "";
-    if (moduleId && faculty.modules.has(moduleId)) {
-      target = { kind: "module", moduleId };
-    } else if ((row.scope ?? "").trim() === "module" && !row.module_id_final && (row.module_name ?? "").trim()) {
+    if (moduleIds.length && !unknown.length) {
+      targets = moduleIds.map((moduleId) => ({ kind: "module", moduleId }));
+    } else if ((row.scope ?? "").trim() === "module" && !row.module_id_final && unknown.length === moduleIds.length && (row.module_name ?? "").trim()) {
       // A course missing from the catalog: the moderator's approval creates it.
       const mod = contributedModule(row);
       if (typeof mod === "string") return reject(mod);
-      target = { kind: "module", moduleId: mod.id };
-    } else if (moduleId) {
-      return reject(`unknown module_id "${moduleId}"`);
+      targets = [{ kind: "module", moduleId: mod.id }];
+    } else if (unknown.length) {
+      return reject(`unknown module_id ${unknown.map((id) => `"${id}"`).join(", ")}`);
     } else if (trackId) {
       const track = faculty.tracks.get(trackId);
       if (!track) return reject(`unknown track "${trackId}"`);
       const year = YearId.safeParse((row.year ?? "").trim().toLowerCase());
       const semester = SemesterId.safeParse((row.semester ?? "").trim().toLowerCase());
       if (year.success && !track.years.some((y) => y.id === year.data)) return reject(`track "${trackId}" has no year ${year.data}`);
-      target = { kind: "collection", trackId, ...(year.success ? { year: year.data } : {}), ...(semester.success ? { semester: semester.data } : {}) };
+      targets = [{ kind: "collection", trackId, ...(year.success ? { year: year.data } : {}), ...(semester.success ? { semester: semester.data } : {}) }];
     } else return reject("no module: fill module_id_final");
 
     const contributor = clean(row.contributor, 60);
     const academicYear = clean(row.academic_year, 9);
-    const candidate = {
-      id: resourceId(faculty.faculty.id, link.driveId, target),
-      faculty: faculty.faculty.id,
-      target,
-      title: clean(row.title_final || row.title, 120),
-      url: link.url,
-      driveId: link.driveId,
-      driveType: link.driveType,
-      ...(/^20\d{2}-20\d{2}$/.test(academicYear) ? { academicYear } : {}),
-      types: parseTypes(row),
-      languages: parseLanguages(row),
-      ...(contributor && !CONTACT.test(contributor) ? { contributor } : {}),
-      addedAt: parseSheetDate(row.approved_at, today),
-      status: status === "reported" ? "reported" : "active",
-    };
-    const parsed = Resource.safeParse(candidate);
-    if (!parsed.success) return reject(parsed.error.issues.map((x) => `${x.path.join(".")}: ${x.message}`).join("; "));
-    accepted.push(parsed.data);
+    for (const target of targets) {
+      const candidate = {
+        id: resourceId(faculty.faculty.id, link.driveId, target),
+        faculty: faculty.faculty.id,
+        target,
+        title: clean(row.title_final || row.title, 120),
+        url: link.url,
+        driveId: link.driveId,
+        driveType: link.driveType,
+        ...(/^20\d{2}-20\d{2}$/.test(academicYear) ? { academicYear } : {}),
+        types: parseTypes(row),
+        languages: parseLanguages(row),
+        ...(contributor && !CONTACT.test(contributor) ? { contributor } : {}),
+        addedAt: parseSheetDate(row.approved_at, today),
+        status: status === "reported" ? "reported" : "active",
+      };
+      const parsed = Resource.safeParse(candidate);
+      if (!parsed.success) return reject(parsed.error.issues.map((x) => `${x.path.join(".")}: ${x.message}`).join("; "));
+      accepted.push(parsed.data);
+    }
   });
 
   const modules = [...created.values()].filter((m) => !faculty.modules.has(m.id));

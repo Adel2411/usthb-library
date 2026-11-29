@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
-import { useCatalog } from "@/features/catalog/use-catalog";
+import { moduleContext, sameCourseModules, useCatalog } from "@/features/catalog/use-catalog";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/format";
 import { useI18n } from "@/i18n/i18n-provider";
@@ -58,6 +58,7 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
   const [title, setTitle] = useState("");
   const [where, setWhere] = useState<Location>(start);
   const [moduleName, setModuleName] = useState("");
+  const [also, setAlso] = useState<string[]>([]);
   const [types, setTypes] = useState<ResourceType[]>([]);
   const [academicYear, setAcademicYear] = useState("");
   const [languages, setLanguages] = useState<string[]>(["fr"]);
@@ -74,6 +75,9 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
   const semester = year?.s.find((s) => s.id === where.semester);
   const modules = [...(semester?.m ?? [])].sort((a, b) => Number(!!catalog.modules[a]?.st) - Number(!!catalog.modules[b]?.st));
   const older = (m: { st?: string }) => (m.st ? ` (${t.older})` : "");
+  // Same course taught in other tracks: one subject Drive can be listed on all of them.
+  const sameCourse = where.scope === "module" && modules.includes(where.module) ? sameCourseModules(catalog, where.module) : [];
+  const alsoChosen = also.filter((id) => sameCourse.includes(id));
 
   const drive = normalizeDriveUrl(link);
   const errors = {
@@ -110,7 +114,7 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
         academic_year: academicYear,
         languages: languages.join(","),
         scope: where.scope,
-        module_id: isModule && where.module !== OTHER ? where.module : "",
+        module_id: isModule && where.module !== OTHER ? [where.module, ...alsoChosen].join(",") : "",
         track: where.track,
         year: where.year,
         semester: where.semester,
@@ -200,6 +204,23 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
             <input aria-label={t.moduleName} placeholder={t.moduleName} maxLength={80} className={`${inputClass} mt-2 h-11`} value={moduleName} onChange={(e) => setModuleName(e.target.value)} />
           )}
         </Field>
+      )}
+
+      {sameCourse.length > 0 && (
+        <div className="flex flex-col gap-1.5">
+          <ChipGroup legend={t.alsoTitle}>
+            {sameCourse.map((id) => {
+              const m = catalog.modules[id];
+              const context = moduleContext(catalog, id);
+              return m && (
+                <Chip key={id} type="checkbox" checked={alsoChosen.includes(id)} onChange={() => setAlso(toggle(also, id))}>
+                  {`${context || m.c}${older(m)}`}
+                </Chip>
+              );
+            })}
+          </ChipGroup>
+          <p className="text-xs text-fg-subtle">{t.alsoHint}</p>
+        </div>
       )}
 
       <ChipGroup legend={t.types} error={show(errors.types)}>

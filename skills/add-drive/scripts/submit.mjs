@@ -44,7 +44,8 @@ if (!res.ok) throw new Error(`Could not load the catalog (HTTP ${res.status})`);
 const catalog = await res.json();
 // Older tracks and modules are valid targets: material from earlier academic years belongs to them.
 const tracks = new Map(catalog.tracks.map((t) => [t.id, t]));
-const published = new Set(catalog.resources.map((r) => driveIdOf(r.u)).filter(Boolean));
+/** "<drive id>|<target>" of every published resource: the same Drive may sit on several modules. */
+const published = new Set(catalog.resources.map((r) => `${driveIdOf(r.u)}|${r.t}`));
 
 /** Track/year/semester slots where a module is taught. */
 function slotsOf(moduleId) {
@@ -61,9 +62,6 @@ function check(e) {
   const url = String(e.url ?? "").trim().replace(/[?&]usp=(sharing|drive_link|drive_web)$/, "");
   const id = driveIdOf(url);
   if (!id) errors.push("url is not a Google Drive or Docs link");
-  else if (published.has(id)) errors.push("already published on the site");
-  else if (seen.has(`${id}|${e.module_id ?? e.track}`)) errors.push("duplicate in this batch");
-  if (id) seen.add(`${id}|${e.module_id ?? e.track}`);
 
   const title = String(e.title ?? "").trim();
   if (title.length < 3 || title.length > 120) errors.push("title must be 3 to 120 characters");
@@ -82,7 +80,10 @@ function check(e) {
   let track = String(e.track ?? "").trim();
   let year = String(e.year ?? "").trim().toLowerCase();
   let semester = String(e.semester ?? "").trim().toLowerCase();
-  let moduleId = String(e.module_id ?? "").trim().toLowerCase();
+  // One module, or several (array or comma list) when a subject Drive fits the same course in several tracks.
+  const moduleList = list(e.module_id);
+  let moduleId = moduleList[0] ?? "";
+  const alsoIds = moduleList.slice(1);
 
   const moduleName = String(e.module_name ?? "").replace(/\s+/g, " ").trim();
   let proposed = "";
@@ -116,6 +117,7 @@ function check(e) {
       if (!slot) errors.push(`module ${moduleId} is not taught in ${[track, year, semester].filter(Boolean).join(" ")}`);
       else ({ track, year, semester } = slot);
     }
+    for (const other of alsoIds) if (!catalog.modules[other]) errors.push(`unknown module_id "${other}"`);
   } else if (scope === "collection") {
     const t = tracks.get(track);
     if (!t) errors.push(`unknown track "${track}"`);
@@ -132,7 +134,7 @@ function check(e) {
 
   return {
     errors,
-    values: { url, title, types: types.join(","), academic_year: ay, languages: languages.join(","), scope, module_id: scope === "module" ? moduleId : "", track, year, semester, module_name: proposed, contributor, notes },
+    values: { url, title, types: types.join(","), academic_year: ay, languages: languages.join(","), scope, module_id: scope === "module" ? [...new Set([moduleId, ...alsoIds])].filter(Boolean).join(",") : "", track, year, semester, module_name: proposed, contributor, notes },
   };
 }
 
@@ -142,7 +144,12 @@ const checked = entries.map((e, i) => ({ n: i + 1, warnings: [], ...check(e) }))
 // Compared only with resources on the same target (same module, or same track/year/semester collection):
 // a whole-year drive that contains already published module folders is not a duplicate.
 const SAME = 0.8; // share of a candidate's files already present elsewhere that makes it a duplicate
-const targetKey = (v) => (v.scope === "module" ? `module:${v.module_id || `new:${v.track}:${v.year}:${v.semester}:${v.module_name.toLowerCase()}`}` : `collection:${v.track}:${v.year}:${v.semester}`);
+const targetKeys = (v) =>
+  v.scope === "module"
+    ? v.module_id
+      ? v.module_id.split(",").map((m) => `module:${m}`)
+      : [`module:new:${v.track}:${v.year}:${v.semester}:${v.module_name.toLowerCase()}`]
+    : [`collection:${v.track}:${v.year}:${v.semester}`];
 const pct = (x) => `${Math.round(x * 100)}%`;
 const kept = new Map(); // target -> [{ title, url, ay, fp }] of earlier batch entries
 
@@ -154,14 +161,23 @@ for (const c of checked) {
     c.errors.push("link is not accessible (private, deleted or not shared with \"Anyone with the link\")");
     continue;
   }
-  const key = targetKey(v);
-  const others = [
+  const rootId = driveIdOf(v.url);
+  // Same link already on some of its modules: keep only the modules where it is new.
+  const keys = targetKeys(v).filter((k) => !published.has(`${rootId}|${k}`) && !seen.has(`${rootId}|${k}`));
+  if (!keys.length) {
+    c.errors.push("duplicate: this link is already published (or earlier in this batch) on every module it targets");
+    continue;
+  }
+  if (v.scope === "module" && v.module_id && keys.length < targetKeys(v).length) {
+    c.warnings.push("already published on some of its modules: sending it only for the others");
+    v.module_id = keys.map((k) => k.slice("module:".length)).join(",");
+  }
+  const others = keys.flatMap((key) => [
     ...catalog.resources.filter((r) => r.t === key).map((r) => ({ title: r.ti, url: r.u, ay: r.ay, where: "published" })),
     ...(kept.get(key) ?? []).map((k) => ({ ...k, where: `entry #${k.n}` })),
-  ];
+  ]);
   for (const o of others) {
     const ofp = o.fp ?? (await fingerprint(o.url));
-    const rootId = driveIdOf(v.url);
     const otherId = driveIdOf(o.url);
     const share = fileCount(fp) >= 3 ? coveredBy(fp, ofp) : 0;
     const otherYear = o.ay && v.academic_year && o.ay !== v.academic_year && v.academic_year !== "several";
@@ -171,7 +187,11 @@ for (const c of checked) {
     else if (otherId && fp.folders.has(otherId)) c.warnings.push(`contains ${o.where} "${o.title}": fine if it adds more material`);
     else if (share >= 0.5) c.warnings.push(`${pct(share)} of its files are also in ${o.where} "${o.title}"`);
   }
-  if (!c.errors.length) kept.set(key, [...(kept.get(key) ?? []), { n: c.n, title: v.title, url: v.url, ay: v.academic_year, fp }]);
+  if (!c.errors.length)
+    for (const key of keys) {
+      seen.add(`${rootId}|${key}`);
+      kept.set(key, [...(kept.get(key) ?? []), { n: c.n, title: v.title, url: v.url, ay: v.academic_year, fp }]);
+    }
 }
 
 const valid = checked.filter((c) => !c.errors.length);

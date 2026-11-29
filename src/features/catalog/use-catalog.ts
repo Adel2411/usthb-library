@@ -49,3 +49,18 @@ export function moduleContext(catalog: Catalog, moduleId: string): string {
 }
 
 export const moduleFaculty = (catalog: Catalog, moduleId: string) => catalog.modules[moduleId]?.f ?? "";
+
+const courseKey = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/**
+ * Other modules teaching the same course in other tracks or programs (same French or English name),
+ * e.g. Compilation in L3 ACAD, L3 ISIL and ING3 SOFT. A subject Drive can go on all of them.
+ */
+export function sameCourseModules(catalog: Catalog, moduleId: string): string[] {
+  const mod = catalog.modules[moduleId];
+  if (!mod) return [];
+  const keys = new Set([mod.n.fr, mod.n.en ?? ""].map(courseKey).filter((k) => k.length > 2));
+  return Object.entries(catalog.modules)
+    .filter(([id, m]) => id !== moduleId && [m.n.fr, m.n.en ?? ""].some((n) => keys.has(courseKey(n))))
+    .map(([id]) => id);
+}

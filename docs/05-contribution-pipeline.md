@@ -51,7 +51,7 @@ Every question is Short answer, not required, without response validation. The t
 | `academic_year` | `2024-2025`, `several` or empty |
 | `languages` | comma list of `fr`, `en` |
 | `scope` | `module` or `collection` |
-| `module_id` | module ID, empty when the student picked "My module isn't listed" |
+| `module_id` | module ID, empty when the student picked "My module isn't listed". Several IDs, comma-separated, when the Drive fits the same course in other tracks ("Same course in other tracks" in the form): the sync creates one resource per module |
 | `track` | track ID |
 | `year` | year ID, empty for a whole track |
 | `semester` | semester ID, empty for a whole year |
