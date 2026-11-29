@@ -11,12 +11,21 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import { useI18n } from "@/i18n/i18n-provider";
 import { normalizeDriveUrl } from "@/lib/drive";
 import { sendForm } from "@/lib/forms";
+import { CatalogReport } from "./catalog-report-form";
 import { Chip, ChipGroup, Field, Honeypot, inputClass } from "./fields";
 
 const box = "flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-5 shadow-inset";
 
-/** Report form for one resource, opened from its ⋯ menu: ?id=res_…&url=…&title=… */
+/**
+ * /report/: a resource (?id=res_…&url=…&title=…, from its ⋯ menu) or the catalog itself
+ * (?module=…, ?track=…&year=…, or nothing: a missing specialty or module).
+ */
 export function ReportForm({ t }: { t: Dictionary["report"] }) {
+  const params = useSearchParams();
+  return params.has("id") ? <ResourceReport t={t} /> : <CatalogReport t={t} />;
+}
+
+function ResourceReport({ t }: { t: Dictionary["report"] }) {
   const { locale } = useI18n();
   const router = useRouter();
   const params = useSearchParams();

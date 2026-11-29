@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/layout/page-header";
 import { Suspense } from "react";
@@ -62,6 +63,7 @@ export default async function ContributePage({ params }: PageProps<"/[locale]/co
       <section id="report" className={`${section} scroll-mt-20`}>
         <h2 className={h2}>{c.reportTitle}</h2>
         <p className={p}>{c.report}</p>
+        <p className={p}>{c.catalogReport} <Link href={routes.report(locale)} className="text-accent-text underline underline-offset-4 hover:no-underline">{t.report.catalogTitle}</Link></p>
       </section>
 
       <section className={section}>

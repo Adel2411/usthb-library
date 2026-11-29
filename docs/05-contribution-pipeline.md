@@ -72,6 +72,8 @@ Module pages link to `/contribute/?module=<id>` and year pages to `/contribute/?
 
 The ⋯ menu on a resource opens `/report/?id=…&url=…&title=…`.
 
+The same form takes **catalog reports** (a module or specialty missing, misnamed, in the wrong semester, no longer taught, renamed). Module, track and year pages link to `/report/?module=…` or `/report/?track=…&year=…`, and the Contribute page to `/report/` for a missing specialty. Then `resource_id` holds the subject (`module:acad-thl`, `track:master-iv:m2` or `catalog`), `url` the library page, `problem` one of `missing-module`, `wrong-name`, `wrong-semester`, `not-taught`, `outdated`, `missing-track`, `other`, and `details` starts with the academic year concerned, e.g. `[2025-2026] …`. They land in the `Reports` tab: a maintainer checks them against the timetables and updates the track YAML (`from`, `until`, `replacedBy`, `formerNames`, see [04](04-data-model.md)).
+
 Both forms: do not collect emails, no sign-in, response editing off.
 
 ## 4. The Sheet

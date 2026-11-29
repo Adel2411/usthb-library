@@ -18,9 +18,20 @@ test("module page opens the contribution form with the module picked", async ({ 
   await expect(page.getByLabel("Google Drive link")).toBeFocused();
 });
 
-test("report page sends nothing without a resource", async ({ page }) => {
+test("report page without a resource reports the catalog in general", async ({ page }) => {
   await page.goto("en/report/");
-  await expect(page.getByText("Open a resource's ⋯ menu")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Report wrong or missing information" })).toBeVisible();
+  await expect(page.getByText("The catalog in general")).toBeVisible();
+  await expect(page.getByText("A specialty is missing")).toBeVisible();
+});
+
+test("module pages lead to the catalog report form with the module as subject", async ({ page }) => {
+  await page.goto("en/informatique/m/acad-thl/");
+  await page.getByRole("link", { name: "Wrong or outdated? Report it" }).click();
+  await expect(page).toHaveURL(/\/en\/report\/\?module=acad-thl$/);
+  await expect(page.getByText("THL · Formal Language Theory")).toBeVisible();
+  await page.getByRole("button", { name: "Send report" }).click();
+  await expect(page.getByText("Tell us what is correct.")).toBeVisible();
 });
 
 test("contribute and about pages explain the process", async ({ page }) => {
@@ -32,7 +43,7 @@ test("contribute and about pages explain the process", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Faculty website" })).toHaveAttribute("href", "https://finfo.usthb.dz/");
 });
 
-for (const path of ["fr/contribute/", "fr/about/", "en/report/?id=res_aaaaaaaaaa&url=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1PymXHAloQy_5D8qfVw7EpI4HWFYIDJ76"]) {
+for (const path of ["fr/contribute/", "fr/about/", "en/report/?track=ing-soft&year=ing5", "en/report/?id=res_aaaaaaaaaa&url=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1PymXHAloQy_5D8qfVw7EpI4HWFYIDJ76"]) {
   test(`no axe violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();

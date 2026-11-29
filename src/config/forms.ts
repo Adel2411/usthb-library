@@ -34,3 +34,10 @@ export const forms = {
 
 export const reportProblems = ["dead", "private", "wrong-module", "inappropriate", "other"] as const;
 export type ReportProblem = (typeof reportProblems)[number];
+
+/**
+ * Problems with the catalog itself (modules and specialties), sent through the same report form:
+ * `resource_id` then holds the subject ("module:acad-thl", "track:master-iv:m2", "catalog").
+ */
+export const catalogProblems = ["missing-module", "wrong-name", "wrong-semester", "not-taught", "outdated", "missing-track", "other"] as const;
+export type CatalogProblem = (typeof catalogProblems)[number];
