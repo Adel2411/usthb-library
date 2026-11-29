@@ -3,8 +3,8 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 const sizes = {
-  md: "h-11 ps-3.5 pe-10 text-md",
-  sm: "h-9 ps-3 pe-9 text-sm",
+  md: "h-11 ps-4 pe-12 text-md",
+  sm: "h-9 ps-3 pe-10 text-sm",
 } as const;
 
 /**
@@ -23,7 +23,7 @@ export function Select({ size = "md", className, children, ...props }: Omit<Comp
       >
         {children}
       </select>
-      <ChevronDown aria-hidden strokeWidth={1.75} className={cn("pointer-events-none absolute end-3 text-fg-subtle", size === "md" ? "size-4" : "size-3.5")} />
+      <ChevronDown aria-hidden strokeWidth={1.75} className={cn("pointer-events-none absolute text-fg-subtle", size === "md" ? "end-4 size-4" : "end-3 size-3.5")} />
     </span>
   );
 }
