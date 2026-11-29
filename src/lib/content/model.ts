@@ -1,7 +1,7 @@
 // Builds the resolved, cross-checked content graph from parsed files. Pure (no I/O).
 // Integrity rules: docs/04-data-model.md §3.4.
-import type { Faculty, FacultyRegistry, ModuleDef, Resource, SemesterId, Track, YearId } from "./schemas.ts";
-import { programYears } from "./schemas.ts";
+import type { ContributedModule, Faculty, FacultyRegistry, ModuleDef, Resource, SemesterId, Track, YearId } from "./schemas.ts";
+import { programYears, yearSemesters } from "./schemas.ts";
 import type { z } from "zod";
 
 export type Slot = { trackId: string; yearId: YearId; semesterId: SemesterId };
@@ -40,9 +40,53 @@ function push<K, V>(map: Map<K, V[]>, key: K, value: V) {
   else map.set(key, [value]);
 }
 
-export function buildFacultyContent(faculty: Faculty, rawTracks: Track[], resources: Resource[]): { content: FacultyContent; issues: string[] } {
+/** Where a module can be added: the track's own year (not inherited) and a semester of that year. */
+export function contributionSlotError(track: Pick<Track, "program" | "inherits"> | undefined, year: YearId, semester: SemesterId): string | null {
+  if (!track) return "unknown track";
+  if (!(programYears[track.program] as readonly string[]).includes(year)) return `year ${year} is not part of the ${track.program} programme`;
+  const inherited = track.inherits.find((i) => i.year === year);
+  if (inherited) return `year ${year} is shared with track ${inherited.from}: use that track`;
+  if (!(yearSemesters[year] as readonly string[]).includes(semester)) return `semester ${semester} is not in year ${year}`;
+  return null;
+}
+
+/** Adds contributed modules to their track/year/semester (creating the year or semester when missing). YAML ids win. */
+function withContributed(rawTracks: Track[], contributed: ContributedModule[], at: (where: string, msg: string) => void): Track[] {
+  if (!contributed.length) return rawTracks;
+  const defined = new Set(rawTracks.flatMap((t) => t.years.flatMap((y) => y.semesters.flatMap((s) => s.modules.map((m) => ("ref" in m ? m.ref : m.id))))));
+  const tracks = rawTracks.map((t) => ({ ...t, years: t.years.map((y) => ({ ...y, semesters: y.semesters.map((s) => ({ ...s, modules: [...s.modules] })) })) }));
+  for (const c of contributed) {
+    if (defined.has(c.id)) continue;
+    const track = tracks.find((t) => t.id === c.track);
+    const error = contributionSlotError(track, c.year, c.semester);
+    if (!track || error) {
+      at(`contributed module ${c.id}`, error ?? "unknown track");
+      continue;
+    }
+    let year = track.years.find((y) => y.id === c.year);
+    if (!year) {
+      year = { id: c.year, semesters: [] };
+      track.years.push(year);
+      const order = programYears[track.program] as readonly string[];
+      track.years.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    }
+    let semester = year.semesters.find((s) => s.id === c.semester);
+    if (!semester) {
+      semester = { id: c.semester, modules: [] };
+      year.semesters.push(semester);
+      const order = yearSemesters[c.year] as readonly string[];
+      year.semesters.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    }
+    semester.modules.push({ id: c.id, code: c.code, name: c.name, aliases: [], confidence: "confirmed", status: "active" });
+    defined.add(c.id);
+  }
+  return tracks;
+}
+
+export function buildFacultyContent(faculty: Faculty, yamlTracks: Track[], resources: Resource[], contributed: ContributedModule[] = []): { content: FacultyContent; issues: string[] } {
   const issues: string[] = [];
   const at = (where: string, msg: string) => issues.push(`[${faculty.id}] ${where}: ${msg}`);
+  const rawTracks = withContributed(yamlTracks, contributed, at);
 
   // 1. Tracks: unique ids, every track listed exactly once in its program's trackOrder.
   const rawById = new Map<string, Track>();

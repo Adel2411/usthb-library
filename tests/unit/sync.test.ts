@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parseCsv, parseCsvObjects } from "@/lib/csv";
 import { loadContent } from "@/lib/content/load";
-import { parseSheetDate, rowsToResources, type SheetRow } from "@/lib/content/sync";
+import { parseModuleName, parseSheetDate, rowsToResources, type SheetRow } from "@/lib/content/sync";
+import { buildFacultyContent } from "@/lib/content/model";
 
 const faculty = loadContent().byFaculty.get("informatique");
 if (!faculty) throw new Error("no faculty");
@@ -85,5 +86,55 @@ describe("rowsToResources", () => {
     const { resources, rejected } = rowsToResources([row({ module_id: "", scope: "collection", track: "licence-isil", year: "l3", semester: "" })], faculty, "2026-11-28");
     expect(rejected).toEqual([]);
     expect(resources[0]?.target).toEqual({ kind: "collection", trackId: "licence-isil", year: "l3" });
+  });
+
+  it("creates a module from module_name when the catalog lacks it", () => {
+    const { resources, rejected, modules } = rowsToResources(
+      [row({ module_id: "", module_name: "VT · Veille technologique", track: "ing-soft", year: "ing3", semester: "s5" })],
+      faculty,
+      "2026-11-28",
+    );
+    expect(rejected).toEqual([]);
+    expect(modules).toEqual([{ id: "soft-veille-technologique", code: "VT", name: { fr: "Veille technologique" }, track: "ing-soft", year: "ing3", semester: "s5", addedAt: "2026-11-02" }]);
+    expect(resources[0]?.target).toEqual({ kind: "module", moduleId: "soft-veille-technologique" });
+  });
+
+  it("reuses an existing module of the same semester instead of duplicating it", () => {
+    const { modules, resources } = rowsToResources(
+      [row({ module_id: "", module_name: "Génie logiciel", track: "ing-soft", year: "ing3", semester: "s5" }), row({ module_id: "", module_name: "FIA · Fondements de l'IA", track: "ing-soft", year: "ing3", semester: "s5", url: "https://drive.google.com/drive/folders/1BbbbbbbbbbbbbbbbbbbB" })],
+      faculty,
+      "2026-11-28",
+    );
+    expect(modules).toEqual([]);
+    expect(resources.map((r) => r.target)).toEqual(expect.arrayContaining([{ kind: "module", moduleId: "soft-gl" }, { kind: "module", moduleId: "soft-ia" }]));
+  });
+
+  it("rejects a new module in an inherited year or a wrong semester", () => {
+    const { rejected } = rowsToResources(
+      [row({ module_id: "", module_name: "X module", track: "ing-sec", year: "ing1", semester: "s1" }), row({ module_id: "", module_name: "Y module", track: "ing-soft", year: "ing3", semester: "s1" })],
+      faculty,
+      "2026-11-28",
+    );
+    expect(rejected.map((r) => r.reason)).toEqual(['new module "X module": year ing1 is shared with track ing-tc: use that track', 'new module "Y module": semester s1 is not in year ing3']);
+  });
+});
+
+describe("parseModuleName", () => {
+  it("reads an explicit code or derives one from the name", () => {
+    expect(parseModuleName("TAQ · Test et assurance qualité")).toEqual({ code: "TAQ", name: "Test et assurance qualité" });
+    expect(parseModuleName("Machine Learning and Deep Learning")).toEqual({ code: "MLDL", name: "Machine Learning and Deep Learning" });
+  });
+});
+
+describe("contributed modules in the content graph", () => {
+  it("adds them to their slot, creating a missing year, and lets YAML ids win", () => {
+    const yaml = loadContent();
+    const f = yaml.byFaculty.get("informatique");
+    if (!f) throw new Error("no faculty");
+    const raw = [{ id: "ing-ia", program: "ingenieur" as const, code: "IA", name: { fr: "IA" }, status: "active" as const, mode: "presential" as const, inherits: [], years: [] }];
+    const faculty2 = { ...f.faculty, programs: [{ id: "ingenieur" as const, name: { fr: "Ing" }, trackOrder: ["ing-ia"] }] };
+    const { content, issues } = buildFacultyContent(faculty2, raw, [], [{ id: "ia-nlp", code: "NLP", name: { fr: "NLP" }, track: "ing-ia", year: "ing5", semester: "s9", addedAt: "2026-11-28" }]);
+    expect(issues).toEqual([]);
+    expect(content.modules.get("ia-nlp")?.slots).toEqual([{ trackId: "ing-ia", yearId: "ing5", semesterId: "s9" }]);
   });
 });

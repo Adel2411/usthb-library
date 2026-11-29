@@ -34,4 +34,4 @@ for (const t of catalog.tracks) {
     }
   }
 }
-console.log(`\nResource types: cours td tp examens corriges resumes projets livres autre`);
+console.log(`\nResource types: cours td tp examens corriges beskri resumes projets livres autre`);

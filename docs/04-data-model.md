@@ -165,6 +165,7 @@ export const ResourceType = z.enum([
   "tp",         // labs (travaux pratiques)
   "examens",    // past exams, midterms (EMD, contrôle)
   "corriges",   // solutions
+  "beskri",     // "séries Beskri": well-known USTHB compilations of exercises and past exams for a module
   "resumes",    // summaries, cheat sheets
   "projets",    // projects, mini-projects
   "livres",     // books, references
@@ -304,3 +305,7 @@ getStaticParams.* (one helper per dynamic route)
 - The catalog carries `v`. A breaking change bumps it. The client ignores a catalog with an unknown version and asks the user to reload.
 - `localStorage` keys are versioned (`ul:v1:*`). Migration code reads `v1` and writes `v2` once.
 - Module and track IDs never change. Renames only touch `name` and `code`.
+
+## Contributed modules
+
+Courses missing from the official programme are created from approved contributions (see [05](05-contribution-pipeline.md) §4). They live in the generated file `content/resources/<faculty>.modules.json` (`ContributedFile` in `schemas.ts`): `{ id, code, name, track, year, semester, addedAt }`. The loader adds each one to its track, year and semester, creating the year or semester when the track does not define it yet. The file is append-only so module ids stay permanent. A track YAML that defines the same id wins, which is how maintainers curate a contributed module (better name, English translation).

@@ -94,12 +94,12 @@ Tab `Modules`, A1: `=IMPORTDATA("https://library.microclub.info/data/modules.csv
 ### Tab `Published` (the only public tab)
 
 ```
-=QUERY(Resources!A:T, "select O, B, C, Q, D, R, E, F, G, H, P, I, J, K, M, S where O = 'approved' or O = 'reported' format S 'yyyy-mm-dd'", 1)
+=QUERY(Resources!A:T, "select O, B, C, Q, D, R, E, F, G, H, P, L, I, J, K, M, S where O = 'approved' or O = 'reported' format S 'yyyy-mm-dd'", 1)
 ```
 
-Headers come from the question titles. `module_name`, `notes`, `mod_notes` and timestamps never leave the Sheet. Publish this tab as CSV (File, Share, Publish to web) and store the link in the repository variable `RESOURCES_CSV_URL`.
+Headers come from the question titles. `notes`, `mod_notes` and timestamps never leave the Sheet. Publish this tab as CSV (File, Share, Publish to web) and store the link in the repository variable `RESOURCES_CSV_URL`.
 
-Mapping rules in `src/lib/content/sync.ts`: the module is `module_id_final`, else `module_id`. With `scope = collection` and no module, the target is the `track` (plus `year` and `semester` when set). Unknown IDs are rejected with the row number.
+Mapping rules in `src/lib/content/sync.ts`: the module is `module_id_final`, else `module_id`. When neither is a known module and the row has `module_name` with a valid `track`, `year` and `semester`, approving the row **creates the module** (the catalog adapts to real courses): `"CODE · Full name"` gives the code, otherwise the initials are used. The sync reuses a module of that semester with the same name or code, and writes new modules to the generated, append-only `content/resources/<faculty>.modules.json`. Moving one into a track YAML with the same id makes the YAML version win. Years shared with another track are refused. With `scope = collection` and no module, the target is the `track` (plus `year` and `semester` when set). Unknown IDs are rejected with the row number.
 
 ## 5. Sync script (`scripts/sync-resources.ts`)
 

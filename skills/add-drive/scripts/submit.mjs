@@ -24,8 +24,10 @@ const ENTRY = {
   contributor: "entry.1006892922",
   notes: "entry.1628398319",
 };
-const TYPES = ["cours", "td", "tp", "examens", "corriges", "resumes", "projets", "livres", "autre"];
+const TYPES = ["cours", "td", "tp", "examens", "corriges", "beskri", "resumes", "projets", "livres", "autre"];
 const DRIVE = /^https:\/\/(drive\.google\.com\/(drive\/(u\/\d+\/)?folders\/|file\/d\/|open\?id=)|docs\.google\.com\/(document|presentation|spreadsheets|drawings)\/d\/)([\w-]{10,})/;
+const PROGRAM_YEARS = { licence: ["l1", "l2", "l3"], master: ["m1", "m2"], ingenieur: ["ing1", "ing2", "ing3", "ing4", "ing5"] };
+const YEAR_SEMESTERS = { l1: ["s1", "s2"], l2: ["s3", "s4"], l3: ["s5", "s6"], m1: ["s1", "s2"], m2: ["s3", "s4"], ing1: ["s1", "s2"], ing2: ["s3", "s4"], ing3: ["s5", "s6"], ing4: ["s7", "s8"], ing5: ["s9", "s10"] };
 const CONTACT = /@|https?:|www\.|\d{6,}|\+?\d[\d\s.-]{7,}\d/i;
 
 const [file, flag] = process.argv.slice(2);
@@ -80,9 +82,32 @@ function check(e) {
   let track = String(e.track ?? "").trim();
   let year = String(e.year ?? "").trim().toLowerCase();
   let semester = String(e.semester ?? "").trim().toLowerCase();
-  const moduleId = String(e.module_id ?? "").trim().toLowerCase();
+  let moduleId = String(e.module_id ?? "").trim().toLowerCase();
 
-  if (scope === "module") {
+  const moduleName = String(e.module_name ?? "").replace(/\s+/g, " ").trim();
+  let proposed = "";
+
+  if (scope === "module" && !moduleId && moduleName) {
+    // A course missing from the catalog: the moderator's approval creates the module.
+    const t = tracks.get(track);
+    const name = moduleName.split(/\s+·\s+/).at(-1) ?? "";
+    if (!t) errors.push(`unknown track "${track}" (a new module needs an existing track)`);
+    else if (!PROGRAM_YEARS[t.p]?.includes(year)) errors.push(`year "${year}" is not part of the ${t.p} programme`);
+    else if (t.y.some((y) => y.id === year && y.from)) errors.push(`${track} ${year} is shared with track ${t.y.find((y) => y.id === year)?.from}: use that track`);
+    else if (!YEAR_SEMESTERS[year]?.includes(semester)) errors.push(`semester "${semester}" is not in year ${year}`);
+    else if (name.length < 2 || moduleName.length > 120) errors.push("module_name must be \"CODE · Full name\" or a full name (2 to 120 characters)");
+    else {
+      const key = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const code = moduleName.includes(" · ") ? moduleName.split(" · ")[0].trim().toUpperCase() : "";
+      const here = t.y.find((y) => y.id === year)?.s.find((s) => s.id === semester)?.m ?? [];
+      const same = here.find((id) => {
+        const m = catalog.modules[id];
+        return m && (key(m.n.fr) === key(name) || (m.n.en && key(m.n.en) === key(name)) || (code && m.c.toUpperCase() === code));
+      });
+      if (same) moduleId = same; // already in the catalog: link to it instead
+      else proposed = moduleName;
+    }
+  } else if (scope === "module") {
     const mod = catalog.modules[moduleId];
     if (!mod || mod.st === "archived") errors.push(`unknown module_id "${moduleId}"`);
     else {
@@ -107,7 +132,7 @@ function check(e) {
 
   return {
     errors,
-    values: { url, title, types: types.join(","), academic_year: ay, languages: languages.join(","), scope, module_id: scope === "module" ? moduleId : "", track, year, semester, module_name: "", contributor, notes },
+    values: { url, title, types: types.join(","), academic_year: ay, languages: languages.join(","), scope, module_id: scope === "module" ? moduleId : "", track, year, semester, module_name: proposed, contributor, notes },
   };
 }
 
@@ -115,7 +140,7 @@ const checked = entries.map((e, i) => ({ n: i + 1, ...check(e) }));
 const valid = checked.filter((c) => !c.errors.length);
 for (const c of checked) {
   const v = c.values;
-  const where = v.scope === "module" ? v.module_id : `${v.track} ${v.year || "(whole track)"} ${v.semester || ""}`.trim();
+  const where = v.module_name ? `NEW MODULE "${v.module_name}" in ${v.track} ${v.year} ${v.semester}` : v.scope === "module" ? v.module_id : `${v.track} ${v.year || "(whole track)"} ${v.semester || ""}`.trim();
   console.log(`${c.errors.length ? "✗" : "✓"} #${c.n} ${v.title}  →  ${where}  [${v.types}]${c.errors.length ? `\n    ${c.errors.join("\n    ")}` : ""}`);
 }
 console.log(`\n${valid.length} valid, ${checked.length - valid.length} invalid.`);

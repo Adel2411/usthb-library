@@ -1,11 +1,11 @@
 // pnpm sync:resources — pull approved rows from the published Google Sheet CSV into content/resources/<faculty>.json.
 // Env: RESOURCES_CSV_URL. Writes a Markdown summary to $GITHUB_STEP_SUMMARY when present.
-import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseCsvObjects } from "../src/lib/csv.ts";
 import { loadContent } from "../src/lib/content/load.ts";
 import { rowsToResources } from "../src/lib/content/sync.ts";
-import { ResourceFile } from "../src/lib/content/schemas.ts";
+import { ContributedFile, ResourceFile } from "../src/lib/content/schemas.ts";
 
 const FACULTY = "informatique";
 const url = process.env.RESOURCES_CSV_URL;
@@ -46,7 +46,7 @@ if (rows.length === 0 && previous.count > 20) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-const { resources, rejected } = rowsToResources(rows, faculty, today);
+const { resources, rejected, modules } = rowsToResources(rows, faculty, today);
 
 const before = new Set(previous.resources.map((r) => r.id));
 const after = new Set(resources.map((r) => r.id));
@@ -59,5 +59,15 @@ if (changed) {
   writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);
 }
 
-summary(`## Resource sync — ${FACULTY}\n\n| | |\n|---|---|\n| Rows read | ${rows.length} |\n| Published | ${resources.length} |\n| Added | ${added} |\n| Removed | ${removed} |\n| Rejected | ${rejected.length} |\n| File changed | ${changed ? "yes" : "no"} |`);
+// New modules from approved contributions. Append-only: module ids are permanent.
+const modulesFile = join(process.cwd(), "content", "resources", `${FACULTY}.modules.json`);
+const known: ContributedFile = existsSync(modulesFile) ? ContributedFile.parse(JSON.parse(readFileSync(modulesFile, "utf8"))) : { generated: true, faculty: FACULTY, modules: [] };
+const fresh = modules.filter((m) => !known.modules.some((k) => k.id === m.id));
+if (fresh.length) {
+  const next: ContributedFile = { ...known, modules: [...known.modules, ...fresh].sort((a, b) => a.id.localeCompare(b.id)) };
+  writeFileSync(modulesFile, `${JSON.stringify(next, null, 2)}\n`);
+}
+
+summary(`## Resource sync — ${FACULTY}\n\n| | |\n|---|---|\n| Rows read | ${rows.length} |\n| Published | ${resources.length} |\n| Added | ${added} |\n| Removed | ${removed} |\n| Rejected | ${rejected.length} |\n| New modules | ${fresh.length} |\n| File changed | ${changed || fresh.length ? "yes" : "no"} |`);
+if (fresh.length) summary(`\n### New modules from contributions\n\n${fresh.map((m) => `- \`${m.id}\` ${m.code} · ${m.name.fr} (${m.track} ${m.year} ${m.semester})`).join("\n")}`);
 if (rejected.length) summary(`\n### Rejected rows (fix them in the Sheet)\n\n${rejected.map((r) => `- Row ${r.row}: ${r.reason}`).join("\n")}`);

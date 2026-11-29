@@ -1,6 +1,6 @@
 ---
 name: add-drive
-description: Turn public Google Drive links of USTHB study material into USTHB Library contributions. Reads each Drive, works out the program, year, semester, module and content type (lectures, TD, TP, exams…), shows the entries for approval, then submits them to library.microclub.info. Use when someone shares USTHB Drive links, optionally with hints like "2025-2026 M2 MIV".
+description: Turn public Google Drive links of USTHB study material into USTHB Library contributions. Reads each Drive, works out the program, year, semester, module and content type (lectures, TD, TP, exams, Beskri series…), proposes modules missing from the catalog, shows the entries for approval, then submits them to library.microclub.info. Use when someone shares USTHB Drive links, optionally with hints like "2025-2026 M2 MIV".
 argument-hint: <drive-link> [more links…] [hints, e.g. "2024-2025 ING3 SEC"]
 allowed-tools: Bash(node *) Read Write
 license: MIT
@@ -17,7 +17,15 @@ The input holds one or more Drive links plus optional free-text hints (academic 
 
 ## Golden rule: only certain entries
 
-The goal is **correct** entries, not many entries. Create an entry only when the folder or file names make the placement obvious. When in doubt, leave it out and list it under "Skipped" with the reason. Never guess a module from a vague name like "Cours", "Drive", "Divers" or "New folder". Never submit:
+The goal is **correct** entries, not many entries. Create an entry only when the folder or file names make the placement obvious: the program, year and semester, and what the course is. When in doubt, leave it out and list it under "Skipped" with the reason. Never guess from a vague name like "Cours", "Drive", "Divers" or "New folder".
+
+## The catalog adapts to the Drives
+
+The catalog started from the faculty's official programme pages, and reality differs: courses get renamed, added or moved between semesters. **The Drives are the truth.** When a folder is clearly a course of a known track, year and semester but `catalog.mjs` has no matching module, do not skip it: propose the module (see "New modules" below). The moderator's approval creates it on the site. A year that the catalog does not list yet for a track (for example ING5 of a track that stops at ING4) is fine too: the new module creates it.
+
+Only a whole **specialty** that does not exist in the catalog cannot be created from here. List those under "Needs a new specialty" with the program, years and module names you saw, so the user can ask the maintainers ([open an issue](https://github.com/Adel2411/usthb-library/issues/new)).
+
+Never submit:
 
 - links you could not open (private, deleted, sign-in required);
 - personal data: student lists, groups, teams, mailing lists, grades, phone numbers, attendance sheets (often Google Sheets named "groups", "binômes", "teams", "responses", "liste");
@@ -63,7 +71,16 @@ USTHB Computer Science has three programs. Semesters are numbered per program:
 
 ### Modules
 
-Match a folder to a module when its name is the module's code, name or an obvious variant in French or English: "BDD" = bases de données, "Compile" = compilation, "RO" = recherche opérationnelle / operational research, "GL" = génie logiciel / software engineering, "SE" can be système d'exploitation or software engineering (decide from the track's module list), "Anum" = analyse numérique, "DM" = data mining when the semester has that module. The module must be in the **same track, year and semester** as the folder's location. If two modules could fit, or none, skip the folder.
+Match a folder to a module when its name is the module's code, name or an obvious variant in French or English: "BDD" = bases de données, "Compile" = compilation, "RO" = recherche opérationnelle / operational research, "GL" = génie logiciel / software engineering, "SE" can be système d'exploitation or software engineering (decide from the track's module list), "Anum" = analyse numérique, "DM" = data mining when the semester has that module. The module must be in the **same track, year and semester** as the folder's location. If two modules could fit, skip the folder. If none fits but the folder is clearly a course, propose a new module.
+
+### New modules
+
+For a course missing from the catalog, send `scope: "module"` with **no** `module_id`, and:
+
+- `module_name`: `"CODE · Full name"`, for example `"TAQ · Test et assurance qualité"`. Use the full course name from the folder or the files (expand abbreviations you are sure about, like "Anum" → "Analyse numérique"). Keep the official code when the files show one; otherwise give a short uppercase code. Use the language of the material.
+- `track`, `year`, `semester`: where the folder sits, all three required. The year must belong to the track's program and must not be one the track shares with another track (`catalog.mjs` prints "shared with track X": then use track X).
+
+`submit.mjs --dry-run` links the entry to an existing module instead when the same name or code already exists in that semester. Do not propose a new module for a folder that is just a part of a known course (a chapter, a TD series): attach it to the known module.
 
 ### Content types
 
@@ -76,6 +93,7 @@ Set `types` from what is inside the folder (sub-folder and file names). Use only
 | `tp` | TP, lab, labo, practical |
 | `examens` | examen, exam, EMD, interro, contrôle, test, partiel, rattrapage |
 | `corriges` | corrigé, correction, solution, sol |
+| `beskri` | "Beskri", "série(s) Beskri", "Bescri": the well-known USTHB compilations of exercises and past exams for a module. Add `corriges` too when solutions are included |
 | `resumes` | résumé, summary, fiche, cheat sheet |
 | `projets` | projet, mini-projet, project |
 | `livres` | livre, book, ouvrage |
@@ -105,7 +123,8 @@ Fill `academic_year` only when names or hints give it ("2024-2025", "2025", a pr
 | `title` | yes | 3 to 120 characters |
 | `types` | yes | array or comma list from the content types table |
 | `scope` | yes | `module` or `collection` |
-| `module_id` | for `module` | module ID from `catalog.mjs` |
+| `module_id` | for `module` | module ID from `catalog.mjs`. Leave it out for a new module |
+| `module_name` | for a new module | `"CODE · Full name"` of a course missing from the catalog (see "New modules") |
 | `track` | for `collection` | track ID from `catalog.mjs` (optional for `module`: helps when a module is shared by several tracks) |
 | `year` | no | year ID (`l2`, `ing4`, `m1`…). Empty on a collection means the whole track |
 | `semester` | no | semester ID (`s1` … `s10`). Empty on a collection means the whole year |
@@ -119,7 +138,8 @@ Example:
 ```json
 [
   { "url": "https://drive.google.com/drive/folders/1AbC…", "title": "Théorie des langages: examens et corrigés", "types": ["examens", "corriges"], "scope": "module", "module_id": "acad-thl", "academic_year": "2024-2025", "languages": ["fr"] },
-  { "url": "https://drive.google.com/drive/folders/1XyZ…", "title": "M2 IV S3: examens", "types": ["examens"], "scope": "collection", "track": "master-iv", "year": "m2", "semester": "s3" }
+  { "url": "https://drive.google.com/drive/folders/1XyZ…", "title": "M2 IV S3: examens", "types": ["examens"], "scope": "collection", "track": "master-iv", "year": "m2", "semester": "s3" },
+  { "url": "https://drive.google.com/drive/folders/1QwE…", "title": "Test et assurance qualité: cours et séries Beskri", "types": ["cours", "beskri"], "scope": "module", "module_name": "TAQ · Test et assurance qualité", "track": "ing-soft", "year": "ing4", "semester": "s8" }
 ]
 ```
 
@@ -129,8 +149,9 @@ These fields map one to one to the website's contribution form (<https://library
 
 Before submitting, show:
 
-1. **Ready to submit (N)**: a table with title, placement (module code and name, or "track year semester"), types, academic year.
-2. **Skipped (M)**: each link or folder with a short reason (ambiguous, no matching module, private, personal data, not study material).
-3. One question: submit the N entries?
+1. **Ready to submit (N)**: a table with title, placement (module code and name, or "track year semester"), types, academic year. Mark proposed modules as **new module**.
+2. **Needs a new specialty**, if any: the specialty, years and module names seen, and the issue link.
+3. **Skipped (M)**: each link or folder with a short reason (ambiguous, private, personal data, not study material).
+4. One question: submit the N entries?
 
 After submitting: "Sent N entries. They appear on library.microclub.info after a moderator approves them." List any failures.

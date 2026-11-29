@@ -3,14 +3,14 @@
 import { CONTACT } from "../contact.ts";
 import { normalizeDriveUrl } from "../drive.ts";
 import { dedupeResources, resourceId, sortResources } from "./ids.ts";
-import type { FacultyContent } from "./model.ts";
-import { Resource, ResourceType, SemesterId, YearId, type ResourceTarget } from "./schemas.ts";
+import { contributionSlotError, type FacultyContent, type ResolvedTrack } from "./model.ts";
+import { Resource, ResourceType, SemesterId, YearId, type ContributedModule, type ResourceTarget } from "./schemas.ts";
 
 // Published tab headers = Form A question titles (values are IDs sent by the site) plus moderator columns
 // (*_final, status, approved_at) that win when filled.
 export const SHEET_COLUMNS = [
   "status", "url", "title", "title_final", "types", "types_final", "academic_year", "languages",
-  "scope", "module_id", "module_id_final", "track", "year", "semester", "contributor", "approved_at",
+  "scope", "module_id", "module_id_final", "module_name", "track", "year", "semester", "contributor", "approved_at",
 ] as const;
 export type SheetRow = Partial<Record<(typeof SHEET_COLUMNS)[number], string>>;
 export type Rejected = { row: number; reason: string };
@@ -42,9 +42,65 @@ function parseLanguages(row: SheetRow): ("fr" | "en")[] {
   return langs.length ? [...new Set(langs)] : ["fr"];
 }
 
-export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today: string): { resources: Resource[]; rejected: Rejected[] } {
+const STOPWORDS = new Set(["de", "des", "du", "la", "le", "les", "et", "en", "à", "a", "au", "aux", "d", "l", "of", "and", "the", "to", "for", "in", "on"]);
+const ascii = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const slug = (s: string) => ascii(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "");
+const words = (s: string) => ascii(s).split(/[^A-Za-z0-9]+/).filter((w) => w && !STOPWORDS.has(w.toLowerCase()));
+
+/** "FIA · Fondements de l'IA" → code FIA; without a code, initials of the significant words. */
+export function parseModuleName(raw: string): { code: string; name: string } | null {
+  const text = clean(raw, 120);
+  const [first, ...rest] = text.split(/\s+·\s+/);
+  const name = (rest.length ? rest.join(" · ") : first ?? "").trim();
+  if (name.length < 2) return null;
+  const code = rest.length && first ? first.trim().toUpperCase().slice(0, 24) : words(name).map((w) => w[0]?.toUpperCase()).join("").slice(0, 12) || name.slice(0, 12).toUpperCase();
+  return { code, name };
+}
+
+/** Module id prefix used by a track ("soft" for ing-soft), from its existing modules. */
+function modulePrefix(track: ResolvedTrack, faculty: FacultyContent): string {
+  const counts = new Map<string, number>();
+  for (const y of track.years) {
+    if (y.inheritedFrom) continue;
+    for (const s of y.semesters) for (const id of s.moduleIds) {
+      const p = id.split("-")[0] ?? "";
+      if (faculty.modules.get(id)?.slots[0]?.trackId === track.id) counts.set(p, (counts.get(p) ?? 0) + 1);
+    }
+  }
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? track.id;
+}
+
+export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today: string): { resources: Resource[]; rejected: Rejected[]; modules: ContributedModule[] } {
   const rejected: Rejected[] = [];
   const accepted: Resource[] = [];
+  const created = new Map<string, ContributedModule>();
+
+  /** Existing or new module for a module_name proposal in a track/year/semester; a string is a rejection reason. */
+  function contributedModule(row: SheetRow): ContributedModule | string {
+    const parsed = parseModuleName(row.module_name ?? "");
+    if (!parsed) return "no module: fill module_id_final";
+    const trackId = (row.track ?? "").trim().toLowerCase();
+    const track = faculty.tracks.get(trackId);
+    const year = YearId.safeParse((row.year ?? "").trim().toLowerCase());
+    const semester = SemesterId.safeParse((row.semester ?? "").trim().toLowerCase());
+    if (!track || !year.success || !semester.success) return `new module "${parsed.name}" needs a valid track, year and semester`;
+    const inherits = track.years.flatMap((y) => (y.inheritedFrom ? [{ year: y.id, from: y.inheritedFrom }] : []));
+    const slotError = contributionSlotError({ program: track.program, inherits }, year.data, semester.data);
+    if (slotError) return `new module "${parsed.name}": ${slotError}`;
+    // Same name or code already in that semester: reuse it.
+    const here = track.years.find((y) => y.id === year.data)?.semesters.find((s) => s.id === semester.data)?.moduleIds ?? [];
+    const key = slug(parsed.name);
+    for (const id of here) {
+      const m = faculty.modules.get(id);
+      if (m && (slug(m.name.fr) === key || (m.name.en && slug(m.name.en) === key) || m.code.toUpperCase() === parsed.code)) return { id, code: m.code, name: m.name, track: track.id, year: year.data, semester: semester.data, addedAt: today };
+    }
+    let id = `${modulePrefix(track, faculty)}-${key}`;
+    const taken = (candidate: string) => faculty.modules.has(candidate) || [...created.values()].some((c) => c.id === candidate && !(c.track === track.id && c.year === year.data && c.semester === semester.data));
+    for (let n = 2; taken(id); n++) id = `${modulePrefix(track, faculty)}-${key}-${n}`;
+    const mod = created.get(id) ?? { id, code: parsed.code, name: { fr: parsed.name }, track: track.id, year: year.data, semester: semester.data, addedAt: parseSheetDate(row.approved_at, today) };
+    created.set(id, mod);
+    return mod;
+  }
 
   rows.forEach((row, i) => {
     const n = i + 2; // spreadsheet row number (header is row 1)
@@ -59,9 +115,15 @@ export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today
     // Moderator override first, then the contributor's answers.
     const moduleId = (row.module_id_final || row.module_id || "").trim().toLowerCase();
     const trackId = (row.scope ?? "").trim() === "collection" ? (row.track ?? "").trim().toLowerCase() : "";
-    if (moduleId) {
-      if (!faculty.modules.has(moduleId)) return reject(`unknown module_id "${moduleId}"`);
+    if (moduleId && faculty.modules.has(moduleId)) {
       target = { kind: "module", moduleId };
+    } else if ((row.scope ?? "").trim() === "module" && !row.module_id_final && (row.module_name ?? "").trim()) {
+      // A course missing from the catalog: the moderator's approval creates it.
+      const mod = contributedModule(row);
+      if (typeof mod === "string") return reject(mod);
+      target = { kind: "module", moduleId: mod.id };
+    } else if (moduleId) {
+      return reject(`unknown module_id "${moduleId}"`);
     } else if (trackId) {
       const track = faculty.tracks.get(trackId);
       if (!track) return reject(`unknown track "${trackId}"`);
@@ -93,5 +155,6 @@ export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today
     accepted.push(parsed.data);
   });
 
-  return { resources: sortResources(dedupeResources(accepted)), rejected };
+  const modules = [...created.values()].filter((m) => !faculty.modules.has(m.id));
+  return { resources: sortResources(dedupeResources(accepted)), rejected, modules };
 }
