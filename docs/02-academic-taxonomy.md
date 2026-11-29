@@ -2,6 +2,10 @@
 
 This document is the research seed for `content/faculties/informatique/`. Phase work turns it into YAML (see [04-data-model.md](04-data-model.md)). When the YAML exists, **the YAML is the source of truth** and this document is history.
 
+## 0. Source of truth: FINFO timetables
+
+The faculty's class timetables are the best record of what is really taught. `pnpm finfo:timetables` collects them from <https://finfo.usthb.dz/etudes/emploi-du-temps> and from Wayback Machine captures of earlier versions (2023-2024 S2 onwards), reads every PDF page with `pdftotext` (poppler), and writes `content/sources/finfo-timetables.json`: per academic year, track, year and semester, the modules seen (full names from 2024-2025, codes before). `pnpm taxonomy:report` then compares the catalog with them (missing modules, modules not seen in the latest timetable, changes from one year to the next). Apply only what the timetables show clearly; Drives and student reports fill the gaps.
+
 ## 1. Hierarchy
 
 ```

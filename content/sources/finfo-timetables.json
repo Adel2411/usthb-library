@@ -1,0 +1,2169 @@
+{
+  "generated": true,
+  "source": "https://finfo.usthb.dz/etudes/emploi-du-temps",
+  "fetchedAt": "2026-11-29",
+  "timetables": [
+    {
+      "academicYear": "2023-2024",
+      "track": "ing-tc",
+      "year": "ing1",
+      "semester": "s2",
+      "label": "1 ING.INFORMATIQUE",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/L1-ING-INF-MAJ.pdf",
+      "modules": [
+        "ALG2",
+        "ALGO2",
+        "ANAL2",
+        "ISE2",
+        "L.MATH",
+        "PROBA/STAT"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "ing-tc",
+      "year": "ing2",
+      "semester": "s4",
+      "label": "2 ING.INFO.2",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/L2-ING-INF-MAJ.pdf",
+      "modules": [
+        "Intro BD",
+        "Intro Réseau",
+        "Intro Syst Info",
+        "POO2",
+        "TH Graph",
+        "TH Lang"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "licence-acad",
+      "year": "l2",
+      "semester": "s4",
+      "label": "2 LICENCE INFORMATIQUE GENERALE",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/L2-L3-ACAD-MAJ-1.pdf",
+      "modules": [
+        "ARCHI2",
+        "B.D.D",
+        "POO",
+        "SYS.EXP1",
+        "THL"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "licence-acad",
+      "year": "l3",
+      "semester": "s6",
+      "label": "3 LICENCE INFORMATIQUE GENERALE",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/L2-L3-ACAD-MAJ-1.pdf",
+      "modules": [
+        "A/C SERV",
+        "DOC STR",
+        "P.WEB"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "licence-gtr",
+      "year": "l2",
+      "semester": "s4",
+      "label": "2 LIC.GTR",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/L2-L3-GTR-MAJ-1.pdf",
+      "modules": [
+        "ANT.PROP",
+        "Init.WEB",
+        "Mic. proc",
+        "N.I.R",
+        "P.TCP-IP",
+        "SYS.EX.S",
+        "TRAIT.SIG"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "licence-gtr",
+      "year": "l3",
+      "semester": "s6",
+      "label": "3 LIC.GTR",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/L2-L3-GTR-MAJ-1.pdf",
+      "modules": [
+        "BD",
+        "QoS",
+        "SECURITE"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "licence-isil",
+      "year": "l2",
+      "semester": "s4",
+      "label": "2 LIC. ISIL",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/L2L3ISIL-MAJ.pdf",
+      "modules": [
+        "ARCHI",
+        "BD1",
+        "GL2",
+        "PROG.WEB",
+        "SYS1",
+        "T.GRAPH"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "licence-isil",
+      "year": "l3",
+      "semester": "s6",
+      "label": "3 LIC. ISIL",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/L2L3ISIL-MAJ.pdf",
+      "modules": [
+        "GL3-",
+        "ORAD",
+        "Reseaux"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "licence-l1",
+      "year": "l1",
+      "semester": "s2",
+      "label": "1 LIC.INFORMATIQUE",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/L1-INF-MAJ.pdf",
+      "modules": [
+        "ALG2",
+        "ALGO1",
+        "ALGO2",
+        "ANALY2",
+        "ELEC",
+        "OPM",
+        "STAT",
+        "STR M",
+        "STR M1"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "licence-sigl",
+      "year": "l1",
+      "semester": "s2",
+      "label": "1 LIC.SIGL",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/L1-SIGL.pdf",
+      "modules": [
+        "ALGEB2",
+        "ALGO2",
+        "ANA2",
+        "ELEC",
+        "OPT3",
+        "SM"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "master-bigdata",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MAS.BIG DATA",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/M1-BIGDATA-MAJ.pdf",
+      "modules": [
+        "AMP",
+        "ANAL DON",
+        "ANGLAIS",
+        "Arch BDD",
+        "ENTR DON",
+        "ETUC",
+        "SIG-EDG",
+        "TCA"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "master-bioinfo",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MAS.BIOINFO",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/M1-BIOINFO-MAJ.pdf",
+      "modules": [
+        "Bio Algo",
+        "Bio SGBD",
+        "EntrepôtDonnées",
+        "FouilleDonnées",
+        "Opt Comb",
+        "TraitIMG"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "master-hpc",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MAS.HPC",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/M1-HPC-MAJ.pdf",
+      "modules": [
+        "Algo Reparti",
+        "Archi Parall",
+        "BIG-Data (Bio- Informatique)",
+        "BIG-Data (Bio-Informatique)",
+        "Calcul Paral",
+        "Res Proto",
+        "Tech Prog Av"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "master-il",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER IL",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/M1-IL-MAJ.pdf",
+      "modules": [
+        "ANGLAIS",
+        "BDA",
+        "COMPIL",
+        "IA",
+        "MODAL",
+        "SEC INF",
+        "SYST MULT"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "master-iv",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER INFORMATIQUE VISUELLE",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/M1-MIV-MAJ.pdf",
+      "modules": [
+        "ANA DON",
+        "ANGLAIS",
+        "COMP",
+        "FOUILLE DON",
+        "REALITE VIRTUELLE",
+        "RESEAUX",
+        "Réseaux de Neurones",
+        "Vision Artificielle"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "master-rsd",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER RESEAUX ET SYSTEMES DISTRIBUES",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/M1-RSD-MAJ.pdf",
+      "modules": [
+        "ADM C/S",
+        "Algo.Rep",
+        "Anglais",
+        "MULTIMEDIA",
+        "SEC INF",
+        "TECH OPT",
+        "VERIF FOR"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "master-sii",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER SYSTEMES INFORMATIQUES INTELLIGENTS",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/M1-SII-MAJ-1.pdf",
+      "modules": [
+        "ANGLAIS",
+        "BDA",
+        "COM ELEC",
+        "META.H",
+        "REP CONNAIS",
+        "RES NEUR",
+        "SEC INF",
+        "TECH AG"
+      ]
+    },
+    {
+      "academicYear": "2023-2024",
+      "track": "master-ssi",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER SECURITE DES SYSTEMES INFORMATIQUES",
+      "source": "https://web.archive.org/web/20240427120626id_/https://finfo.usthb.dz/wp-content/uploads/2024/02/M1-SSI-MAJ-1.pdf",
+      "modules": [
+        "ADMIN TUN",
+        "ALGO REP",
+        "CRYPTO",
+        "POL CONT ACC",
+        "SEC RES S.F",
+        "SEC SYSTEM",
+        "SUR F.F"
+      ]
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "ing-sec",
+      "year": "ing3",
+      "semester": "s5",
+      "label": "3 CS.ENG",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/CS-ING.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "ing-soft",
+      "year": "ing3",
+      "semester": "s5",
+      "label": "3 SOFT.ENG",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/SOFT-ING3.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "ing-tc",
+      "year": "ing2",
+      "semester": "s3",
+      "label": "2 ING.INFO",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/L2-ING-1.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "licence-acad",
+      "year": "l2",
+      "semester": "s3",
+      "label": "2 LICENCE INFORMATIQUE GENERALE",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/L2L3-ACAD-1.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "licence-acad",
+      "year": "l3",
+      "semester": "s5",
+      "label": "3 LICENCE INFORMATIQUE GENERALE",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/L2L3-ACAD-1.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "licence-gtr",
+      "year": "l3",
+      "semester": "s5",
+      "label": "3 LIC.GTR",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/L3-GTR-MAJ.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "licence-gtr",
+      "year": "l3",
+      "semester": "s6",
+      "label": "3 LIC.GTR",
+      "source": "https://web.archive.org/web/20250725091414id_/https://finfo.usthb.dz/wp-content/uploads/2025/04/EDT_GTR_L3__S2.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "licence-isil",
+      "year": "l2",
+      "semester": "s3",
+      "label": "2 LIC. ISIL",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/L2L3-ISIL-MAJ.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "licence-isil",
+      "year": "l3",
+      "semester": "s5",
+      "label": "3 LIC. ISIL",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/L2L3-ISIL-MAJ.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "licence-isil",
+      "year": "l3",
+      "semester": "s6",
+      "label": "3 LIC. ISIL",
+      "source": "https://web.archive.org/web/20250725091414id_/https://finfo.usthb.dz/wp-content/uploads/2025/04/EDT_ISIL_L3__S2.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "licence-l1",
+      "year": "l1",
+      "semester": "s1",
+      "label": "1 LIC.INFORMATIQUE",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/LIC-INF.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "licence-sigl",
+      "year": "l1",
+      "semester": "s1",
+      "label": "1 LIC.SIGL",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/10/L1-SIGL-1.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-bigdata",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MAS.BIG DATA",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-BIG-DATA.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-bigdata",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MAS.BIG DATA",
+      "source": "https://web.archive.org/web/20250725091414id_/https://finfo.usthb.dz/wp-content/uploads/2025/04/EDT_BIGDATA_1__S2.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-bigdata",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MAS.BIG DATA",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-BIG-DATA.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-bioinfo",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MAS.BIOINFO",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-BIOINFO.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-bioinfo",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MAS.BIOINFO",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-BIOINFO.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-hpc",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MAS.HPC",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-HPC.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-hpc",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MAS.HPC",
+      "source": "https://web.archive.org/web/20250725091414id_/https://finfo.usthb.dz/wp-content/uploads/2025/04/EDT_HPC_1__S2.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-hpc",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MAS.HPC",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-HPC.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-il",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER IL",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-IL.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-il",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER IL",
+      "source": "https://web.archive.org/web/20250725091414id_/https://finfo.usthb.dz/wp-content/uploads/2025/04/EDT_IL_1__S2.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-il",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER IL",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-IL.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-iv",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER INFORMATIQUE VISUELLE",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-MIV.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-iv",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER INFORMATIQUE VISUELLE",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-MIV.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-rsd",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER RESEAUX ET SYSTEMES DISTRIBUES",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-RSD.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-rsd",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER RESEAUX ET SYSTEMES DISTRIBUES",
+      "source": "https://web.archive.org/web/20250725091414id_/https://finfo.usthb.dz/wp-content/uploads/2025/04/EDT_RSD_1__S2.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-rsd",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER RESEAUX ET SYSTEMES DISTRIBUES",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-RSD.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-sii",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER SYSTEMES INFORMATIQUES INTELLIGENTS",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-SII.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-sii",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER SYSTEMES INFORMATIQUES INTELLIGENTS",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-SII.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-ssi",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER SECURITE DES SYSTEMES INFORMATIQUES",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-SSI.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-ssi",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER SECURITE DES SYSTEMES INFORMATIQUES",
+      "source": "https://web.archive.org/web/20250725091414id_/https://finfo.usthb.dz/wp-content/uploads/2025/04/EDT-SSI_1__S2.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2024-2025",
+      "track": "master-ssi",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER SECURITE DES SYSTEMES INFORMATIQUES",
+      "source": "https://web.archive.org/web/20250920130211id_/https://finfo.usthb.dz/wp-content/uploads/2024/11/M1M2-SSI.pdf",
+      "modules": []
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-ia",
+      "year": "ing3",
+      "semester": "s5",
+      "label": "3 ING.IA",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-ING3-IA-MAJ3-S1-1.pdf",
+      "modules": [
+        "ARCHIT ADM",
+        "BDD",
+        "COMPILATIO",
+        "CONCEPT.JEUX.VID",
+        "DYNAMIQUE",
+        "GENIE LOGI",
+        "IA",
+        "LOGICIEL",
+        "NUM"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-ia",
+      "year": "ing3",
+      "semester": "s6",
+      "label": "3 ING.IA",
+      "source": "https://finfo.usthb.dz/storage/disk/PPx19jXhMcAnb6nqB9jFYoVHzrQJVyzRWsRKcjBa.pdf",
+      "modules": [
+        "Anal Num2",
+        "C205BOUYAKOUB Intr Sécu Inf",
+        "C2REZZAG Ethique de L'IA",
+        "Gest Proj",
+        "gestion BD",
+        "Intr Sécu",
+        "Prog Web",
+        "R1BOUCHAM gestion BD réparties",
+        "Syst Exp"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-sec",
+      "year": "ing3",
+      "semester": "s5",
+      "label": "3 CS.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-ENG3-ENG4-CS-MAJ-S1.pdf",
+      "modules": [
+        "155TKERKACHE Web Development",
+        "Advanced Programming",
+        "Behloul Operational Research",
+        "Business Intelligence",
+        "Compilation",
+        "Mathematical Tools for Cryptography",
+        "Operationa",
+        "Software Engineering",
+        "Theory of Information and Coding",
+        "Web Develo"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-sec",
+      "year": "ing3",
+      "semester": "s6",
+      "label": "3 CS.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/Y6DH9yBjWXwcSy3xr0bTtATDFNRq0RhIfJPmOZIk.pdf",
+      "modules": [
+        "AI NOTION",
+        "BD",
+        "CLOUD",
+        "CRYPT",
+        "DEV",
+        "MOD-SIM",
+        "PRINCIPLE",
+        "SIGNAL",
+        "TRAIT - SI"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-sec",
+      "year": "ing4",
+      "semester": "s7",
+      "label": "4 CS.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-ENG3-ENG4-CS-MAJ-S1.pdf",
+      "modules": [
+        "222TGUERROUMI malwares analysis",
+        "244T critical thinking creat shills",
+        "advanced network",
+        "CONSTERAINT",
+        "PROG BY CO",
+        "SEC",
+        "SYST"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-sec",
+      "year": "ing4",
+      "semester": "s8",
+      "label": "4 CS.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/p9viby1GHnGORnr1tU8RH8vtLQ3dw7HGtBxvmmSM.pdf",
+      "modules": [
+        "cyber security",
+        "D4ABDESSELAM oper sys secu",
+        "Iden Access Manag",
+        "Net security",
+        "Sec Soft Dev",
+        "Wir Mob Net Security"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-soft",
+      "year": "ing3",
+      "semester": "s5",
+      "label": "3 SOFT.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-ENG3-ENG4-SOFT-MAJ-S1.pdf",
+      "modules": [
+        "Administration et Architecture",
+        "Algorithmique et Complexité Avancées",
+        "Fondements de l’IA",
+        "Génie logiciel",
+        "Système d’Exploitation : Synchronisation",
+        "Techniques d’Optimisation"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-soft",
+      "year": "ing3",
+      "semester": "s6",
+      "label": "3 SOFT.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/ilnB7Q7NJxxVC0r54oAfQY8DGRndiryD7IW2Fjno.pdf",
+      "modules": [
+        "ANAL.NUM",
+        "BDD",
+        "COMPIL",
+        "CPT.LOG",
+        "ISEC",
+        "PWEB"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-soft",
+      "year": "ing4",
+      "semester": "s7",
+      "label": "4 SOFT.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-ENG3-ENG4-SOFT-MAJ-S1.pdf",
+      "modules": [
+        "231Dbelhadi hiba IHM",
+        "BD",
+        "COMPILATIO",
+        "CONCEPT AV",
+        "DATA MININ",
+        "GP",
+        "MANAGEMENT",
+        "METHOD MAN",
+        "MICROSERV",
+        "MINING",
+        "PROT"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-soft",
+      "year": "ing4",
+      "semester": "s8",
+      "label": "4 SOFT.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/ersu2OeO7X0KXqAzBzMwg5HwnSGahTl4nnrHtxSX.pdf",
+      "modules": [
+        "113DBELGUERCHE Big Data et BD NOSQL",
+        "Archit Gestion Sys",
+        "Archit Log",
+        "Big Data e",
+        "Mod et Evalu Performances",
+        "Model Gest Propcédés Log",
+        "Syst Exp Mob"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-tc",
+      "year": "ing1",
+      "semester": "s1",
+      "label": "1 ING.INFORMATIQUE",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-ING1-INF-MAJ6-S1.pdf",
+      "modules": [
+        "ALG1",
+        "ALGO1",
+        "ANAL1",
+        "ARCHI",
+        "ISE"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-tc",
+      "year": "ing1",
+      "semester": "s2",
+      "label": "1 ING.INFORMATIQUE",
+      "source": "https://finfo.usthb.dz/storage/disk/gu8aUVu8FGAE2g5hkWNP97YnuFzfO5wIA9ut4CKq.pdf",
+      "modules": [
+        "149TMESSAOUDI PROBA/STAT",
+        "315TMerabet PROBA/STAT",
+        "ALG1",
+        "ALG2",
+        "ALGO2",
+        "ANAL2",
+        "ARCHI",
+        "L.MATH",
+        "PROBA/STAT"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-tc",
+      "year": "ing2",
+      "semester": "s3",
+      "label": "2 ING.INFO",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-ING2-INF-MAJ6-S1.pdf",
+      "modules": [
+        "431TLAHRECHE Entreprenariat",
+        "Algébre 3",
+        "algo structure données3",
+        "Analyse Mathématique3",
+        "Entreprenariat",
+        "Inroduction aux Systemes d'Information",
+        "POO1",
+        "Prob et stat",
+        "Probabilité et statistiques"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "ing-tc",
+      "year": "ing2",
+      "semester": "s4",
+      "label": "2 ING.INFO",
+      "source": "https://finfo.usthb.dz/storage/disk/Ks9DjVmUYuq7eexB9HGtqqMad24M6XzPikRTbIDE.pdf",
+      "modules": [
+        "161TMayata Intro Réseau",
+        "244Taklouf Déontologie de l'Informatique",
+        "431TNEMOUCHI Intro Réseau",
+        "Déontologie de l'Informatique",
+        "Graph",
+        "Intro BD",
+        "Intro Rése",
+        "Intro Réseau",
+        "Intro Syst EXP2",
+        "Lang",
+        "POO2"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-acad",
+      "year": "l2",
+      "semester": "s3",
+      "label": "2 LICENCE INFORMATIQUE GENERALE",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-L2-L3-ACAD-MAJ6-S1.pdf",
+      "modules": [
+        "117DSMAILI ARCHI1",
+        "ALGO.S.D",
+        "ANGLAIS-1",
+        "ARCH1",
+        "D2SMAILI PROB.STAT",
+        "E7BEHLOUL ARCHI1",
+        "E7DAHMANI PROB.STAT",
+        "E8BESSAA ARCHI1",
+        "LOG.MATH",
+        "MATH.INFO",
+        "Proba.Stat",
+        "R8ZERROUG PROB.STAT",
+        "SYS.INFO"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-acad",
+      "year": "l2",
+      "semester": "s4",
+      "label": "2 LICENCE INFORMATIQUE GENERALE",
+      "source": "https://finfo.usthb.dz/storage/disk/7gwgi4zCpQ9FV06FAXaT3CY6KxyPFJ7qV780jPHo.pdf",
+      "modules": [
+        "ARCHI2",
+        "B.D.D",
+        "Hachemane PYTHON",
+        "POO",
+        "PYTHON",
+        "SYS.EXP1",
+        "THL"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-acad",
+      "year": "l3",
+      "semester": "s5",
+      "label": "3 LICENCE INFORMATIQUE GENERALE",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-L2-L3-ACAD-MAJ6-S1.pdf",
+      "modules": [
+        "COMPIL",
+        "GL",
+        "RESEAUX",
+        "ROP",
+        "SYS.EXP2"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-acad",
+      "year": "l3",
+      "semester": "s6",
+      "label": "3 LICENCE INFORMATIQUE GENERALE",
+      "source": "https://finfo.usthb.dz/storage/disk/NlINmlB6Ufv6gdEgyQp6ZZ2RaeTTS59vMHJJQZ3R.pdf",
+      "modules": [
+        "A/C SERV",
+        "IA et Optimisation",
+        "Intro à L'IA",
+        "P.WEB",
+        "PROG . WEB",
+        "R6KHEROUA Sécurité Info",
+        "STR"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-isil",
+      "year": "l2",
+      "semester": "s3",
+      "label": "2 LIC. ISIL",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT_ISIL_L2L3__S1.pdf",
+      "modules": [
+        "ALGO2",
+        "ARCH1",
+        "ARCHI1",
+        "C205BOUABANA SI1",
+        "D2BOURAHLA ARCHI1",
+        "E7BENALI PROB/STA",
+        "LOGIQUE",
+        "NUM",
+        "POO",
+        "PROB/STA",
+        "SEM300",
+        "SI1"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-isil",
+      "year": "l2",
+      "semester": "s4",
+      "label": "2 LIC. ISIL",
+      "source": "https://finfo.usthb.dz/storage/disk/JBJTH6CcnFrumyM3UuW2AtZmQzAzVTDIFKnNIriY.pdf",
+      "modules": [
+        "ARCHI",
+        "BD1",
+        "GL2",
+        "PROG.WEB",
+        "SYS1",
+        "T.GRAPH"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-isil",
+      "year": "l3",
+      "semester": "s5",
+      "label": "3 LIC. ISIL",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT_ISIL_L2L3__S1.pdf",
+      "modules": [
+        "BD2",
+        "COMPIL",
+        "GL2",
+        "RESEAUX",
+        "SI2",
+        "SYS02"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-isil",
+      "year": "l3",
+      "semester": "s6",
+      "label": "3 LIC. ISIL",
+      "source": "https://finfo.usthb.dz/storage/disk/aiGFKjAFeGu3jVfKVWC7iGBlhExw28f9gtyPomvL.pdf",
+      "modules": [
+        "GL3-",
+        "ORAD",
+        "Reseaux",
+        "RESEAUX"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-l1",
+      "year": "l1",
+      "semester": "s1",
+      "label": "1 LIC.INFORMATIQUE",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-L1-INF-MAJ6-S1.pdf",
+      "modules": [
+        "ALG1",
+        "ALGO1",
+        "ANALY1",
+        "M1",
+        "MP"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-l1",
+      "year": "l1",
+      "semester": "s2",
+      "label": "1 LIC.INFORMATIQUE",
+      "source": "https://finfo.usthb.dz/storage/disk/mSFcVsoy0IntwTBMnnh6LVpL3sBeDpuO188JFHHB.pdf",
+      "modules": [
+        "161TCHELLAL OPM",
+        "ALG2",
+        "ALGO2",
+        "ANALY2",
+        "ELEC",
+        "OPM",
+        "STAT",
+        "STR M"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-sigl",
+      "year": "l1",
+      "semester": "s1",
+      "label": "1 LIC.SIGL",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-L1-SIGL-MAJ5-S1.pdf",
+      "modules": [
+        "ALG01",
+        "ALGEB1",
+        "ANA1",
+        "CRI",
+        "MP",
+        "TIC"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-sigl",
+      "year": "l1",
+      "semester": "s2",
+      "label": "1 LIC.SIGL",
+      "source": "https://finfo.usthb.dz/storage/disk/TyjrgewGiwk3OO0IESAixaL0Sceo0jOK1NDkb5Aq.pdf",
+      "modules": [
+        "ALGEB2",
+        "ALGO2",
+        "ANA2",
+        "ELEC",
+        "OPT3",
+        "SM",
+        "STAT",
+        "TIC"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-sigl",
+      "year": "l2",
+      "semester": "s3",
+      "label": "2 LIC.SIGL",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-L2-L3-SIGL-MAJ5-S1.pdf",
+      "modules": [
+        "ACSI",
+        "ALGO 2",
+        "ARCH",
+        "MOPD 2",
+        "THOR"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-sigl",
+      "year": "l2",
+      "semester": "s4",
+      "label": "2 LIC.SIGL",
+      "source": "https://finfo.usthb.dz/storage/disk/lM6QvMhtbAHt2ZEWHpMk04KLsJqmUrzodD8twRJa.pdf",
+      "modules": [
+        "BDR",
+        "CMP",
+        "GL1",
+        "POO 2",
+        "SYS",
+        "URASI"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-sigl",
+      "year": "l3",
+      "semester": "s5",
+      "label": "3 LIC.SIGL",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-L2-L3-SIGL-MAJ5-S1.pdf",
+      "modules": [
+        "ABD",
+        "COMPIL 3",
+        "GL2",
+        "MOB",
+        "P WEB",
+        "RESEAUX 3"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "licence-sigl",
+      "year": "l3",
+      "semester": "s6",
+      "label": "3 LIC.SIGL",
+      "source": "https://finfo.usthb.dz/storage/disk/bpPub3zlmusHx66Vvo0oglyAovsQHXH2U1nQ23Wc.pdf",
+      "modules": [
+        "AOS",
+        "GL",
+        "SIG2"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-bigdata",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MAS.BIG DATA",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-BIGDATA-M1-M2-2.pdf",
+      "modules": [
+        "BADO",
+        "C203AZZOUZ ANGLAIS",
+        "CPSI",
+        "Derbal VT",
+        "GP",
+        "GR.BIGD",
+        "OPL",
+        "POO",
+        "PRAVAN",
+        "SSAD",
+        "TH.ORD"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-bigdata",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MAS.BIG DATA",
+      "source": "https://finfo.usthb.dz/storage/disk/6GnKQq75rx5F9yxAvyKkqBXatQFNRGwEZ4VjXd4z.pdf",
+      "modules": [
+        "AMP",
+        "Anglais",
+        "Arch BDD",
+        "DON",
+        "ETUC",
+        "SIG-EDG",
+        "TCA"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-bigdata",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MAS.BIG DATA",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-BIGDATA-M1-M2-2.pdf",
+      "modules": [
+        "ANADISS",
+        "BDABD",
+        "DESIN",
+        "OPTDIS",
+        "SOLO",
+        "TBI-SIG",
+        "TIAD"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-bioinfo",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MAS.BIOINFO",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-M1-M2-BIOINFO-MAJ6-S1.pdf",
+      "modules": [
+        "Anglais",
+        "Bio-Math",
+        "Bio-Stat",
+        "BIOGEN",
+        "Complexi",
+        "GEE",
+        "GP--",
+        "SystProgScript"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-bioinfo",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MAS.BIOINFO",
+      "source": "https://finfo.usthb.dz/storage/disk/rNXlSoc0X6uGwKLWJCNxOGzVtp4H7AOBt1ICzbQC.pdf",
+      "modules": [
+        "Anglais",
+        "Bio Algo",
+        "Bio SGBD",
+        "C206CHETTA TraitIMG",
+        "Entreposag",
+        "EntrepôtDonnées",
+        "FouilleDon",
+        "Opt Comb",
+        "R2kerkad amira FouilleDonnées",
+        "TechRédaction",
+        "TraiIMG"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-bioinfo",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MAS.BIOINFO",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-M1-M2-BIOINFO-MAJ6-S1.pdf",
+      "modules": [
+        "420TGHARBI CalPar-Arch",
+        "Anglais--",
+        "Bio",
+        "CalPar-Arc",
+        "FouilleDeDonnées",
+        "MCA",
+        "RéalitéVirt",
+        "SystEmb"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-hpc",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MAS.HPC",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT_HCP_M1M2__S1.pdf",
+      "modules": [
+        "ANAL-Num",
+        "Anglaiss",
+        "ARCH-Av",
+        "BaseDeDonnées",
+        "Complexité",
+        "Mod-Sim",
+        "MOD-SIM",
+        "SYSTM"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-hpc",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MAS.HPC",
+      "source": "https://finfo.usthb.dz/storage/disk/z5bcnZinX3Kk46WwTfMtLQ7l6mndxGsSOoi0g0hU.pdf",
+      "modules": [
+        "Algo Reparti",
+        "Anglais",
+        "Archi Parall",
+        "BIG-Data (Bio- Informatique)",
+        "BIG-Data (Bio-Informatique)",
+        "Calcul Paral",
+        "Res Proto",
+        "Tech Prog Av"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-hpc",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MAS.HPC",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT_HCP_M1M2__S1.pdf",
+      "modules": [
+        "AD.GES.GR",
+        "Anglaiss",
+        "Calcul Emb",
+        "CAR",
+        "MED",
+        "PR.MLT.COR",
+        "SYS.EXP"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-il",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER IL",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT_IL_M1M2__S1.pdf",
+      "modules": [
+        "Anglais",
+        "ASGBD",
+        "AV",
+        "COMPLEXITE",
+        "GP",
+        "MEPS",
+        "SYST"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-il",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER IL",
+      "source": "https://finfo.usthb.dz/storage/disk/iZWRFaLP0DbP4kCRUQCyASPIiJ4PiuR5pUHgC3F6.pdf",
+      "modules": [
+        "Anglais",
+        "BDA",
+        "COMPIL",
+        "IA",
+        "INF",
+        "MODAL",
+        "MULT"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-il",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER IL",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT_IL_M1M2__S1.pdf",
+      "modules": [
+        "Anglais",
+        "AVANC",
+        "CON",
+        "DON",
+        "MPDL",
+        "QUAL",
+        "SIC"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-iv",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER INFORMATIQUE VISUELLE",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-M1-M2-MIV-MAJ6-S1.pdf",
+      "modules": [
+        "ABDD",
+        "Algo",
+        "ALGO",
+        "Anglais",
+        "Multimédia",
+        "Résolution de problèmes",
+        "Syst",
+        "TAI"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-iv",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER INFORMATIQUE VISUELLE",
+      "source": "https://finfo.usthb.dz/storage/disk/MGFa3wwFmi9NUAGgof4WeBD9uEuC852UoJkjBbLe.pdf",
+      "modules": [
+        "Anglais",
+        "COMP",
+        "DON",
+        "RESEAUX",
+        "Réseaux de Neurones",
+        "VIRTUELLE",
+        "Vision Artificielle"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-iv",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER INFORMATIQUE VISUELLE",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-M1-M2-MIV-MAJ6-S1.pdf",
+      "modules": [
+        "Atelier Créatif",
+        "Connaissances et Raisonnement",
+        "GP-",
+        "JEU",
+        "RES",
+        "Synthèse d'Image",
+        "Système d'Exploitation Mobile",
+        "Visualisation de Données"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-rsd",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER RESEAUX ET SYSTEMES DISTRIBUES",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT_RSD_M1M2__S1-1.pdf",
+      "modules": [
+        "Algo.Av.et Compl",
+        "Anglais",
+        "ASGBD",
+        "GP",
+        "MEPS",
+        "Res Prot",
+        "Syst.Expl"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-rsd",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER RESEAUX ET SYSTEMES DISTRIBUES",
+      "source": "https://finfo.usthb.dz/storage/disk/Nvu22CFA9WL5F7LnQ4cSekyfDnLq0TJ00nPUm7dx.pdf",
+      "modules": [
+        "Algo.Rep",
+        "Anglais",
+        "C/S",
+        "FOR",
+        "INF",
+        "MULTIMEDIA",
+        "OPT"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-rsd",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER RESEAUX ET SYSTEMES DISTRIBUES",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT_RSD_M1M2__S1-1.pdf",
+      "modules": [
+        "Anglais",
+        "CAL.PAR",
+        "CAR",
+        "ING-RES",
+        "MOB",
+        "S F",
+        "SYS.DISTR"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-sii",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER SYSTEMES INFORMATIQUES INTELLIGENTS",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-M1-M2-SII-MAJ6-S1.pdf",
+      "modules": [
+        "Anglais",
+        "ASGBD",
+        "COMPIL",
+        "COMPLEXITE",
+        "MEPS",
+        "PB",
+        "SYST"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-sii",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER SYSTEMES INFORMATIQUES INTELLIGENTS",
+      "source": "https://finfo.usthb.dz/storage/disk/d4UuCy7CQMD7xBniNn1cn0tQwNvcZ9yGvot2y2yH.pdf",
+      "modules": [
+        "Anglais",
+        "BDA",
+        "CONNAIS",
+        "ELEC",
+        "INF",
+        "META.H",
+        "RES NEUR",
+        "TECH AG"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-sii",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER SYSTEMES INFORMATIQUES INTELLIGENTS",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT-M1-M2-SII-MAJ6-S1.pdf",
+      "modules": [
+        "Anglais",
+        "CON",
+        "D.MINING",
+        "P .CONTR",
+        "RI",
+        "TAL",
+        "VISION"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-ssi",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER SECURITE DES SYSTEMES INFORMATIQUES",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT_SSI_M1M2__S1_.pdf",
+      "modules": [
+        "Anglais",
+        "ARCH.RES",
+        "ARITH.MOD",
+        "COMPLEXITE",
+        "INTR.SECU",
+        "JUR",
+        "SYST",
+        "VTBDA"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-ssi",
+      "year": "m1",
+      "semester": "s2",
+      "label": "1 MASTER SECURITE DES SYSTEMES INFORMATIQUES",
+      "source": "https://finfo.usthb.dz/storage/disk/T7tD00TiMYnLKHk7LaO29AqF2soucYLT968AIAV3.pdf",
+      "modules": [
+        "ACC",
+        "CRYPTO",
+        "F.F",
+        "REP",
+        "RES",
+        "S.F",
+        "SYSTEM",
+        "TUN"
+      ]
+    },
+    {
+      "academicYear": "2025-2026",
+      "track": "master-ssi",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER SECURITE DES SYSTEMES INFORMATIQUES",
+      "source": "https://finfo.usthb.dz/storage/disk/EDT_SSI_M1M2__S1_.pdf",
+      "modules": [
+        "AV",
+        "MEOP",
+        "MODELISATION",
+        "MPOD",
+        "PSSR",
+        "SEC.APL",
+        "TRAF"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-ia",
+      "year": "ing1",
+      "semester": "s1",
+      "label": "1 ING IA",
+      "source": "https://finfo.usthb.dz/storage/disk/OukdscB9kMbPiplaAFJVe5mPA72USKOH7UEeOQnP.pdf",
+      "modules": [
+        "125TGOT OPERATING.SYST",
+        "ALGO",
+        "COMPUTER",
+        "L.ALGEBRA",
+        "MATH",
+        "math4",
+        "STATISTICS"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-ia",
+      "year": "ing3",
+      "semester": "s5",
+      "label": "3 ING.IA",
+      "source": "https://finfo.usthb.dz/storage/disk/DdVrQwwtUg1IR531GBsTB0Fwv87jJtQJgnZ1BJfe.pdf",
+      "modules": [
+        "ANALYSE NU",
+        "ARCHIT ADM",
+        "BDD",
+        "COMPILATIO",
+        "CONCEPT.JEUX.VID",
+        "DYNAMIQUE",
+        "FONDEMENT",
+        "GENIE LOGI",
+        "IA",
+        "LOGICIEL",
+        "NUM"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-ia",
+      "year": "ing4",
+      "semester": "s7",
+      "label": "4 ING.IA",
+      "source": "https://finfo.usthb.dz/storage/disk/3TONKGdTQhaNECsDCIKF5q3uOrxy8Gr32ygPAsY9.pdf",
+      "modules": [
+        "CAL HAUT P",
+        "INTL",
+        "LEARNING",
+        "MACH LEARN",
+        "OPER",
+        "PERF",
+        "RAISON",
+        "REDACTION",
+        "REPT CON R",
+        "SIM",
+        "TECH REDAC"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-sec",
+      "year": "ing3",
+      "semester": "s5",
+      "label": "3 CS.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/ykdK50Zwo29VO6rSEkS2dwDgYYRupJhP9eYHYdfB.pdf",
+      "modules": [
+        "Advanced Programming",
+        "C1SAADI Business Intelligence",
+        "Compilation",
+        "D2KERKACHE Web Development",
+        "Mathematical Tools for Cryptography",
+        "Operational Research",
+        "Software Engineering",
+        "Theory of Information and Coding",
+        "Web Develo"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-sec",
+      "year": "ing4",
+      "semester": "s7",
+      "label": "4 CS.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/qyHzxlcRiSAMo5xiZVT0Z065IH6X4Kw5xVDG4nEf.pdf",
+      "modules": [
+        "advanced network",
+        "COMPUT SYS",
+        "CONSTERAINT",
+        "critical thinking creat shill",
+        "malwares analysis",
+        "PROG BY CO",
+        "SEC",
+        "SYST"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-sec",
+      "year": "ing5",
+      "semester": "s9",
+      "label": "5 CS.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/G68ljmTC4mqRZJES9r1Js5QMWLXPKHeY2ClA19f5.pdf",
+      "modules": [
+        "222TMERAZKA Digital Forensics",
+        "Academic Communication and Research",
+        "C7CHENAIT Web and mobile application security",
+        "DevOps",
+        "Digital Fo",
+        "Embedded Systems Security",
+        "Emerging Security Technologies",
+        "Ethical Hacking",
+        "Project Management"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-soft",
+      "year": "ing3",
+      "semester": "s5",
+      "label": "3 SOFT.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/4Qiy3CLlEHckC2MsotH7qAkmIGirp685HYjy8x93.pdf",
+      "modules": [
+        "Administration et Architecture",
+        "Algorithmique et Complexité Avancées",
+        "Fondements de l’IA",
+        "Génie logiciel",
+        "Système d’Exploitation : Synchronisation",
+        "Techniques d’Optimisation"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-soft",
+      "year": "ing4",
+      "semester": "s7",
+      "label": "4 SOFT.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/Eq0z9esvbf4rKgYALy6m5dUO6ZWEIfTfJqqeVu06.pdf",
+      "modules": [
+        "BD",
+        "COMPILATIO",
+        "CONCEPT AV",
+        "DATA MININ",
+        "GP",
+        "IHM",
+        "MANAGEMENT",
+        "METHOD MAN",
+        "MICROSERV",
+        "MINING",
+        "PROT",
+        "WEB AVANCE"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-soft",
+      "year": "ing5",
+      "semester": "s9",
+      "label": "5 SOFT.ENG",
+      "source": "https://finfo.usthb.dz/storage/disk/PtsiYjgoX2TPtR29CeX9PATScyyiwyUCbdhv6bK0.pdf",
+      "modules": [
+        "Conception de jeux vidéo : Théorie et pr",
+        "Développement de logiciels embarqués",
+        "Développement mobile",
+        "DevO",
+        "Internet of Things (IoT) : Concepts et d",
+        "Méthodes formelles pour GL",
+        "Sécurité Logicielle"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-tc",
+      "year": "ing1",
+      "semester": "s1",
+      "label": "1 ING.INFORMATIQUE",
+      "source": "https://finfo.usthb.dz/storage/disk/PDuF9ntcwkpUc2fmJMQdkWJoHVvein77arxJROWI.pdf",
+      "modules": [
+        "ALGO",
+        "ALGO1",
+        "ANAL",
+        "ARCHI",
+        "ISE",
+        "STRM"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "ing-tc",
+      "year": "ing2",
+      "semester": "s3",
+      "label": "2 ING.INFO",
+      "source": "https://finfo.usthb.dz/storage/disk/bLVcxBUd3GeGyHMLcF45x2NoMzIspcUjxDd8dKgT.pdf",
+      "modules": [
+        "Algébre 3",
+        "algo structure données3",
+        "AM4BENMESSAOUD Entreprenariat",
+        "Analyse Mathématique3",
+        "D2BOUKHEDOUMA Entreprenariat",
+        "Entreprenariat",
+        "Inroduction aux Systemes d'Information",
+        "POO1",
+        "Prob et stat"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "licence-acad",
+      "year": "l2",
+      "semester": "s3",
+      "label": "2 LICENCE INFORMATIQUE GENERALE",
+      "source": "https://finfo.usthb.dz/storage/disk/JsMWzlutHCV0YCKTdYoPpiaNAY2IIi4P7cxpCuAz.pdf",
+      "modules": [
+        "128TBEHLOUL ARCHI1",
+        "ALGO.S.D",
+        "ARCH1",
+        "ARCHI1",
+        "D8ZERROUG PROB.STAT",
+        "E8AINOUCHE SYS.INFO",
+        "E8FEREDJ PROB.STAT",
+        "LOG.MATH",
+        "MATH.INFO",
+        "PROB.STAT",
+        "Proba.Stat",
+        "SYS.INFO"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "licence-acad",
+      "year": "l3",
+      "semester": "s5",
+      "label": "3 LICENCE INFORMATIQUE GENERALE",
+      "source": "https://finfo.usthb.dz/storage/disk/Gr7V8SDwcQm8L4YrBxhM87b2x5JwahULSXObcsvG.pdf",
+      "modules": [
+        "COMPIL",
+        "GL",
+        "INFOR",
+        "RESEAUX",
+        "ROP",
+        "SYS.EXP2"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "licence-isil",
+      "year": "l2",
+      "semester": "s3",
+      "label": "2 LIC. ISIL",
+      "source": "https://finfo.usthb.dz/storage/disk/JUFx62OcUak6y2J9WOjPuxDYco4WXF25JFzN4hbV.pdf",
+      "modules": [
+        "128TZELLAL PROB/STA",
+        "161TOULHA SI1",
+        "222TLAICHI ARCHI1",
+        "238TBOUYAKOUB SI1",
+        "ALGO2",
+        "ARCH1",
+        "ARCHI1",
+        "CAL. NUM",
+        "D7BELLALA POO",
+        "LOGIQUE",
+        "NUM",
+        "POO",
+        "PROB/STA",
+        "SEM300",
+        "SI1"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "licence-isil",
+      "year": "l3",
+      "semester": "s5",
+      "label": "3 LIC. ISIL",
+      "source": "https://finfo.usthb.dz/storage/disk/MeaI4Q3PqtgFBvdXI1g78rBXR7PBd2qXGyown2jB.pdf",
+      "modules": [
+        "BD2",
+        "COMPIL",
+        "GL2",
+        "RESEAUX",
+        "SI2",
+        "SYS02"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "licence-l1",
+      "year": "l1",
+      "semester": "s1",
+      "label": "1 LIC.INFORMATIQUE",
+      "source": "https://finfo.usthb.dz/storage/disk/Qnm8jDyO5HYtzWvP7tTmSmPU8lnCckwYkiU9n5Qg.pdf",
+      "modules": [
+        "ALGO",
+        "ANALY",
+        "MP",
+        "STR M",
+        "TCE1"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "licence-sigl",
+      "year": "l1",
+      "semester": "s1",
+      "label": "1 LIC.SIGL",
+      "source": "https://finfo.usthb.dz/storage/disk/fD2UJzaYh7gsQnwoUPpFTFdlxizMxx54dDb16Ur9.pdf",
+      "modules": [
+        "ALG01",
+        "ALGEB1",
+        "ANA1",
+        "CRI",
+        "MP",
+        "TIC"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "licence-sigl",
+      "year": "l2",
+      "semester": "s3",
+      "label": "2 LIC.SIGL",
+      "source": "https://finfo.usthb.dz/storage/disk/lBmwxyvNV2g4EXa86Yg7V6l29VdEEZjCk3Nr4xx0.pdf",
+      "modules": [
+        "ACSI",
+        "ALGO 2",
+        "ARCH",
+        "MOPD 2",
+        "SIGL2 THOR"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "licence-sigl",
+      "year": "l3",
+      "semester": "s5",
+      "label": "3 LIC.SIGL",
+      "source": "https://finfo.usthb.dz/storage/disk/MMa56rfcP24H2uM4obGDzwRx9Du7qFgsSAkpi8zT.pdf",
+      "modules": [
+        "ABD",
+        "COMPIL 3",
+        "GL2",
+        "MOB",
+        "P WEB",
+        "RESEAUX 3"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-bigdata",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MAS.BIG DATA",
+      "source": "https://finfo.usthb.dz/storage/disk/9zgO1Wmvjk4fmpWS1SxGrihVrrEc3BWgCXxcyDxT.pdf",
+      "modules": [
+        "Anglais",
+        "BADO",
+        "E5MAHDAOUI VT",
+        "GP",
+        "GR.BIGD",
+        "POO",
+        "PRAVAN",
+        "SSAD",
+        "TH.ORD"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-bigdata",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MAS.BIG DATA",
+      "source": "https://finfo.usthb.dz/storage/disk/LYS6nuNvlRGsRwVsfqyVcZVvrNQkwcDpuCN9xO5h.pdf",
+      "modules": [
+        "ANADISS",
+        "Anglais",
+        "BDABD",
+        "DESIN",
+        "OPTDIS",
+        "SOLO",
+        "TBI-SIG",
+        "TIAD"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-bioinfo",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MAS.BIOINFO",
+      "source": "https://finfo.usthb.dz/storage/disk/c50FOsNJu2VkHL9ps2fqSOztrmVENItGv3aDFURD.pdf",
+      "modules": [
+        "Anglais",
+        "Bio-Math",
+        "Bio-Stat",
+        "BIOGEN",
+        "Complexi",
+        "GEE",
+        "GP--",
+        "SystProgScript"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-bioinfo",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MAS.BIOINFO",
+      "source": "https://finfo.usthb.dz/storage/disk/lHva3FwKCDmsTDCTytDoHQEhllZGodGRFlbDua6M.pdf",
+      "modules": [
+        "Anglais--",
+        "Bio",
+        "C5GUEBLI FouilleDeDonnées",
+        "CalPar-Arch",
+        "FouilleDeD",
+        "MCA",
+        "RéalitéVirt",
+        "SystEmb"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-hpc",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MAS.HPC",
+      "source": "https://finfo.usthb.dz/storage/disk/3yGvyMHtPH348EvtI0kUhxKPWz1RnCwVf1gZ3cxe.pdf",
+      "modules": [
+        "ANAL-Num",
+        "Anglaiss",
+        "ARCH-Av",
+        "BaseDeDonnées",
+        "Complexité",
+        "E6LAICHE Mod-Sim",
+        "MOD-SIM",
+        "SYSTM"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-hpc",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MAS.HPC",
+      "source": "https://finfo.usthb.dz/storage/disk/0KPz1rR4XtxD2PBngkYvKr00Wr4X38BxiMJIvGnZ.pdf",
+      "modules": [
+        "Anglaiss",
+        "C6BELLALA SYS.EXP",
+        "C6MOUSSAOUI Calcul Emb",
+        "C6SAADI AD.GES.GR",
+        "Calcul",
+        "CAR",
+        "MED",
+        "PR.MLT.COR",
+        "SYS"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-il",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER IL",
+      "source": "https://finfo.usthb.dz/storage/disk/i9VHfSV8o5Xatb9MY9bYMfhIUpfHRUHMeIL1R3Hq.pdf",
+      "modules": [
+        "Anglais",
+        "ASGBD",
+        "AV",
+        "COMPLEXITE",
+        "GP",
+        "MEPS",
+        "SYST"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-il",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER IL",
+      "source": "https://finfo.usthb.dz/storage/disk/QyaPIsSfhPkCzcKOFTMzEZjq4Y2yaR8GSzvc6jc3.pdf",
+      "modules": [
+        "Anglais",
+        "AVANC",
+        "CON",
+        "ENTREPOTS",
+        "MPDL",
+        "QUAL",
+        "SIC"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-iv",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER INFORMATIQUE VISUELLE",
+      "source": "https://finfo.usthb.dz/storage/disk/24ITrnJx6THKEtvXBaR6F3hwvutdTnzwEa7HkM0n.pdf",
+      "modules": [
+        "ABDD",
+        "Algo",
+        "Anglais",
+        "Multimédia",
+        "Résolution de problèmes",
+        "Syst",
+        "TAI"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-iv",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER INFORMATIQUE VISUELLE",
+      "source": "https://finfo.usthb.dz/storage/disk/EHOMxIdYY20l75MSkoil5T7ERB8EcE6maNCkjsBB.pdf",
+      "modules": [
+        "Atelier Créatif",
+        "Connaissances et Raisonnement",
+        "GP-",
+        "JEU",
+        "RES",
+        "Synthèse d'Image",
+        "Système d'Exploitation Mobile",
+        "Visualisation de Données"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-rsd",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER RESEAUX ET SYSTEMES DISTRIBUES",
+      "source": "https://finfo.usthb.dz/storage/disk/761NsoHn3e5xGYg6yPqzI6YcdFQHsbq0WFB42c8z.pdf",
+      "modules": [
+        "Algo.Av.et Compl",
+        "Anglais",
+        "ASGBD",
+        "GP",
+        "MEPS",
+        "Res Prot",
+        "SYST",
+        "Syst.Expl"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-rsd",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER RESEAUX ET SYSTEMES DISTRIBUES",
+      "source": "https://finfo.usthb.dz/storage/disk/rx5ykuuWa8cmQFU8E34MJqWbMrnWJw4vSpgG6mkM.pdf",
+      "modules": [
+        "Anglais",
+        "CAL.PAR",
+        "CAR",
+        "ING-RES",
+        "MOB",
+        "S F",
+        "SYS.DISTR"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-sii",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER SYSTEMES INFORMATIQUES INTELLIGENTS",
+      "source": "https://finfo.usthb.dz/storage/disk/BpbD10LMCPdhb5l48aoyZeez6xi4rLvxiOI69nuD.pdf",
+      "modules": [
+        "Anglais",
+        "ASGBD",
+        "COMPIL",
+        "COMPLEXITE",
+        "MEPS",
+        "PB",
+        "SYST"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-sii",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER SYSTEMES INFORMATIQUES INTELLIGENTS",
+      "source": "https://finfo.usthb.dz/storage/disk/9yM4oEUEIORS42oHsW94CHIBS0JyLwwPgC5rTLWN.pdf",
+      "modules": [
+        "Anglais",
+        "CON",
+        "D.MINING",
+        "P .CONTR",
+        "RI",
+        "TAL",
+        "VISION"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-ssi",
+      "year": "m1",
+      "semester": "s1",
+      "label": "1 MASTER SECURITE DES SYSTEMES INFORMATIQUES",
+      "source": "https://finfo.usthb.dz/storage/disk/Uu7nYJdbxYc2lUThNypvNJ5ue1nHhjtRa9xqo4fP.pdf",
+      "modules": [
+        "AM6MOSTEGHANEMI VTBDA",
+        "Anglais",
+        "ARCH.RES",
+        "ARITH.MOD",
+        "COMPLEXITE",
+        "INTR.SECU",
+        "SYST"
+      ]
+    },
+    {
+      "academicYear": "2026-2027",
+      "track": "master-ssi",
+      "year": "m2",
+      "semester": "s3",
+      "label": "2 MASTER SECURITE DES SYSTEMES INFORMATIQUES",
+      "source": "https://finfo.usthb.dz/storage/disk/KGGEEoWtUCs3H63GgDP0ZOZaQQ0Qim4GTE3tKTeC.pdf",
+      "modules": [
+        "AV",
+        "MEOP",
+        "MODELISATION",
+        "PSSR",
+        "SEC.APL",
+        "TRAF"
+      ]
+    }
+  ]
+}

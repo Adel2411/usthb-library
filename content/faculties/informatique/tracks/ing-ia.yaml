@@ -8,6 +8,7 @@ inherits:
   - { year: ing2, from: ing-tc }
 years:
   - id: ing1
+    from: "2026-2027"
     semesters:
       - id: s1
         modules:
@@ -17,6 +18,7 @@ years:
           - { id: ia-math, code: "MATH", name: { fr: "Analyse mathématique", en: "Mathematical Analysis" }, confidence: inferred }
           - { id: ia-stat, code: "STATISTICS", name: { fr: "Statistiques", en: "Statistics" }, confidence: inferred }
   - id: ing3
+    from: "2025-2026"
     semesters:
       - id: s5
         modules:
@@ -38,6 +40,7 @@ years:
           - { id: ia-se, code: "SYST EXP", name: { fr: "Systèmes d'exploitation", en: "Operating Systems" }, confidence: inferred }
           - { id: ia-bd-reparties, code: "BD RÉPARTIES", name: { fr: "Gestion des bases de données réparties", en: "Distributed Database Management" }, confidence: inferred }
   - id: ing4
+    from: "2026-2027"
     semesters:
       - id: s7
         modules:

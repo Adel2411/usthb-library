@@ -44,3 +44,6 @@ next-env.d.ts
 /playwright-report/
 /test-results/
 /coverage
+
+# FINFO timetable PDFs (scripts/finfo-timetables.ts)
+/.cache/

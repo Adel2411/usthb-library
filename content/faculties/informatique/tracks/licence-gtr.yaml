@@ -1,10 +1,12 @@
-# Legacy track: no 2026-27 timetable. Modules are added on demand when resources arrive.
+# Closed track: the FINFO timetables show L2 GTR until 2023-2024 and L3 GTR until 2024-2025.
+# Modules are added on demand when resources arrive.
 id: licence-gtr
 program: licence
 code: GTR
 name: { fr: Génie des Télécommunications et Réseaux, en: Telecommunications and Network Engineering }
 department: dsinf
 status: archived
+until: "2024-2025"
 inherits:
   - { year: l1, from: licence-l1 }
 years: []

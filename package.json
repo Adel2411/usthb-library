@@ -14,7 +14,9 @@
     "validate": "node scripts/validate-content.ts",
     "test:coverage": "vitest run --coverage",
     "dev:fixtures": "USE_FIXTURES=1 next dev",
-    "sync:resources": "node scripts/sync-resources.ts"
+    "sync:resources": "node scripts/sync-resources.ts",
+    "finfo:timetables": "node scripts/finfo-timetables.ts",
+    "taxonomy:report": "node scripts/taxonomy-report.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -29,7 +29,10 @@ for (const t of catalog.tracks) {
       console.log(`  ${y.id} ${s.id}:`);
       for (const id of s.m) {
         const m = catalog.modules[id];
-        if (m && m.st !== "archived") console.log(`    ${id}  [${m.c}] ${m.n.fr}${m.n.en && m.n.en !== m.n.fr ? ` / ${m.n.en}` : ""}`);
+        if (!m) continue;
+        const years = m.fy || m.uy ? ` (taught ${m.fy ?? "…"} to ${m.uy ?? "now"})` : "";
+        const retired = m.st === "archived" ? `  NO LONGER TAUGHT${m.rb ? `, replaced by ${m.rb}` : ""}` : "";
+        console.log(`    ${id}  [${m.c}] ${m.n.fr}${m.n.en && m.n.en !== m.n.fr ? ` / ${m.n.en}` : ""}${years}${retired}`);
       }
     }
   }

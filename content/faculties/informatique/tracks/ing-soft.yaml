@@ -8,15 +8,16 @@ inherits:
   - { year: ing2, from: ing-tc }
 years:
   - id: ing3
+    from: "2024-2025"
     semesters:
       - id: s5
         modules:
-          - { id: soft-gl, code: "GL", name: { fr: "Génie logiciel", en: "Software Engineering" }, confidence: inferred }
-          - { id: soft-algo-avancee, code: "ALGO AV", name: { fr: "Algorithmique et complexité avancées", en: "Advanced Algorithms and Complexity" }, confidence: inferred }
-          - { id: soft-algo-optim, code: "ALGO OPT", name: { fr: "Algorithmique et optimisation", en: "Algorithms and Optimization" }, confidence: inferred }
-          - { id: soft-archi, code: "ARCHI", name: { fr: "Architecture avancée", en: "Advanced Architecture" }, confidence: unknown }
-          - { id: soft-synchro, code: "SYNCHRO", name: { fr: "Synchronisation et programmation concurrente", en: "Synchronization and Concurrent Programming" }, confidence: inferred }
-          - { id: soft-ia, code: "FIA", name: { fr: "Fondements de l'intelligence artificielle", en: "Foundations of Artificial Intelligence" } }
+          - { id: soft-gl, code: "GL", name: { fr: "Génie logiciel", en: "Software Engineering" } }
+          - { id: soft-algo-avancee, code: "ALGO AV", name: { fr: "Algorithmique et complexité avancées", en: "Advanced Algorithms and Complexity" } }
+          - { id: soft-algo-optim, code: "TECH OPT", name: { fr: "Techniques d'optimisation", en: "Optimization Techniques" } }
+          - { id: soft-archi, code: "ADM ARCHI", name: { fr: "Administration et architecture", en: "Administration and Architecture" } }
+          - { id: soft-synchro, code: "SYNCHRO", name: { fr: "Système d'exploitation : synchronisation", en: "Operating Systems: Synchronization" } }
+          - { id: soft-ia, code: "FIA", name: { fr: "Fondements de l'intelligence artificielle", en: "Foundations of Artificial Intelligence" }, aliases: ["Fondements de l'IA"], from: "2025-2026" }
       - id: s6
         modules:
           - { id: soft-compil, code: "COMPIL", name: { fr: "Compilation", en: "Compilers" } }
@@ -26,6 +27,7 @@ years:
           - { id: soft-web, code: "PWEB", name: { fr: "Programmation web", en: "Web Programming" } }
           - { id: soft-isec, code: "ISEC", name: { fr: "Introduction à la sécurité", en: "Introduction to Security" }, confidence: inferred }
   - id: ing4
+    from: "2025-2026"
     semesters:
       - id: s7
         modules:
@@ -47,14 +49,18 @@ years:
           - { id: soft-test-qa, code: "TAQ", name: { fr: "Test et assurance qualité", en: "Software Testing and Quality Assurance" } }
           - { id: soft-procedes, code: "MGPL", name: { fr: "Modélisation et gestion des procédés logiciels", en: "Software Process Modeling and Management" }, confidence: inferred }
   - id: ing5
+    from: "2026-2027"
     semesters:
       - id: s9
         modules:
-          - { id: soft-devops, code: "DEVOPS", name: { fr: "DevOps", en: "DevOps" }, confidence: inferred }
-          - { id: soft-securite-log, code: "SÉCU LOG", name: { fr: "Sécurité logicielle", en: "Software Security" }, confidence: inferred }
-          - { id: soft-mobile, code: "DEV MOB", name: { fr: "Développement mobile", en: "Mobile Development" }, confidence: inferred }
-          - { id: soft-embarque, code: "SYS EMB", name: { fr: "Systèmes embarqués", en: "Embedded Systems" }, confidence: inferred }
-          - { id: soft-outils-gl, code: "OUTILS GL", name: { fr: "Concepts et outils pour le génie logiciel", en: "Software Engineering Concepts and Tools" }, confidence: unknown }
+          - { id: soft-devops, code: "DEVOPS", name: { fr: "DevOps", en: "DevOps" } }
+          - { id: soft-securite-log, code: "SÉCU LOG", name: { fr: "Sécurité logicielle", en: "Software Security" } }
+          - { id: soft-mobile, code: "DEV MOB", name: { fr: "Développement mobile", en: "Mobile Development" } }
+          - { id: soft-embarque, code: "DEV EMB", name: { fr: "Développement de logiciels embarqués", en: "Embedded Software Development" } }
+          - { id: soft-iot, code: "IOT", name: { fr: "Internet des objets (IoT)", en: "Internet of Things (IoT)" }, from: "2026-2027" }
+          - { id: soft-jeux-video, code: "JEUX VIDÉO", name: { fr: "Conception de jeux vidéo", en: "Video Game Design" }, from: "2026-2027" }
+          - { id: soft-methodes-formelles, code: "MF GL", name: { fr: "Méthodes formelles pour le génie logiciel", en: "Formal Methods for Software Engineering" }, aliases: ["Méthodes formelles pour GL"], from: "2026-2027" }
+          - { id: soft-outils-gl, code: "OUTILS GL", name: { fr: "Concepts et outils pour le génie logiciel", en: "Software Engineering Concepts and Tools" }, confidence: unknown, status: archived } # in the official programme, absent from the first ING5 SOFT timetable (2026-2027)
       - id: s10
         modules:
           - { id: soft-pfe, code: "PFE", name: { fr: "Projet de fin d'études", en: "Final Year Project" } }

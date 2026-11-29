@@ -9,18 +9,19 @@ inherits:
   - { year: ing2, from: ing-tc }
 years:
   - id: ing3
+    from: "2024-2025"
     semesters:
       - id: s5
         modules:
           - { id: sec-adv-prog, code: "ADV PROG", name: { fr: "Advanced Programming", en: "Advanced Programming" }, confidence: inferred }
           - { id: sec-bi, code: "BI", name: { fr: "Business Intelligence", en: "Business Intelligence" }, confidence: unknown }
           - { id: sec-compil, code: "COMPIL", name: { fr: "Compilation", en: "Compilation" }, confidence: inferred }
-          - { id: sec-crypto, code: "CRYPTO", name: { fr: "Cryptography", en: "Cryptography" }, confidence: inferred }
+          - { id: sec-crypto, code: "MATH CRYPTO", name: { fr: "Mathematical Tools for Cryptography", en: "Mathematical Tools for Cryptography" } }
           - { id: sec-or, code: "OR", name: { fr: "Operational Research", en: "Operational Research" }, confidence: inferred }
           - { id: sec-se, code: "SE", name: { fr: "Software Engineering", en: "Software Engineering" }, confidence: inferred }
           - { id: sec-web, code: "WEB DEV", name: { fr: "Web Development", en: "Web Development" }, confidence: inferred }
-          - { id: sec-theory, code: "THEORY", name: { fr: "Theory of Computation", en: "Theory of Computation" }, confidence: unknown }
-          - { id: sec-coding, code: "CODING", name: { fr: "Coding Theory", en: "Coding Theory" }, confidence: unknown }
+          - { id: sec-theory, code: "INFO CODING", name: { fr: "Theory of Information and Coding", en: "Theory of Information and Coding" } }
+          - { id: sec-coding, code: "CODING", name: { fr: "Coding Theory", en: "Coding Theory" }, confidence: unknown, status: archived, replacedBy: sec-theory } # the timetables only have "Theory of Information and Coding"
       - id: s6
         modules:
           - { id: sec-adv-db, code: "ADV DB", name: { fr: "Advanced Databases", en: "Advanced Databases" }, confidence: inferred }
@@ -33,18 +34,19 @@ years:
           - { id: sec-principles, code: "PRINCIPLES", name: { fr: "Security Principles", en: "Security Principles" }, confidence: inferred }
           - { id: sec-startup, code: "STARTUP", name: { fr: "Startup and Professional Development", en: "Startup and Professional Development" } }
   - id: ing4
+    from: "2025-2026"
     semesters:
       - id: s7
         modules:
           - { id: sec-adv-os, code: "ADV OS", name: { fr: "Advanced Operating Systems", en: "Advanced Operating Systems" }, confidence: inferred }
           - { id: sec-sys-sec, code: "COMP SYS SEC", name: { fr: "Computer Systems Security", en: "Computer Systems Security" }, confidence: inferred }
           - { id: sec-constraint, code: "CONSTRAINT", name: { fr: "Constraint Programming", en: "Constraint Programming" }, confidence: unknown }
-          - { id: sec-contract, code: "PROG BY CONTRACT", name: { fr: "Programming by Contract", en: "Programming by Contract" }, confidence: unknown }
+          - { id: sec-contract, code: "PROG BY CONTRACT", name: { fr: "Programming by Contract", en: "Programming by Contract" }, confidence: unknown, status: archived, replacedBy: sec-constraint } # the timetables show "Prog by Constraint" only
           - { id: sec-adv-net, code: "ADV NET", name: { fr: "Advanced Networks", en: "Advanced Networks" }, confidence: inferred }
           - { id: sec-malware, code: "MALWARE", name: { fr: "Malware Analysis", en: "Malware Analysis" }, confidence: inferred }
           - { id: sec-critical, code: "CRITICAL THINKING", name: { fr: "Critical Thinking and Creativity Skills", en: "Critical Thinking and Creativity Skills" }, confidence: inferred }
           - { id: sec-info-sec, code: "INFO DATA SEC", name: { fr: "Information and Data Security", en: "Information and Data Security" } }
-          - { id: sec-ml-dl, code: "ML & DL", name: { fr: "Machine Learning and Deep Learning", en: "Machine Learning and Deep Learning" } }
+          - { id: sec-ml-dl, code: "ML & DL", name: { fr: "Machine and Deep Learning for Security", en: "Machine and Deep Learning for Security" } }
       - id: s8
         modules:
           - { id: sec-iam, code: "IAM", name: { fr: "Identity and Access Management", en: "Identity and Access Management" }, confidence: inferred }
@@ -55,6 +57,7 @@ years:
           - { id: sec-os-sec, code: "OS SEC", name: { fr: "Operating Systems Security", en: "Operating Systems Security" }, confidence: inferred }
           - { id: sec-entrepreneurship, code: "ENTREPRENEURSHIP", name: { fr: "Entrepreneurship", en: "Entrepreneurship" } }
   - id: ing5
+    from: "2026-2027"
     semesters:
       - id: s9
         modules:
@@ -63,9 +66,9 @@ years:
           - { id: sec-embedded, code: "EMB SEC", name: { fr: "Embedded Systems Security", en: "Embedded Systems Security" }, confidence: inferred }
           - { id: sec-ethical-hacking, code: "ETHICAL HACKING", name: { fr: "Ethical Hacking", en: "Ethical Hacking" }, confidence: inferred }
           - { id: sec-pm, code: "PM", name: { fr: "Project Management", en: "Project Management" }, confidence: inferred }
-          - { id: sec-research, code: "RESEARCH", name: { fr: "Research Methodology", en: "Research Methodology" }, confidence: unknown }
-          - { id: sec-emerging, code: "EMERGING SEC", name: { fr: "Emerging Systems Security", en: "Emerging Systems Security" } }
-          - { id: sec-web-mobile-sec, code: "WEB MOB SEC", name: { fr: "Web and Mobile App Security", en: "Web and Mobile App Security" } }
+          - { id: sec-research, code: "ACAD COMM", name: { fr: "Academic Communication and Research", en: "Academic Communication and Research" } }
+          - { id: sec-emerging, code: "EMERGING SEC", name: { fr: "Emerging Security Technologies", en: "Emerging Security Technologies" } }
+          - { id: sec-web-mobile-sec, code: "WEB MOB SEC", name: { fr: "Web and Mobile Application Security", en: "Web and Mobile Application Security" } }
       - id: s10
         modules:
           - { id: sec-pfe, code: "PFE", name: { fr: "Projet de fin d'études", en: "Final Year Project" } }

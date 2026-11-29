@@ -26,6 +26,7 @@ years:
           - { id: sigl-tic2, code: TIC 2, name: { fr: Technologies de l'information et de la communication 2, en: ICT 2 }, confidence: inferred }
           - { id: sigl-opt3, code: OPT3, name: { fr: OPT3 }, confidence: unknown }
   - id: l2
+    from: "2025-2026"
     semesters:
       - id: s3
         modules:
@@ -44,6 +45,7 @@ years:
           - { id: sigl-se, code: SYS, name: { fr: Systèmes d'exploitation, en: Operating Systems }, confidence: inferred }
           - { id: sigl-urasi, code: URASI, name: { fr: URASI }, confidence: unknown }
   - id: l3
+    from: "2025-2026"
     semesters:
       - id: s5
         modules:

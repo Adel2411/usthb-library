@@ -27,6 +27,8 @@ pnpm typecheck    # tsc --noEmit
 pnpm test         # Vitest
 pnpm e2e          # Playwright against the built out/
 pnpm validate     # content schemas + integrity (from Phase 1)
+pnpm finfo:timetables  # refresh content/sources/finfo-timetables.json from FINFO (needs pdftotext)
+pnpm taxonomy:report   # compare the catalog with the timetables (Markdown)
 ```
 
 Before finishing any task: `pnpm lint && pnpm typecheck && pnpm test && pnpm build` must pass.

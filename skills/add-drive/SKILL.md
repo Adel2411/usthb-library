@@ -23,6 +23,8 @@ The goal is **correct** entries, not many entries. Create an entry only when the
 
 The catalog started from the faculty's official programme pages, and reality differs: courses get renamed, added or moved between semesters. **The Drives are the truth.** When a folder is clearly a course of a known track, year and semester but `catalog.mjs` has no matching module, do not skip it: propose the module (see "New modules" below). The moderator's approval creates it on the site. A year that the catalog does not list yet for a track (for example ING5 of a track that stops at ING4) is fine too: the new module creates it.
 
+When you notice the catalog itself is wrong (a module name or semester that the Drive's files clearly contradict, a module that no longer exists), say so in your report: the user can tell the maintainers at <https://library.microclub.info/en/report/> ("Report wrong or missing information").
+
 Only a whole **specialty** that does not exist in the catalog cannot be created from here. List those under "Needs a new specialty" with the program, years and module names you saw, so the user can ask the maintainers ([open an issue](https://github.com/Adel2411/usthb-library/issues/new)).
 
 Never submit:
@@ -69,6 +71,7 @@ USTHB Computer Science has three programs. Semesters are numbered per program:
 - "3rd year" is `l3` in Licence but `ing3` in the engineering program: the program must be clear from names or hints.
 - Common hint words: MIV or IV = `master-iv`, SII = `master-sii`, SSI = `master-ssi`, RSD = `master-rsd`, IL = `master-il`, HPC = `master-hpc`, BIOINFO = `master-bioinfo`, BIGDATA = `master-bigdata`, ACAD = `licence-acad`, ISIL = `licence-isil`, SIGL = `licence-sigl`, Cyber/Security/SEC = `ing-sec`, Software/GL/SOFT = `ing-soft`, IA/AI = `ing-ia`, tronc commun/TC (ING1-ING2) = `ing-tc`. Confirm with `catalog.mjs`.
 - When `catalog.mjs` says a year is "shared with track X", use track X's modules for that year.
+- The catalog is year-aware: a module can show "(taught 2023-2024 to 2024-2025)" or "NO LONGER TAUGHT, replaced by X". Match a Drive to the module that was taught in **the Drive's academic year**: old material belongs to the old module (its history stays on the site), recent material to its replacement. A course renamed between years is one module: attach to it.
 
 ### Modules
 
