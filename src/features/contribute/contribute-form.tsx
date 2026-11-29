@@ -73,7 +73,7 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
   const year = track?.y.find((y) => y.id === where.year);
   const semester = year?.s.find((s) => s.id === where.semester);
   const modules = [...(semester?.m ?? [])].sort((a, b) => Number(!!catalog.modules[a]?.st) - Number(!!catalog.modules[b]?.st));
-  const older = (m: { st?: string; uy?: string }) => (m.st ? ` (${m.uy ? t.until.replace("{year}", m.uy) : t.older})` : "");
+  const older = (m: { st?: string }) => (m.st ? ` (${t.older})` : "");
 
   const drive = normalizeDriveUrl(link);
   const errors = {

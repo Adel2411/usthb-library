@@ -14,12 +14,11 @@ if (!res.ok) {
 const catalog = await res.json();
 
 for (const t of catalog.tracks) {
-  if (t.st === "archived") continue;
   const own = t.y.filter((y) => !y.from).map((y) => y.id.toUpperCase());
   const span = own.length > 1 ? `${own[0]}-${own.at(-1)}` : (own[0] ?? "");
   const haystack = `${t.id} ${t.c} ${t.p} ${t.n.fr} ${t.n.en ?? ""} ${t.y.map((y) => y.id).join(" ")}`.toLowerCase();
   if (!filters.every((f) => haystack.includes(f))) continue;
-  console.log(`\nTRACK ${t.id}  (${span} ${t.c}, ${t.p}) ${t.n.fr}${t.n.en && t.n.en !== t.n.fr ? ` / ${t.n.en}` : ""}`);
+  console.log(`\nTRACK ${t.id}  (${span} ${t.c}, ${t.p}) ${t.n.fr}${t.n.en && t.n.en !== t.n.fr ? ` / ${t.n.en}` : ""}${t.st === "archived" ? "  [older curriculum]" : ""}`);
   for (const y of t.y) {
     if (y.from) {
       console.log(`  ${y.id}: shared with track ${y.from} (use its modules)`);
@@ -30,9 +29,8 @@ for (const t of catalog.tracks) {
       for (const id of s.m) {
         const m = catalog.modules[id];
         if (!m) continue;
-        const years = m.fy || m.uy ? ` (taught ${m.fy ?? "…"} to ${m.uy ?? "now"})` : "";
-        const retired = m.st === "archived" ? `  NO LONGER TAUGHT${m.rb ? `, replaced by ${m.rb}` : ""}` : "";
-        console.log(`    ${id}  [${m.c}] ${m.n.fr}${m.n.en && m.n.en !== m.n.fr ? ` / ${m.n.en}` : ""}${years}${retired}`);
+        const older = m.st === "archived" ? "  [older curriculum]" : "";
+        console.log(`    ${id}  [${m.c}] ${m.n.fr}${m.n.en && m.n.en !== m.n.fr ? ` / ${m.n.en}` : ""}${older}`);
       }
     }
   }

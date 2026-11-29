@@ -97,8 +97,8 @@ export function rowsToResources(rows: SheetRow[], faculty: FacultyContent, today
     let id = `${modulePrefix(track, faculty)}-${key}`;
     const taken = (candidate: string) => faculty.modules.has(candidate) || [...created.values()].some((c) => c.id === candidate && !(c.track === track.id && c.year === year.data && c.semester === semester.data));
     for (let n = 2; taken(id); n++) id = `${modulePrefix(track, faculty)}-${key}-${n}`;
-    const academicYear = clean(row.academic_year, 9);
-    const mod = created.get(id) ?? { id, code: parsed.code, name: { fr: parsed.name }, track: track.id, year: year.data, semester: semester.data, ...(/^20\d{2}-20\d{2}$/.test(academicYear) ? { from: academicYear } : {}), addedAt: parseSheetDate(row.approved_at, today) };
+    // A Drive's academic year says nothing about when a course started: no `from` here, maintainers set history.
+    const mod = created.get(id) ?? { id, code: parsed.code, name: { fr: parsed.name }, track: track.id, year: year.data, semester: semester.data, addedAt: parseSheetDate(row.approved_at, today) };
     created.set(id, mod);
     return mod;
   }

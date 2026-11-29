@@ -95,7 +95,7 @@ describe("rowsToResources", () => {
       "2026-11-28",
     );
     expect(rejected).toEqual([]);
-    expect(modules).toEqual([{ id: "soft-veille-technologique", code: "VT", name: { fr: "Veille technologique" }, track: "ing-soft", year: "ing3", semester: "s5", from: "2024-2025", addedAt: "2026-11-02" }]);
+    expect(modules).toEqual([{ id: "soft-veille-technologique", code: "VT", name: { fr: "Veille technologique" }, track: "ing-soft", year: "ing3", semester: "s5", addedAt: "2026-11-02" }]);
     expect(resources[0]?.target).toEqual({ kind: "module", moduleId: "soft-veille-technologique" });
   });
 

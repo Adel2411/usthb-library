@@ -44,7 +44,7 @@ describe("repository content", () => {
     const csv = buildModulesCsv(content).trim().split("\n");
     expect(csv[0]).toBe("module_id,code,name_fr,faculty,track_id,year,semester,label");
     expect(csv.length - 1).toBe(info?.modules.size);
-    expect(csv.find((l) => l.startsWith("acad-graphes,"))).toContain("[jusqu'en 2024-2025]");
+    expect(csv.find((l) => l.startsWith("acad-graphes,"))).toContain("[ancien programme]");
   });
 });
 

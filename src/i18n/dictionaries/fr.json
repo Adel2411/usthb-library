@@ -246,7 +246,6 @@
       "failed": "Envoi impossible. Vérifie ta connexion et réessaie.",
       "loading": "Chargement des modules…",
       "loadFailed": "Impossible de charger les modules. Recharge la page.",
-      "until": "jusqu'en {year}",
       "older": "ancien programme"
     },
     "catalogReport": "Un module ou une spécialité pose problème (manquant, mal nommé, plus enseigné) ?"

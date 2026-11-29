@@ -17,7 +17,14 @@ The input holds one or more Drive links plus optional free-text hints (academic 
 
 ## Golden rule: only certain entries
 
-The goal is **correct** entries, not many entries. Create an entry only when the folder or file names make the placement obvious: the program, year and semester, and what the course is. When in doubt, leave it out and list it under "Skipped" with the reason. Never guess from a vague name like "Cours", "Drive", "Divers" or "New folder".
+The goal is **correct** entries, not many entries. Place each Drive at the most precise level the folder and file names make obvious, and no further:
+
+1. **Module**: the program, year, semester and the course are all clear.
+2. **Semester**: the program, year and semester are clear but the course is not (a mixed folder, a vague name, two modules could fit). Send it as a collection for that track, year and semester. Moderators review every entry, so a semester-level entry is a safe, useful fallback.
+3. **Year or whole track**: only the year (or only the track) is clear.
+4. **Skip**: not even the track is clear. List it under "Skipped" with the reason.
+
+Never guess from a vague name like "Cours", "Drive", "Divers" or "New folder": move up a level instead.
 
 ## The catalog adapts to the Drives
 
@@ -71,11 +78,11 @@ USTHB Computer Science has three programs. Semesters are numbered per program:
 - "3rd year" is `l3` in Licence but `ing3` in the engineering program: the program must be clear from names or hints.
 - Common hint words: MIV or IV = `master-iv`, SII = `master-sii`, SSI = `master-ssi`, RSD = `master-rsd`, IL = `master-il`, HPC = `master-hpc`, BIOINFO = `master-bioinfo`, BIGDATA = `master-bigdata`, ACAD = `licence-acad`, ISIL = `licence-isil`, SIGL = `licence-sigl`, Cyber/Security/SEC = `ing-sec`, Software/GL/SOFT = `ing-soft`, IA/AI = `ing-ia`, tronc commun/TC (ING1-ING2) = `ing-tc`. Confirm with `catalog.mjs`.
 - When `catalog.mjs` says a year is "shared with track X", use track X's modules for that year.
-- The catalog is year-aware: a module can show "(taught 2023-2024 to 2024-2025)" or "NO LONGER TAUGHT, replaced by X". Match a Drive to the module that was taught in **the Drive's academic year**: old material belongs to the old module (its history stays on the site), recent material to its replacement. A course renamed between years is one module: attach to it.
+- Some modules are marked "[older curriculum]". They are valid targets like any other: match a Drive to the module its content belongs to, whatever its academic year. Never accept, reject or move a Drive because of the academic year alone.
 
 ### Modules
 
-Match a folder to a module when its name is the module's code, name or an obvious variant in French or English: "BDD" = bases de données, "Compile" = compilation, "RO" = recherche opérationnelle / operational research, "GL" = génie logiciel / software engineering, "SE" can be système d'exploitation or software engineering (decide from the track's module list), "Anum" = analyse numérique, "DM" = data mining when the semester has that module. The module must be in the **same track, year and semester** as the folder's location. If two modules could fit, skip the folder. If none fits but the folder is clearly a course, propose a new module.
+Match a folder to a module when its name is the module's code, name or an obvious variant in French or English: "BDD" = bases de données, "Compile" = compilation, "RO" = recherche opérationnelle / operational research, "GL" = génie logiciel / software engineering, "SE" can be système d'exploitation or software engineering (decide from the track's module list), "Anum" = analyse numérique, "DM" = data mining when the semester has that module. The module must be in the **same track, year and semester** as the folder's location. If two modules could fit, place the folder at semester level (collection). If none fits but the folder is clearly a course, propose a new module.
 
 ### New modules
 
@@ -169,7 +176,7 @@ Before submitting, show:
 
 1. **Ready to submit (N)**: a table with title, placement (module code and name, or "track year semester"), types, academic year. Mark proposed modules as **new module**.
 2. **Needs a new specialty**, if any: the specialty, years and module names seen, and the issue link.
-3. **Skipped (M)**: each link or folder with a short reason (ambiguous, private, personal data, not study material).
+3. **Skipped (M)**: each link or folder with a short reason (track unclear, private, personal data, not study material). Entries placed at semester or year level instead of module level say why in the table.
 4. One question: submit the N entries?
 
 After submitting: "Sent N entries. They appear on library.microclub.info after a moderator approves them." List any failures.

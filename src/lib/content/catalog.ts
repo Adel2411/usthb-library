@@ -85,7 +85,7 @@ export function buildModulesCsv(content: Content): string {
       // Older modules stay listed (marked): moderators may file material from earlier years under them.
       const slot = m.slots[0];
       const track = slot ? f.tracks.get(slot.trackId) : undefined;
-      const older = m.status === "archived" ? ` [${m.until ? `jusqu'en ${m.until}` : "ancien programme"}]` : "";
+      const older = m.status === "archived" ? " [ancien programme]" : "";
       const label = `${m.id}: ${m.code} · ${m.name.fr}${track ? ` (${slot?.yearId.toUpperCase()} ${track.code})` : ""}${older}`;
       rows.push([m.id, m.code, m.name.fr, facultyId, slot?.trackId ?? "", slot?.yearId ?? "", slot?.semesterId ?? "", label]);
     }
