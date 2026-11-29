@@ -82,10 +82,11 @@ export function buildModulesCsv(content: Content): string {
   const rows = [["module_id", "code", "name_fr", "faculty", "track_id", "year", "semester", "label"]];
   for (const [facultyId, f] of content.byFaculty)
     for (const m of f.modules.values()) {
-      if (m.status === "archived") continue;
+      // Older modules stay listed (marked): moderators may file material from earlier years under them.
       const slot = m.slots[0];
       const track = slot ? f.tracks.get(slot.trackId) : undefined;
-      const label = `${m.id}: ${m.code} · ${m.name.fr}${track ? ` (${slot?.yearId.toUpperCase()} ${track.code})` : ""}`;
+      const older = m.status === "archived" ? ` [${m.until ? `jusqu'en ${m.until}` : "ancien programme"}]` : "";
+      const label = `${m.id}: ${m.code} · ${m.name.fr}${track ? ` (${slot?.yearId.toUpperCase()} ${track.code})` : ""}${older}`;
       rows.push([m.id, m.code, m.name.fr, facultyId, slot?.trackId ?? "", slot?.yearId ?? "", slot?.semesterId ?? "", label]);
     }
   return `${rows.map((r) => r.map(csvCell).join(",")).join("\n")}\n`;

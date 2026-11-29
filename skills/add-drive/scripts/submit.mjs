@@ -42,7 +42,8 @@ if (!Array.isArray(entries)) throw new Error("entries.json must be a JSON array"
 const res = await fetch(`${SITE}/data/catalog.json`);
 if (!res.ok) throw new Error(`Could not load the catalog (HTTP ${res.status})`);
 const catalog = await res.json();
-const tracks = new Map(catalog.tracks.filter((t) => t.st !== "archived").map((t) => [t.id, t]));
+// Older tracks and modules are valid targets: material from earlier academic years belongs to them.
+const tracks = new Map(catalog.tracks.map((t) => [t.id, t]));
 const published = new Set(catalog.resources.map((r) => driveIdOf(r.u)).filter(Boolean));
 
 /** Track/year/semester slots where a module is taught. */
@@ -108,7 +109,7 @@ function check(e) {
     }
   } else if (scope === "module") {
     const mod = catalog.modules[moduleId];
-    if (!mod || mod.st === "archived") errors.push(`unknown module_id "${moduleId}"`);
+    if (!mod) errors.push(`unknown module_id "${moduleId}"`);
     else {
       const slots = slotsOf(moduleId);
       const slot = slots.find((s) => (!track || s.track === track) && (!year || s.year === year) && (!semester || s.semester === semester));

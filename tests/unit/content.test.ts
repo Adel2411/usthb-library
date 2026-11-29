@@ -43,8 +43,8 @@ describe("repository content", () => {
     expect(catalog.tracks.find((t) => t.id === "licence-acad")?.y[0]).toMatchObject({ id: "l1", from: "licence-l1" });
     const csv = buildModulesCsv(content).trim().split("\n");
     expect(csv[0]).toBe("module_id,code,name_fr,faculty,track_id,year,semester,label");
-    // Archived modules are left out: moderators only pick current ones.
-    expect(csv.length - 1).toBe([...(info?.modules.values() ?? [])].filter((m) => m.status === "active").length);
+    expect(csv.length - 1).toBe(info?.modules.size);
+    expect(csv.find((l) => l.startsWith("acad-graphes,"))).toContain("[jusqu'en 2024-2025]");
   });
 });
 

@@ -321,6 +321,6 @@ The curriculum changes between academic years (courses renamed, added, replaced;
 | `replacedBy` | module, track | id of what took over |
 | `formerNames` | module | `[{ name, code?, until }]`: earlier names, newest first |
 
-When `until` is before the running academic year (`currentAcademicYear()`, September to August), the content graph marks the module or track `archived`: pages list it under "Older curriculum", search shows it as such, and its resources stay reachable. Module, track and year pages show the range ("Taught 2023-2024 to 2024-2025"), the replacement and former names; former names stay searchable. Never delete a module or reuse its id: set `until` (and `replacedBy`).
+When `until` is before the running academic year (`currentAcademicYear()`, September to August), the content graph marks the module or track `archived`: pages list it under "Older curriculum", search shows it as such, and its resources stay reachable. Module, track and year pages show the range ("Taught 2023-2024 to 2024-2025"), the replacement and former names; former names stay searchable. Never delete a module or reuse its id: set `until` (and `replacedBy`). Older modules and tracks stay selectable in the contribution form, the moderators' `modules.csv` and the `add-drive` skill (marked with their last year), because material from earlier years still belongs to them.
 
 The main source for these fields is the FINFO timetables, see [02](02-academic-taxonomy.md) §0.

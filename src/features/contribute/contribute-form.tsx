@@ -29,7 +29,7 @@ function initialLocation(catalog: Catalog, params: URLSearchParams): Location {
   if (moduleId)
     for (const t of catalog.tracks)
       for (const y of t.y)
-        for (const s of y.s) if (s.m.includes(moduleId) && !t.st) return { scope: "module", track: t.id, year: y.id, semester: s.id, module: moduleId };
+        for (const s of y.s) if (s.m.includes(moduleId)) return { scope: "module", track: t.id, year: y.id, semester: s.id, module: moduleId };
   const track = catalog.tracks.find((t) => t.id === params.get("track"));
   if (track) {
     const year = track.y.find((y) => y.id === params.get("year"))?.id ?? "";
@@ -67,11 +67,13 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
-  const tracks = catalog.tracks.filter((tr) => !tr.st);
+  // Older tracks and modules stay selectable: material from earlier years is still useful.
+  const tracks = [...catalog.tracks].sort((a, b) => Number(!!a.st) - Number(!!b.st));
   const track = tracks.find((tr) => tr.id === where.track);
   const year = track?.y.find((y) => y.id === where.year);
   const semester = year?.s.find((s) => s.id === where.semester);
-  const modules = (semester?.m ?? []).filter((id) => !catalog.modules[id]?.st);
+  const modules = [...(semester?.m ?? [])].sort((a, b) => Number(!!catalog.modules[a]?.st) - Number(!!catalog.modules[b]?.st));
+  const older = (m: { st?: string; uy?: string }) => (m.st ? ` (${m.uy ? t.until.replace("{year}", m.uy) : t.older})` : "");
 
   const drive = normalizeDriveUrl(link);
   const errors = {
@@ -167,7 +169,7 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
         <Field id="c-track" label={t.track} error={show(errors.track)}>
           <Select id="c-track" value={where.track} onChange={(e) => move({ track: e.target.value, year: "", semester: "", module: "" })} aria-invalid={!!show(errors.track)}>
             <option value="">{t.choose}</option>
-            {tracks.map((tr) => <option key={tr.id} value={tr.id}>{`${tr.c} · ${pick(tr.n, locale)}`}</option>)}
+            {tracks.map((tr) => <option key={tr.id} value={tr.id}>{`${tr.c} · ${pick(tr.n, locale)}${tr.st ? ` (${t.older})` : ""}`}</option>)}
           </Select>
         </Field>
         <Field id="c-year" label={t.year} error={show(errors.year)}>
@@ -190,7 +192,7 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
             <option value="">{t.choose}</option>
             {modules.map((id) => {
               const m = catalog.modules[id];
-              return m && <option key={id} value={id}>{`${m.c} · ${pick(m.n, locale)}`}</option>;
+              return m && <option key={id} value={id}>{`${m.c} · ${pick(m.n, locale)}${older(m)}`}</option>;
             })}
             <option value={OTHER}>{t.otherModule}</option>
           </Select>
