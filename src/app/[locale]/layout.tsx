@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
 import { site } from "@/config/site";
-import { themeScript } from "@/features/theme/theme-script";
+import { myTrackScript, themeScript } from "@/features/theme/theme-script";
 import { isLocale, localeMeta, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { I18nProvider } from "@/i18n/i18n-provider";
@@ -47,6 +47,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <head>
         {contentSecurityPolicy && <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />}
         <InlineScript html={themeScript} />
+        <InlineScript html={myTrackScript} />
       </head>
       <body>
         <I18nProvider locale={locale} messages={{ nav, settings, resource, catalog, search, myTrack, favorites, recents, programs, notice, semester, collection, pwa, empty, error }}>

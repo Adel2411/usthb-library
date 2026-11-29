@@ -164,7 +164,8 @@
     "loading": "Chargement…",
     "error": "Impossible de charger le catalogue.",
     "settingTitle": "Mon parcours",
-    "saved": "Enregistré. L'accueil s'ouvre maintenant sur tes modules."
+    "saved": "Enregistré. L'accueil s'ouvre maintenant sur tes modules.",
+    "remove": "Retirer mon parcours"
   },
   "favorites": {
     "title": "Favoris",

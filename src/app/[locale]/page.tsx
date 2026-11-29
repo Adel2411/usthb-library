@@ -25,10 +25,14 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const t = await getDictionary(locale);
   return (
     <>
-      <Hero title={<>{t.home.title}<br />{t.home.titleLine2}</>} subtitle={t.home.subtitle}>
-        <HeroSearch />
-        <YearShortcuts locale={locale} facultyId={FACULTY} label={t.home.yearsLabel} />
-      </Hero>
+      {/* Hidden once a track is saved: the student's modules come first (search stays in the header, ⌘K). */}
+      <div className="home-hero">
+        <Hero title={<>{t.home.title}<br />{t.home.titleLine2}</>} subtitle={t.home.subtitle}>
+          <HeroSearch />
+          <YearShortcuts locale={locale} facultyId={FACULTY} label={t.home.yearsLabel} />
+        </Hero>
+      </div>
+      <h1 className="home-title-alt sr-only">{`${t.home.title} ${t.home.titleLine2}`}</h1>
       <MyTrackHome />
       <HomeRecents />
       <HomeFavorites />

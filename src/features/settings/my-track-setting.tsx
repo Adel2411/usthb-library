@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { useCatalog } from "@/features/catalog/use-catalog";
 import { myTrack } from "@/features/personal/stores";
 import { TrackPicker } from "@/features/personal/track-picker";
@@ -27,6 +28,11 @@ export function MyTrackSetting() {
         <p aria-busy="true" className="min-h-28 text-sm text-fg-subtle">{t.loading}</p>
       ) : (
         <TrackPicker key={saved?.track ?? "none"} catalog={catalog} initial={saved} onDone={() => setDone(true)} />
+      )}
+      {saved && (
+        <div>
+          <Button size="sm" variant="ghost" onClick={() => myTrack.write(null)}>{t.remove}</Button>
+        </div>
       )}
       <p role="status" className="text-sm text-success">{done ? t.saved : ""}</p>
     </section>

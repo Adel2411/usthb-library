@@ -147,6 +147,12 @@
   --breakpoint-lg: 75rem; /* 1200px desktop */
 }
 
+/* Home: with a saved track, the student's modules replace the search hero (keep one h1 for screen readers). */
+[data-my-track] .home-hero,
+:root:not([data-my-track]) .home-title-alt {
+  display: none;
+}
+
 @layer base {
   html {
     /* Fluid scale: 15px on phones, about 17px at 1280px, 20px from 2560px. Everything sized in rem grows with it. */

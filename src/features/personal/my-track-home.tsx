@@ -2,9 +2,9 @@
 
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ModuleTile } from "@/components/catalog/module-tile";
-import { ButtonLink } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { routes } from "@/features/catalog/routes";
 import { useCatalog } from "@/features/catalog/use-catalog";
 import { format, pick, plural } from "@/i18n/format";
@@ -20,6 +20,11 @@ export function MyTrackHome() {
   const saved = useStoredValue(myTrack);
   const { catalog, failed } = useCatalog(saved !== null);
   const [semesterChoice, setSemesterChoice] = useState<string | null>(null);
+
+  // Keep <html data-my-track> in step when the track is set or cleared during the visit (see myTrackScript).
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-my-track", saved !== null);
+  }, [saved]);
 
   const card = "flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 shadow-inset";
   if (!saved) return null;
@@ -64,6 +69,7 @@ export function MyTrackHome() {
             </ToggleGroup>
           )}
           <ButtonLink size="sm" variant="ghost" href={`/${locale}/settings/`}>{t.change}</ButtonLink>
+          <Button size="sm" variant="ghost" onClick={() => myTrack.write(null)}>{t.remove}</Button>
         </div>
       </div>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">

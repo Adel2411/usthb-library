@@ -164,7 +164,8 @@
     "loading": "Loading…",
     "error": "Couldn't load the catalog.",
     "settingTitle": "My track",
-    "saved": "Saved. Home now opens on your modules."
+    "saved": "Saved. Home now opens on your modules.",
+    "remove": "Remove my track"
   },
   "favorites": {
     "title": "Favorites",
