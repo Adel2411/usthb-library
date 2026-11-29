@@ -76,9 +76,9 @@ Both forms: do not collect emails, no sign-in, response editing off.
 
 ## 4. The Sheet
 
-One spreadsheet linked to both forms. Tab `Responses` (Form A, columns A to N: `Timestamp` then the 13 questions) and tab `Reports` (Form B).
+One spreadsheet linked to both forms. Tab `Resources` (Form A, columns A to N: `Timestamp` then the 13 questions) and tab `Reports` (Form B).
 
-Moderator columns added to the right of `Responses`:
+Moderator columns added to the right of `Resources`:
 
 | Col | Header | Use |
 |---|---|---|
@@ -94,7 +94,7 @@ Tab `Modules`, A1: `=IMPORTDATA("https://library.microclub.info/data/modules.csv
 ### Tab `Published` (the only public tab)
 
 ```
-=QUERY(Responses!A:T, "select O, B, C, Q, D, R, E, F, G, H, P, I, J, K, M, S where O = 'approved' or O = 'reported'", 1)
+=QUERY(Resources!A:T, "select O, B, C, Q, D, R, E, F, G, H, P, I, J, K, M, S where O = 'approved' or O = 'reported' format S 'yyyy-mm-dd'", 1)
 ```
 
 Headers come from the question titles. `module_name`, `notes`, `mod_notes` and timestamps never leave the Sheet. Publish this tab as CSV (File, Share, Publish to web) and store the link in the repository variable `RESOURCES_CSV_URL`.
