@@ -124,7 +124,12 @@
     "trackDescription": "Modules et ressources de {name} à l'USTHB : cours, TD, TP et examens.",
     "facultyDescription": "Toutes les ressources de la {name} de l'USTHB, par cycle, spécialité et année.",
     "communityNote": "Liens partagés par les étudiants. Signale tout lien mort.",
-    "resources": "Ressources"
+    "resources": "Ressources",
+    "taughtSince": "Enseigné depuis {from}",
+    "taughtUntil": "Dernière année : {until}",
+    "taughtBetween": "Enseigné de {from} à {until}",
+    "replacedBy": "Remplacé par",
+    "formerly": "Anciennement {name}, jusqu'en {until}"
   },
   "search": {
     "label": "Rechercher un module, un parcours ou une ressource",
@@ -241,11 +246,12 @@
       "failed": "Envoi impossible. Vérifie ta connexion et réessaie.",
       "loading": "Chargement des modules…",
       "loadFailed": "Impossible de charger les modules. Recharge la page."
-    }
+    },
+    "catalogReport": "Un module ou une spécialité pose problème (manquant, mal nommé, plus enseigné) ?"
   },
   "report": {
     "title": "Signaler un problème",
-    "intro": "Dis-nous ce qui ne va pas avec ce lien. Un modérateur le corrige.",
+    "intro": "Dis-nous ce qui ne va pas : un lien, un module ou une spécialité. Un modérateur corrige.",
     "resource": "Ressource",
     "problem": "Problème",
     "problems": {
@@ -263,7 +269,29 @@
     "back": "Retour",
     "failed": "Envoi impossible. Vérifie ta connexion et réessaie.",
     "missing": "Ouvre le menu ⋯ d'une ressource, puis « Signaler un problème ».",
-    "home": "Aller à l'accueil"
+    "home": "Aller à l'accueil",
+    "catalogTitle": "Signaler une info fausse ou manquante",
+    "catalogIntro": "Un module ou une spécialité manque, porte un mauvais nom ou n'est plus enseigné ? Dis-nous ce qui est juste, et pour quelle année universitaire.",
+    "subject": "Concerne",
+    "subjectCatalog": "Le catalogue en général",
+    "catalogProblems": {
+      "missing-module": "Un module manque",
+      "wrong-name": "Mauvais nom ou code",
+      "wrong-semester": "Mauvaise année ou semestre",
+      "not-taught": "N'est plus enseigné, ou n'a jamais existé",
+      "outdated": "Renommé ou remplacé",
+      "missing-track": "Une spécialité manque",
+      "other": "Autre"
+    },
+    "academicYear": "Année universitaire concernée",
+    "notSure": "Je ne sais pas",
+    "whatIsTrue": "Qu'est-ce qui est juste ?",
+    "whatIsTrueHint": "Nom officiel, code, année et semestre. Copie-les depuis ton emploi du temps si tu peux.",
+    "whatIsTrueError": "Dis-nous ce qui est juste.",
+    "whatIsTruePlaceholder": "En 2025-2026, ING3 SOFT S5 a « Techniques d'optimisation », pas « Algorithmique et optimisation ».",
+    "loading": "Chargement du catalogue…",
+    "fixLink": "Faux ou dépassé ? Signale-le",
+    "missingLink": "Module manquant ou faux ? Dis-le nous"
   },
   "about": {
     "title": "À propos",

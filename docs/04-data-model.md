@@ -309,3 +309,18 @@ getStaticParams.* (one helper per dynamic route)
 ## Contributed modules
 
 Courses missing from the official programme are created from approved contributions (see [05](05-contribution-pipeline.md) §4). They live in the generated file `content/resources/<faculty>.modules.json` (`ContributedFile` in `schemas.ts`): `{ id, code, name, track, year, semester, addedAt }`. The loader adds each one to its track, year and semester, creating the year or semester when the track does not define it yet. The file is append-only so module ids stay permanent. A track YAML that defines the same id wins, which is how maintainers curate a contributed module (better name, English translation).
+
+## Academic years and history
+
+The curriculum changes between academic years (courses renamed, added, replaced; specialties opened or closed). History is kept, never overwritten. Modules, tracks and track years accept:
+
+| Field | On | Meaning |
+|---|---|---|
+| `from` | module, track, track year | first academic year taught, e.g. `"2025-2026"` |
+| `until` | module, track, track year | last academic year taught |
+| `replacedBy` | module, track | id of what took over |
+| `formerNames` | module | `[{ name, code?, until }]`: earlier names, newest first |
+
+When `until` is before the running academic year (`currentAcademicYear()`, September to August), the content graph marks the module or track `archived`: pages list it under "Older curriculum", search shows it as such, and its resources stay reachable. Module, track and year pages show the range ("Taught 2023-2024 to 2024-2025"), the replacement and former names; former names stay searchable. Never delete a module or reuse its id: set `until` (and `replacedBy`).
+
+The main source for these fields is the FINFO timetables, see [02](02-academic-taxonomy.md) §0.

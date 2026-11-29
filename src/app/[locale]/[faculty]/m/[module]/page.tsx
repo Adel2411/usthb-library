@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { ButtonLink } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Collections } from "@/features/catalog/collections";
-import { trackLabel, trackYearLabel } from "@/features/catalog/labels";
+import { taughtLabel, trackLabel, trackYearLabel } from "@/features/catalog/labels";
 import { pageMetadata } from "@/features/catalog/metadata";
 import { ResourceList } from "@/features/catalog/resource-list";
 import { FavoriteButton } from "@/features/personal/favorite-button";
@@ -50,6 +50,8 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
   const t = await getDictionary(locale);
   const name = pick(mod.name, locale);
   const slots = slotLabels(faculty, moduleId);
+  const taught = taughtLabel(t.catalog, mod);
+  const replacement = mod.replacedBy ? getModule(faculty, mod.replacedBy) : undefined;
   const primary = slots[0];
   const resources = getModuleResources(faculty, moduleId);
   const contribute = moduleContribute(locale, mod);
@@ -98,6 +100,17 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
           )}
           {mod.confidence !== "confirmed" && <Notice kind="unconfirmed">{t.notice.unconfirmed}</Notice>}
           {mod.status === "archived" && <Notice kind="archived">{t.notice.archived}</Notice>}
+          {taught && <span>{taught}</span>}
+          {replacement && (
+            <span>
+              {t.catalog.replacedBy}{" "}
+              <Link href={routes.module(locale, faculty, replacement.id)} className="text-accent-text hover:underline">{`${replacement.code} · ${pick(replacement.name, locale)}`}</Link>
+            </span>
+          )}
+          {mod.formerNames.map((f) => (
+            <span key={f.until}>{format(t.catalog.formerly, { name: `${f.code ? `${f.code} · ` : ""}${pick(f.name, locale)}`, until: f.until })}</span>
+          ))}
+          <Link href={routes.report(locale, { module: mod.id })} className="text-accent-text underline underline-offset-4 hover:no-underline">{t.report.fixLink}</Link>
         </p>
       </PageHeader>
 

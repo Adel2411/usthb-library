@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { YearCard } from "@/components/catalog/year-card";
 import { PageHeader } from "@/components/layout/page-header";
 import { Notice } from "@/components/ui/notice";
 import { Collections } from "@/features/catalog/collections";
-import { trackLabel, yearLabel } from "@/features/catalog/labels";
+import { taughtLabel, trackLabel, yearLabel } from "@/features/catalog/labels";
 import { pageMetadata } from "@/features/catalog/metadata";
 import { routes } from "@/features/catalog/routes";
 import { format, pick, plural } from "@/i18n/format";
@@ -31,6 +32,8 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/[facult
   const t = await getDictionary(locale);
   const facultyName = pick(getFaculty(faculty).name, locale);
   const department = getFaculty(faculty).departments.find((d) => d.id === track.department);
+  const taught = taughtLabel(t.catalog, track);
+  const replacement = track.replacedBy ? getTrack(faculty, track.replacedBy) : undefined;
 
   return (
     <>
@@ -44,6 +47,14 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/[facult
           {department && <span>{pick(department.name, locale)}</span>}
           {track.mode === "distance" && <span>{t.catalog.distance}</span>}
           {track.status === "archived" && <Notice kind="archived">{t.notice.archived}</Notice>}
+          {taught && <span>{taught}</span>}
+          {replacement && (
+            <span>
+              {t.catalog.replacedBy}{" "}
+              <Link href={routes.track(locale, faculty, replacement.id)} className="text-accent-text hover:underline">{`${trackLabel(replacement)} · ${pick(replacement.name, locale)}`}</Link>
+            </span>
+          )}
+          <Link href={routes.report(locale, { track: track.id })} className="text-accent-text underline underline-offset-4 hover:no-underline">{t.report.fixLink}</Link>
         </p>
       </PageHeader>
 

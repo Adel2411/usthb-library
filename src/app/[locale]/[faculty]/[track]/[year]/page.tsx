@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Collections } from "@/features/catalog/collections";
 import { FromTrackNote } from "@/features/catalog/from-track-note";
-import { trackLabel, trackYearLabel } from "@/features/catalog/labels";
+import { taughtLabel, trackLabel, trackYearLabel } from "@/features/catalog/labels";
 import { pageMetadata } from "@/features/catalog/metadata";
 import { ModuleGrid } from "@/features/catalog/module-grid";
 import { routes } from "@/features/catalog/routes";
@@ -40,6 +41,7 @@ export default async function TrackYearPage({ params }: PageProps<"/[locale]/[fa
   const t = await getDictionary(locale);
   const { track } = view;
   const label = trackYearLabel(track, view.year.id);
+  const taught = taughtLabel(t.catalog, view.year);
 
   // Tracks that inherit this year (e.g. ACAD and ISIL share L1): targets for the "back to" link.
   const inheritors = getTracks(faculty)
@@ -62,6 +64,10 @@ export default async function TrackYearPage({ params }: PageProps<"/[locale]/[fa
           { label: view.year.id.toUpperCase() },
         ]}
       >
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-subtle">
+          {taught && <span>{taught}</span>}
+          <Link href={routes.report(locale, { track: track.id, year: view.year.id })} className="text-accent-text underline underline-offset-4 hover:no-underline">{t.report.missingLink}</Link>
+        </p>
         <div><SetMyTrackButton faculty={faculty} track={track.id} year={view.year.id} /></div>
         {inheritors.length > 0 && (
           <Suspense>

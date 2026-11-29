@@ -124,7 +124,12 @@
     "trackDescription": "Modules and resources for {name} at USTHB: lectures, tutorials, labs and exams.",
     "facultyDescription": "All resources of the USTHB {name}, by program, specialty and year.",
     "communityNote": "Links shared by students. Report any dead link.",
-    "resources": "Resources"
+    "resources": "Resources",
+    "taughtSince": "Taught since {from}",
+    "taughtUntil": "Last taught in {until}",
+    "taughtBetween": "Taught {from} to {until}",
+    "replacedBy": "Replaced by",
+    "formerly": "Formerly {name}, until {until}"
   },
   "search": {
     "label": "Search a module, track or resource",
@@ -241,11 +246,12 @@
       "failed": "Couldn't send. Check your connection and try again.",
       "loading": "Loading modules…",
       "loadFailed": "Couldn't load the modules. Reload the page."
-    }
+    },
+    "catalogReport": "Something wrong with a module or a specialty (missing, misnamed, no longer taught)?"
   },
   "report": {
     "title": "Report a problem",
-    "intro": "Tell us what's wrong with this link. A moderator fixes it.",
+    "intro": "Tell us what's wrong: a link, a module or a specialty. A moderator fixes it.",
     "resource": "Resource",
     "problem": "Problem",
     "problems": {
@@ -263,7 +269,29 @@
     "back": "Back",
     "failed": "Couldn't send. Check your connection and try again.",
     "missing": "Open a resource's ⋯ menu, then “Report a problem”.",
-    "home": "Go to home"
+    "home": "Go to home",
+    "catalogTitle": "Report wrong or missing information",
+    "catalogIntro": "A module or specialty missing, misnamed, or no longer taught? Tell us what is true, and for which academic year.",
+    "subject": "About",
+    "subjectCatalog": "The catalog in general",
+    "catalogProblems": {
+      "missing-module": "A module is missing",
+      "wrong-name": "Wrong name or code",
+      "wrong-semester": "Wrong year or semester",
+      "not-taught": "Not taught anymore, or never existed",
+      "outdated": "Renamed or replaced",
+      "missing-track": "A specialty is missing",
+      "other": "Other"
+    },
+    "academicYear": "Academic year concerned",
+    "notSure": "Not sure",
+    "whatIsTrue": "What is correct?",
+    "whatIsTrueHint": "Official name, code, year and semester. Copy it from your timetable if you can.",
+    "whatIsTrueError": "Tell us what is correct.",
+    "whatIsTruePlaceholder": "In 2025-2026, ING3 SOFT S5 has \"Techniques d'optimisation\", not \"Algorithmique et optimisation\".",
+    "loading": "Loading the catalog…",
+    "fixLink": "Wrong or outdated? Report it",
+    "missingLink": "Module missing or wrong? Tell us"
   },
   "about": {
     "title": "About",

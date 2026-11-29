@@ -49,7 +49,8 @@ export function buildSearchDocs(content: Content, locale: Locale): SearchDoc[] {
         code: m.code,
         codeCompact: compact(m.code),
         name: pick(m.name, locale),
-        alt: [pick(m.name, other), ...m.aliases].join(" "),
+        // Former names and codes stay searchable: students keep using them for years.
+        alt: [pick(m.name, other), ...m.aliases, ...m.formerNames.flatMap((f) => [f.name.fr, f.name.en ?? "", f.code ?? ""])].join(" "),
         context: primary ? `${trackYearLabel(primary.track, primary.yearId)} · ${primary.semesterId.toUpperCase()}` : "",
         href: routes.module(locale, facultyId, m.id),
         trackIds: [...trackIds].join(" "),

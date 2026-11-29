@@ -16,7 +16,8 @@ export type Catalog = {
     st?: "archived";
     y: { id: YearId; from?: string; s: { id: SemesterId; m: string[] }[] }[];
   }[];
-  modules: Record<string, { f: string; c: string; n: LocalizedText; cf?: "inferred" | "unknown"; st?: "archived" }>;
+  /** `fy`/`uy`: first and last academic year taught; `rb`: replaced by. */
+  modules: Record<string, { f: string; c: string; n: LocalizedText; cf?: "inferred" | "unknown"; st?: "archived"; fy?: string; uy?: string; rb?: string }>;
   resources: {
     id: string;
     t: string;
@@ -51,6 +52,9 @@ export function buildCatalog(content: Content, builtAt = new Date().toISOString(
         c: m.code,
         n: m.name,
         ...(m.confidence !== "confirmed" ? { cf: m.confidence } : {}),
+        ...(m.from ? { fy: m.from } : {}),
+        ...(m.until ? { uy: m.until } : {}),
+        ...(m.replacedBy ? { rb: m.replacedBy } : {}),
         ...(m.status === "archived" ? { st: "archived" as const } : {}),
       };
     }

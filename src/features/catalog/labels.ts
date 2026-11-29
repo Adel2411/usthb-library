@@ -14,3 +14,12 @@ export function trackLabel(track: ResolvedTrack): string {
   const span = own.length > 1 ? `${own[0]}–${own[own.length - 1]}` : (own[0] ?? "");
   return span ? `${span} ${track.code}` : track.code;
 }
+
+/** "Taught 2023-2024 to 2024-2025", "Taught since 2025-2026", "Last taught in 2024-2025", or null. */
+export function taughtLabel(t: { taughtSince: string; taughtUntil: string; taughtBetween: string }, years: { from?: string; until?: string }): string | null {
+  const fill = (msg: string) => msg.replace("{from}", years.from ?? "").replace("{until}", years.until ?? "");
+  if (years.from && years.until) return fill(t.taughtBetween);
+  if (years.from) return fill(t.taughtSince);
+  if (years.until) return fill(t.taughtUntil);
+  return null;
+}

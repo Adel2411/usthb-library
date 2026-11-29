@@ -44,6 +44,32 @@ export const programYears = {
   ingenieur: ["ing1", "ing2", "ing3", "ing4", "ing5"],
 } as const satisfies Record<Program, readonly YearId[]>;
 
+// ---------- Academic years ----------
+
+export const AcademicYear = z
+  .string()
+  .regex(/^20\d{2}-20\d{2}$/)
+  .refine((v) => Number(v.slice(5)) === Number(v.slice(0, 4)) + 1, "second year must follow the first");
+export type AcademicYear = z.infer<typeof AcademicYear>;
+
+/** The academic year running at `date`: "2026-2027" from September 2026 to August 2027. */
+export function currentAcademicYear(date = new Date()): AcademicYear {
+  const start = date.getMonth() >= 8 ? date.getFullYear() : date.getFullYear() - 1;
+  return `${start}-${start + 1}`;
+}
+
+/**
+ * When something was taught, both ends included: `from` is the first academic year, `until` the last.
+ * History is kept, never overwritten: a module or track that stops gets `until` (and `replacedBy` when
+ * another one takes over); a renamed module keeps its old names in `formerNames`.
+ */
+const taughtYears = {
+  from: AcademicYear.optional(),
+  until: AcademicYear.optional(),
+};
+const yearsInOrder = (v: { from?: string; until?: string }) => !v.from || !v.until || v.from <= v.until;
+const yearsMessage = { message: "`from` must not be after `until`", path: ["until"] };
+
 // ---------- Taxonomy ----------
 
 export const FacultyEntry = z.object({
@@ -80,7 +106,12 @@ export const ModuleDef = z.object({
   coefficient: z.number().int().positive().optional(),
   confidence: Confidence.default("confirmed"),
   status: Status.default("active"),
-});
+  ...taughtYears,
+  /** Module that took over when this one stopped (same track and semester, usually). */
+  replacedBy: Id.optional(),
+  /** Earlier names, newest first: the module was called `name` until the academic year `until`. */
+  formerNames: z.array(z.object({ name: LocalizedText, code: z.string().trim().min(1).optional(), until: AcademicYear })).default([]),
+}).refine(yearsInOrder, yearsMessage);
 export type ModuleDef = z.infer<typeof ModuleDef>;
 
 export const ModuleRef = z.object({ ref: Id });
@@ -96,14 +127,22 @@ export const Track = z
     status: Status.default("active"),
     mode: z.enum(["presential", "distance"]).default("presential"),
     inherits: z.array(z.object({ year: YearId, from: Id })).default([]),
+    ...taughtYears,
+    replacedBy: Id.optional(),
     years: z.array(
       z.object({
         id: YearId,
+        /** First and last academic year this year of the track ran (e.g. L2 SIGL opened in 2025-2026). */
+        ...taughtYears,
         semesters: z.array(z.object({ id: SemesterId, modules: z.array(ModuleEntry) })),
       }),
     ),
   })
   .superRefine((track, ctx) => {
+    if (!yearsInOrder(track)) ctx.addIssue({ code: "custom", path: ["until"], message: yearsMessage.message });
+    track.years.forEach((y, i) => {
+      if (!yearsInOrder(y)) ctx.addIssue({ code: "custom", path: ["years", i, "until"], message: yearsMessage.message });
+    });
     const allowed: readonly YearId[] = programYears[track.program];
     const seen = new Set<string>();
     const check = (year: YearId, path: (string | number)[]) => {
@@ -138,10 +177,6 @@ export const ResourceTarget = z.discriminatedUnion("kind", [
 ]);
 export type ResourceTarget = z.infer<typeof ResourceTarget>;
 
-export const AcademicYear = z
-  .string()
-  .regex(/^20\d{2}-20\d{2}$/)
-  .refine((v) => Number(v.slice(5)) === Number(v.slice(0, 4)) + 1, "second year must follow the first");
 
 export const Resource = z.object({
   id: z.string().regex(/^res_[a-z0-9]{10}$/),
@@ -173,6 +208,8 @@ export const ContributedModule = z.object({
   track: Id,
   year: YearId,
   semester: SemesterId,
+  /** Academic year of the first approved resource, when the contributor gave one. */
+  from: AcademicYear.optional(),
   addedAt: z.iso.date(),
 });
 export type ContributedModule = z.infer<typeof ContributedModule>;

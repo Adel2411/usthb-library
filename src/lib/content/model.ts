@@ -1,13 +1,13 @@
 // Builds the resolved, cross-checked content graph from parsed files. Pure (no I/O).
 // Integrity rules: docs/04-data-model.md §3.4.
 import type { ContributedModule, Faculty, FacultyRegistry, ModuleDef, Resource, SemesterId, Track, YearId } from "./schemas.ts";
-import { programYears, yearSemesters } from "./schemas.ts";
+import { currentAcademicYear, programYears, yearSemesters, type AcademicYear } from "./schemas.ts";
 import type { z } from "zod";
 
 export type Slot = { trackId: string; yearId: YearId; semesterId: SemesterId };
 export type Module = ModuleDef & { slots: Slot[] };
 export type ResolvedSemester = { id: SemesterId; moduleIds: string[] };
-export type ResolvedYear = { id: YearId; inheritedFrom?: string; semesters: ResolvedSemester[] };
+export type ResolvedYear = { id: YearId; inheritedFrom?: string; from?: AcademicYear; until?: AcademicYear; semesters: ResolvedSemester[] };
 export type ResolvedTrack = Omit<Track, "years" | "inherits"> & { years: ResolvedYear[] };
 
 export type FacultyContent = {
@@ -77,13 +77,18 @@ function withContributed(rawTracks: Track[], contributed: ContributedModule[], a
       const order = yearSemesters[c.year] as readonly string[];
       year.semesters.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
     }
-    semester.modules.push({ id: c.id, code: c.code, name: c.name, aliases: [], confidence: "confirmed", status: "active" });
+    semester.modules.push({ id: c.id, code: c.code, name: c.name, aliases: [], confidence: "confirmed", status: "active", formerNames: [], ...(c.from ? { from: c.from } : {}) });
     defined.add(c.id);
   }
   return tracks;
 }
 
-export function buildFacultyContent(faculty: Faculty, yamlTracks: Track[], resources: Resource[], contributed: ContributedModule[] = []): { content: FacultyContent; issues: string[] } {
+/**
+ * Builds one faculty's content graph. `now` is the running academic year: modules and tracks whose last
+ * academic year (`until`) is before it are treated as archived, so every page and the search show them as
+ * older curriculum while keeping their history and resources.
+ */
+export function buildFacultyContent(faculty: Faculty, yamlTracks: Track[], resources: Resource[], contributed: ContributedModule[] = [], now: AcademicYear = currentAcademicYear()): { content: FacultyContent; issues: string[] } {
   const issues: string[] = [];
   const at = (where: string, msg: string) => issues.push(`[${faculty.id}] ${where}: ${msg}`);
   const rawTracks = withContributed(yamlTracks, contributed, at);
@@ -113,7 +118,7 @@ export function buildFacultyContent(faculty: Faculty, yamlTracks: Track[], resou
         for (const entry of s.modules) {
           if ("ref" in entry) continue;
           if (modules.has(entry.id)) at(`track ${t.id}`, `duplicate module id "${entry.id}"`);
-          else modules.set(entry.id, { ...entry, slots: [] });
+          else modules.set(entry.id, { ...entry, ...(entry.until && entry.until < now ? { status: "archived" as const } : {}), slots: [] });
         }
 
   // 3. Refs resolve; record slots.
@@ -136,7 +141,7 @@ export function buildFacultyContent(faculty: Faculty, yamlTracks: Track[], resou
       const ownYear = own.get(yearId);
       const inh = t.inherits.find((i) => i.year === yearId);
       if (ownYear) {
-        years.push({ id: yearId, semesters: ownYear.semesters.map((s) => ({ id: s.id, moduleIds: s.modules.map((e) => ("ref" in e ? e.ref : e.id)) })) });
+        years.push({ id: yearId, ...(ownYear.from ? { from: ownYear.from } : {}), ...(ownYear.until ? { until: ownYear.until } : {}), semesters: ownYear.semesters.map((s) => ({ id: s.id, moduleIds: s.modules.map((e) => ("ref" in e ? e.ref : e.id)) })) });
       } else if (inh) {
         const src = rawById.get(inh.from);
         const srcYear = src?.years.find((y) => y.id === yearId);
@@ -147,8 +152,13 @@ export function buildFacultyContent(faculty: Faculty, yamlTracks: Track[], resou
         else years.push({ id: yearId, inheritedFrom: src.id, semesters: srcYear.semesters.map((s) => ({ id: s.id, moduleIds: s.modules.map((e) => ("ref" in e ? e.ref : e.id)) })) });
       }
     }
-    tracks.set(t.id, { id: t.id, program: t.program, code: t.code, name: t.name, department: t.department, status: t.status, mode: t.mode, years });
+    const retired = t.until !== undefined && t.until < now;
+    tracks.set(t.id, { id: t.id, program: t.program, code: t.code, name: t.name, department: t.department, status: retired ? "archived" : t.status, mode: t.mode, ...(t.from ? { from: t.from } : {}), ...(t.until ? { until: t.until } : {}), ...(t.replacedBy ? { replacedBy: t.replacedBy } : {}), years });
   }
+
+  // 4b. Replacements point to something that exists.
+  for (const m of modules.values()) if (m.replacedBy && !modules.has(m.replacedBy)) at(`module ${m.id}`, `replacedBy unknown module "${m.replacedBy}"`);
+  for (const t of tracks.values()) if (t.replacedBy && !tracks.has(t.replacedBy)) at(`track ${t.id}`, `replacedBy unknown track "${t.replacedBy}"`);
 
   // 5. Resources: unique ids, faculty matches, targets exist.
   const seen = new Set<string>();
