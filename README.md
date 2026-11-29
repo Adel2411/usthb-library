@@ -1,32 +1,46 @@
-# USTHB Library
+<p align="center">
+  <a href="https://library.microclub.info"><img src="docs/assets/banner.png" alt="USTHB Library: find your courses, ace your exams" width="100%"></a>
+</p>
 
-Free, installable, offline-capable catalog of study resources (lectures, tutorials, labs, past exams) for USTHB students, starting with the Faculty of Computer Science. Every resource is a Google Drive link shared by students and reviewed by moderators.
+<p align="center">
+  <a href="https://library.microclub.info"><strong>library.microclub.info</strong></a>
+  ·
+  <a href="https://library.microclub.info/en/contribute/">Share a resource</a>
+  ·
+  <a href="https://github.com/Adel2411/usthb-library/issues">Report a problem</a>
+</p>
 
-- No accounts. No backend. Static site on GitHub Pages.
-- Product requirements: [`PRD.md`](PRD.md)
-- Technical documentation: [`docs/`](docs/README.md)
+---
 
-> Independent student project. Not an official USTHB service.
+Every course, tutorial, lab and past exam of your year, in one place. **USTHB Library** gathers the Google Drives that students already share and sorts them by year, specialty and module, starting with the Faculty of Computer Science.
 
-## Development
+## Why students use it
 
-Requirements: Node.js 26+, pnpm.
+- 🔎 **Search by module code.** Type `THL`, `ALGO2` or `sys exp 1` and open the Drive.
+- 🎓 **Your year first.** L1 to L3, ING1 to ING5, M1 and M2, then your specialty.
+- 📶 **Works offline.** Install it on your phone; the catalog, search and favorites keep working without data.
+- 🔓 **No account.** No login, no ads, no tracking. Your favorites stay on your device.
+- 🤝 **Built by students.** Anyone can add a Drive link through a short form; moderators check every link.
+
+## Share a resource
+
+Got a useful Drive? Open [the contribution page](https://library.microclub.info/en/contribute/), paste the link and pick the module. It goes live after a quick check.
+
+## Run it locally
+
+Requires Node.js 26+ and pnpm.
 
 ```bash
 pnpm install
-pnpm dev            # http://localhost:3000
+pnpm dev:fixtures   # http://localhost:3000 with sample resources
 ```
 
-Production build (static export to `out/`), same base path as GitHub Pages:
+`pnpm build` exports a static site to `out/`. Code contributions: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-```bash
-NEXT_PUBLIC_BASE_PATH=/usthb-library pnpm build
-```
+## Tech stack
 
-## Contributing resources
+Next.js 16 (static export) · React 19 · TypeScript · Tailwind CSS 4 · MiniSearch · Serwist (PWA) · GitHub Actions and GitHub Pages. No backend, no database: content lives in this repository and resources sync from a moderated Google Sheet. Details in [docs/](docs/README.md).
 
-Use the "Ajouter une ressource / Add a resource" form linked on the site. Resources are never added by pull request.
+---
 
-## Stack
-
-Next.js 16 (App Router, static export) · React 19 · TypeScript · Tailwind CSS 4 · pnpm.
+<p align="center"><sub>Independent student project, not affiliated with USTHB.</sub></p>

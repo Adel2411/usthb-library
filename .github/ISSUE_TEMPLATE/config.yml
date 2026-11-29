@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Share a resource
+    url: https://library.microclub.info/en/contribute/
+    about: Resources are added through the contribution form, not through issues.
