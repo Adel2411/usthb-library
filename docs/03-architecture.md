@@ -98,7 +98,7 @@ usthb-library/
 │  │  ├─ drive.ts                   # Drive URL parsing/normalization (shared with sync)
 │  │  ├─ storage.ts                 # typed localStorage store (useSyncExternalStore)
 │  │  ├─ base-path.ts               # withBase() for raw asset URLs
-│  │  └─ forms.ts                   # prefilled Google Form URL builders
+│  │  └─ forms.ts                   # posts answers to Google Forms (formResponse, no-cors)
 │  ├─ i18n/                         # config.ts, dictionaries/fr.json, en.json, get-dictionary.ts
 │  ├─ config/site.ts                # public config: form IDs, entry IDs, official links
 │  └─ sw.ts                         # Serwist service worker source

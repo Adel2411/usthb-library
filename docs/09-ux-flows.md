@@ -1,4 +1,4 @@
-> **Updated 2026-11-28:** navigation and home follow [15-ux-research.md](15-ux-research.md) (top bar and phone tab bar, search-first home, year-first Browse, Settings page). Where this file differs, 15 wins.
+> Navigation: top bar on tablet and desktop, bottom tab bar on phones, search-first home, year-first Browse, Settings page.
 
 # 09 — UX flows and page specs
 
@@ -11,7 +11,7 @@
 /{fr|en}/{faculty}/{track}/      Track              /fr/informatique/licence-acad/
 /{fr|en}/{faculty}/{track}/{y}/  Track-year         /fr/informatique/licence-acad/l2/
 /{fr|en}/{faculty}/m/{module}/   Module             /fr/informatique/m/acad-thl/
-/{fr|en}/browse/                 Browse: year first, then specialty (docs/15-ux-research.md D4)
+/{fr|en}/browse/                 Browse: year first, then specialty
 /{fr|en}/favorites/              Favorites
 /{fr|en}/settings/               Settings: my track, theme (dark, light), language (English default)
 /{fr|en}/contribute/             Contribute
@@ -50,15 +50,15 @@ With one active faculty, `/{locale}/` shows the faculty content directly (no ext
 ### F-E. Contribute
 
 1. On a module page with few or no resources: **Ajouter une ressource** (header button or empty-state CTA).
-2. The prefilled Google Form opens in a new tab (module ID, track, year, semester already set).
+2. The site's own form opens at `/contribute/?module=<id>` with the module already picked, then posts to Google Forms.
 3. Contributor pastes the Drive link, title, content types, optional credit → Submit. The confirmation reminds them about link sharing settings.
 4. After moderation (≤ 48 h), the resource appears with their credit.
 
-The `/contribute/` page explains: what to share, how to set Drive sharing to "Anyone with the link — Viewer", what not to share (paid books, personal data), and the moderation delay. It has the generic (non-prefilled) form button.
+The `/contribute/` page explains: what to share, how to set Drive sharing to "Anyone with the link — Viewer", what not to share (paid books, personal data), and the moderation delay. It hosts the contribution form.
 
 ### F-F. Report a broken link
 
-Resource row → ⋯ → **Signaler un problème** → prefilled Form B opens (resource ID + URL). Two taps + one choice.
+Resource row → ⋯ → **Signaler un problème** → `/report/` opens with the resource already set. Two taps + one choice.
 
 ### F-G. Offline
 
@@ -101,7 +101,7 @@ Order (phone and desktop):
 - `FilterBar`: type chips with counts (Cours 3 · TD 2 · Examens 4…), academic year select ("Toutes les années" default).
 - `ResourceRow` list, sorted by academic year desc, then type order (Examens, Corrigés, TD, TP, Cours, Résumés, Projets, Livres), then title.
 - Below: **Drives de l'année** — collection drives of the module's track-year (often contain this module too).
-- Empty state with prefilled CTA.
+- Empty state with a CTA to the form, module already picked.
 - Footer note: "Liens partagés par la communauté. Signale tout lien mort."
 
 ### Favorites `/{locale}/favorites/`
@@ -148,7 +148,7 @@ What it is, how it works (diagram of the pipeline in plain words), moderators/cr
 
 | Situation | Behavior |
 |---|---|
-| Module with 0 resources | Empty state + prefilled CTA; tile shows "Aucune ressource" |
+| Module with 0 resources | Empty state + CTA (module picked); tile shows "Aucune ressource" |
 | Track year with 0 resources overall | Banner "Ce parcours a besoin de contributeurs" + CTA |
 | Search with no results | "Aucun résultat pour « xyz »" + suggestions: check spelling, try the code, browse programs, propose a resource |
 | Archived module / track | "Ancien programme" banner; still listed under "Ancien programme" on track pages |

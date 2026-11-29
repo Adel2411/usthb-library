@@ -151,7 +151,7 @@ Headings use `letter-spacing: -0.015em` and weight 500 (Mass headings are light 
 
 ## 5. Layout
 
-> **Updated 2026-11-28:** the sidebar was replaced by a top bar (tablet and desktop) and a bottom tab bar (phones); content width is 80rem on a fluid root size (15 to 20 px). See [15-ux-research.md](15-ux-research.md) D2 and D5. The diagram below is the original Phase 2 layout.
+> **Updated 2026-11-28:** the sidebar was replaced by a top bar (tablet and desktop) and a bottom tab bar (phones); content width is 80rem on a fluid root size (15 to 20 px). The diagram below is the original Phase 2 layout.
 
 ```
 Desktop ≥ 1200                               Tablet 810–1199            Phone < 810
@@ -200,7 +200,7 @@ Headless primitives from **Base UI** (`@base-ui/react`) for accessibility (focus
 | `YearBadge` | mono `2024-25` |
 | `SemesterSection` | heading "Semestre 3" + count + tile grid |
 | `FilterBar` | type chips (multi) + academic year select; sticky under the header on module pages |
-| `EmptyState` | illustration-free; "Aucune ressource pour ce module — soyez le premier" + primary CTA (prefilled form) |
+| `EmptyState` | illustration-free; "Aucune ressource pour ce module — soyez le premier" + primary CTA (contribution form, module picked) |
 | `ConfidenceHint` | small "Nom à confirmer" tooltip on inferred/unknown module names |
 | `ArchivedNotice` | "Ancien programme" banner for archived modules/tracks |
 | `ReportedNotice` | warning chip on reported resources |

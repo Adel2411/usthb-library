@@ -141,7 +141,7 @@ Done (verified):
 Waiting on you (track B and manual checks):
 
 - [ ] B1 — confirm the 325 `inferred`/`unknown` modules (list: [02-academic-taxonomy.md](02-academic-taxonomy.md) §7)
-- [ ] B2 — Forms A and B created on the project Google account (options from `/data/form-options.txt`), IDs in `src/config/forms.ts`
+- [x] B2 — Forms A and B created on the project Google account (short answers only), IDs in `src/config/forms.ts`
 - [ ] B2 — Sheet tabs, formulas, validation and published CSV configured; `RESOURCES_CSV_URL` set; manual sync run succeeded
 - [ ] B3 — moderators invited, 48 h SLA agreed; add their names to the About page
 - [ ] B4 — seed content: at least 1 resource for the top 30 modules
