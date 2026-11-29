@@ -77,7 +77,8 @@
   "notFound": {
     "title": "Page introuvable",
     "body": "Ce lien n'existe pas ou a changé.",
-    "home": "Retour à l'accueil"
+    "home": "Retour à l'accueil",
+    "browse": "Parcourir par année"
   },
   "catalog": {
     "commonCore": "Tronc commun",
@@ -199,7 +200,8 @@
     "takedownLink": "Ouvrir un ticket",
     "sourceTitle": "Code source",
     "source": "Le projet est open source sur GitHub.",
-    "disclaimer": "Projet étudiant indépendant. Non affilié à l'USTHB."
+    "disclaimer": "Projet étudiant indépendant. Non affilié à l'USTHB.",
+    "madeBy": "Réalisé par"
   },
   "pwa": {
     "updateAvailable": "Nouvelle version disponible",

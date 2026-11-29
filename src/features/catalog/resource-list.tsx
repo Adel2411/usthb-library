@@ -5,6 +5,7 @@ import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { useState } from "react";
 import { ResourceRow } from "@/components/catalog/resource-row";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { ResourceActions } from "@/features/contribute/resource-actions";
 import { FavoriteButton } from "@/features/personal/favorite-button";
 import { useI18n } from "@/i18n/i18n-provider";
@@ -54,16 +55,12 @@ export function ResourceList({ resources, reportedLabel }: { resources: ListedRe
           {years.length > 1 && (
             <label className="ms-auto flex items-center gap-2 text-xs text-fg-subtle">
               <span className="sr-only">{messages.catalog.academicYear}</span>
-              <select
-                value={year}
-                onChange={(e) => setYear(e.target.value)}
-                className="h-8 rounded-md border border-line bg-surface px-2 text-sm text-fg"
-              >
+              <Select size="sm" value={year} onChange={(e) => setYear(e.target.value)}>
                 <option value="">{messages.catalog.allYears}</option>
                 {years.map((y) => (
                   <option key={y} value={y}>{y}</option>
                 ))}
-              </select>
+              </Select>
             </label>
           )}
         </div>

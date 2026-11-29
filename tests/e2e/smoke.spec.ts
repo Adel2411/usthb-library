@@ -16,6 +16,6 @@ test("root redirects to a locale and assets load under the base path", async ({ 
 test("unknown URLs get the bilingual 404 page", async ({ page }) => {
   const res = await page.goto("does/not/exist/");
   expect(res?.status()).toBe(404);
-  await expect(page.getByRole("heading", { name: "Page introuvable" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Retour à l'accueil" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
 });

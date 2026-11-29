@@ -77,7 +77,8 @@
   "notFound": {
     "title": "Page not found",
     "body": "This link doesn't exist or has changed.",
-    "home": "Back to home"
+    "home": "Back to home",
+    "browse": "Browse by year"
   },
   "catalog": {
     "commonCore": "Common core",
@@ -199,7 +200,8 @@
     "takedownLink": "Open an issue",
     "sourceTitle": "Source code",
     "source": "The project is open source on GitHub.",
-    "disclaimer": "Independent student project. Not affiliated with USTHB."
+    "disclaimer": "Independent student project. Not affiliated with USTHB.",
+    "madeBy": "Made by"
   },
   "pwa": {
     "updateAvailable": "New version available",

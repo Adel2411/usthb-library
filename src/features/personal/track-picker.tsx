@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { pick } from "@/i18n/format";
 import { useI18n } from "@/i18n/i18n-provider";
 import type { Catalog } from "@/lib/content/catalog";
@@ -9,7 +10,6 @@ import type { YearId } from "@/lib/content/schemas";
 import { myTrack, type MyTrack } from "./stores";
 
 const programs = ["licence", "ingenieur", "master"] as const;
-const select = "h-11 w-full rounded-md border border-line-strong bg-surface-2 px-3 text-md text-fg";
 
 /** Program → specialty → year, saved on the device. */
 export function TrackPicker({ catalog, initial, onDone }: { catalog: Catalog; initial: MyTrack | null; onDone: () => void }) {
@@ -38,29 +38,29 @@ export function TrackPicker({ catalog, initial, onDone }: { catalog: Catalog; in
       <div className="grid gap-3 md:grid-cols-3">
         <label className="flex flex-col gap-1.5 text-xs text-fg-muted">
           {t.program}
-          <select className={select} value={program} onChange={(e) => (setProgram(e.target.value), setTrackId(""), setYear(""))}>
+          <Select value={program} onChange={(e) => (setProgram(e.target.value), setTrackId(""), setYear(""))}>
             {programs.map((p) => (
               <option key={p} value={p}>{messages.programs[p]}</option>
             ))}
-          </select>
+          </Select>
         </label>
         <label className="flex flex-col gap-1.5 text-xs text-fg-muted">
           {t.track}
-          <select className={select} value={trackId} required onChange={(e) => (setTrackId(e.target.value), setYear(""))}>
+          <Select value={trackId} required onChange={(e) => (setTrackId(e.target.value), setYear(""))}>
             <option value="" disabled>{t.choose}</option>
             {tracks.map((tr) => (
               <option key={tr.id} value={tr.id}>{`${tr.c}: ${pick(tr.n, locale)}`}</option>
             ))}
-          </select>
+          </Select>
         </label>
         <label className="flex flex-col gap-1.5 text-xs text-fg-muted">
           {t.year}
-          <select className={select} value={year} required disabled={!track} onChange={(e) => setYear(e.target.value)}>
+          <Select value={year} required disabled={!track} onChange={(e) => setYear(e.target.value)}>
             <option value="" disabled>{t.choose}</option>
             {years.map((y) => (
               <option key={y.id} value={y.id}>{y.id.toUpperCase()}</option>
             ))}
-          </select>
+          </Select>
         </label>
       </div>
       <div className="flex gap-2">

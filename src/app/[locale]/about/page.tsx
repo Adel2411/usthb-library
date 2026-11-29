@@ -68,7 +68,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <section className="flex items-center gap-4 rounded-lg border border-line p-4">
         {/* eslint-disable-next-line @next/next/no-img-element -- static SVG under the base path */}
         <img src={withBase("/brand/usthb-logo.svg")} alt="USTHB" width={48} height={46} className="h-12 w-auto" />
-        <p className="text-xs text-fg-subtle">{ab.disclaimer}</p>
+        <p className="flex flex-col gap-1 text-xs text-fg-subtle">
+          <span>{ab.disclaimer}</span>
+          {/* Quiet author credit, same weight as the disclaimer. */}
+          <span>
+            {ab.madeBy}{" "}
+            <a href="https://adel2411.github.io/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-fg-muted">Adel HB</a>
+          </span>
+        </p>
       </section>
     </>
   );
