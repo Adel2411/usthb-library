@@ -19,7 +19,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Branch tip, not github.sha: when sync-resources calls this workflow, its data commit is newer than the triggering SHA.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
