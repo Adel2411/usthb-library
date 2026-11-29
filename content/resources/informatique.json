@@ -1,28 +1,7 @@
 {
   "generated": true,
   "faculty": "informatique",
-  "syncedAt": "2026-11-29T02:02:01.175Z",
-  "count": 1,
-  "resources": [
-    {
-      "id": "res_mgdb5yjmp6",
-      "faculty": "informatique",
-      "target": {
-        "kind": "module",
-        "moduleId": "acad-thl"
-      },
-      "title": "TEST from Claude via site, delete this row",
-      "url": "https://drive.google.com/drive/folders/TEST_DELETE_ME_browser",
-      "driveId": "TEST_DELETE_ME_browser",
-      "driveType": "folder",
-      "types": [
-        "examens"
-      ],
-      "languages": [
-        "fr"
-      ],
-      "addedAt": "2026-11-29",
-      "status": "active"
-    }
-  ]
+  "syncedAt": "2026-11-29T02:15:17.280Z",
+  "count": 0,
+  "resources": []
 }
