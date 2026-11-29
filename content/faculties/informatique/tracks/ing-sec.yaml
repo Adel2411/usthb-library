@@ -31,6 +31,7 @@ years:
           - { id: sec-mod-sim, code: "MOD-SIM", name: { fr: "Modeling and Simulation", en: "Modeling and Simulation" }, confidence: inferred }
           - { id: sec-signal, code: "SIGNAL", name: { fr: "Signal Processing", en: "Signal Processing" }, confidence: inferred }
           - { id: sec-principles, code: "PRINCIPLES", name: { fr: "Security Principles", en: "Security Principles" }, confidence: inferred }
+          - { id: sec-startup, code: "STARTUP", name: { fr: "Startup and Professional Development", en: "Startup and Professional Development" } }
   - id: ing4
     semesters:
       - id: s7
@@ -42,6 +43,8 @@ years:
           - { id: sec-adv-net, code: "ADV NET", name: { fr: "Advanced Networks", en: "Advanced Networks" }, confidence: inferred }
           - { id: sec-malware, code: "MALWARE", name: { fr: "Malware Analysis", en: "Malware Analysis" }, confidence: inferred }
           - { id: sec-critical, code: "CRITICAL THINKING", name: { fr: "Critical Thinking and Creativity Skills", en: "Critical Thinking and Creativity Skills" }, confidence: inferred }
+          - { id: sec-info-sec, code: "INFO DATA SEC", name: { fr: "Information and Data Security", en: "Information and Data Security" } }
+          - { id: sec-ml-dl, code: "ML & DL", name: { fr: "Machine Learning and Deep Learning", en: "Machine Learning and Deep Learning" } }
       - id: s8
         modules:
           - { id: sec-iam, code: "IAM", name: { fr: "Identity and Access Management", en: "Identity and Access Management" }, confidence: inferred }
@@ -50,6 +53,7 @@ years:
           - { id: sec-wireless, code: "WIR MOB NET SEC", name: { fr: "Wireless and Mobile Network Security", en: "Wireless and Mobile Network Security" }, confidence: inferred }
           - { id: sec-cyber, code: "CYBER SEC", name: { fr: "Cyber Security", en: "Cyber Security" }, confidence: inferred }
           - { id: sec-os-sec, code: "OS SEC", name: { fr: "Operating Systems Security", en: "Operating Systems Security" }, confidence: inferred }
+          - { id: sec-entrepreneurship, code: "ENTREPRENEURSHIP", name: { fr: "Entrepreneurship", en: "Entrepreneurship" } }
   - id: ing5
     semesters:
       - id: s9
@@ -60,6 +64,8 @@ years:
           - { id: sec-ethical-hacking, code: "ETHICAL HACKING", name: { fr: "Ethical Hacking", en: "Ethical Hacking" }, confidence: inferred }
           - { id: sec-pm, code: "PM", name: { fr: "Project Management", en: "Project Management" }, confidence: inferred }
           - { id: sec-research, code: "RESEARCH", name: { fr: "Research Methodology", en: "Research Methodology" }, confidence: unknown }
+          - { id: sec-emerging, code: "EMERGING SEC", name: { fr: "Emerging Systems Security", en: "Emerging Systems Security" } }
+          - { id: sec-web-mobile-sec, code: "WEB MOB SEC", name: { fr: "Web and Mobile App Security", en: "Web and Mobile App Security" } }
       - id: s10
         modules:
           - { id: sec-pfe, code: "PFE", name: { fr: "Projet de fin d'études", en: "Final Year Project" } }

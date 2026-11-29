@@ -16,6 +16,7 @@ years:
           - { id: soft-algo-optim, code: "ALGO OPT", name: { fr: "Algorithmique et optimisation", en: "Algorithms and Optimization" }, confidence: inferred }
           - { id: soft-archi, code: "ARCHI", name: { fr: "Architecture avancée", en: "Advanced Architecture" }, confidence: unknown }
           - { id: soft-synchro, code: "SYNCHRO", name: { fr: "Synchronisation et programmation concurrente", en: "Synchronization and Concurrent Programming" }, confidence: inferred }
+          - { id: soft-ia, code: "FIA", name: { fr: "Fondements de l'intelligence artificielle", en: "Foundations of Artificial Intelligence" } }
       - id: s6
         modules:
           - { id: soft-compil, code: "COMPIL", name: { fr: "Compilation", en: "Compilers" } }
@@ -43,6 +44,7 @@ years:
           - { id: soft-big-data, code: "BIG DATA", name: { fr: "Big Data et bases de données NoSQL", en: "Big Data and NoSQL Databases" }, confidence: inferred }
           - { id: soft-perf, code: "MEP", name: { fr: "Modélisation et évaluation des performances", en: "Performance Modeling and Evaluation" }, confidence: inferred }
           - { id: soft-se-mobile, code: "SE MOB", name: { fr: "Systèmes d'exploitation mobiles", en: "Mobile Operating Systems" }, confidence: inferred }
+          - { id: soft-test-qa, code: "TAQ", name: { fr: "Test et assurance qualité", en: "Software Testing and Quality Assurance" } }
           - { id: soft-procedes, code: "MGPL", name: { fr: "Modélisation et gestion des procédés logiciels", en: "Software Process Modeling and Management" }, confidence: inferred }
   - id: ing5
     semesters:
