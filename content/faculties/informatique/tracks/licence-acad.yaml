@@ -34,9 +34,9 @@ years:
           - { id: acad-reseaux, code: RESEAUX, name: { fr: Réseaux, en: Computer Networks }, aliases: [reseau, networks], unit: UEF, credits: 5, coefficient: 3 }
           - { id: acad-compil, code: COMPIL, name: { fr: Compilation, en: Compilers }, aliases: [compilateur], unit: UEF, credits: 6, coefficient: 3 }
           - { id: acad-gl, code: GL, name: { fr: Génie logiciel et POO, en: Software Engineering }, aliases: [genie logiciel, uml], unit: UEF, credits: 5, coefficient: 3 }
-          - { id: acad-graphes, code: TG, name: { fr: Théorie des graphes, en: Graph Theory }, aliases: [graphes], unit: UEF, credits: 4, coefficient: 3, confidence: inferred }
+          - { id: acad-graphes, code: TG, name: { fr: Théorie des graphes, en: Graph Theory }, aliases: [graphes, TH.GRAPH], unit: UEF, credits: 4, coefficient: 3, until: "2024-2025" } # "TH.GRAPH" in the 2024-2025 timetable, gone from 2025-2026
           - { id: acad-ro, code: ROP, name: { fr: Recherche opérationnelle, en: Operations Research }, aliases: [ro], confidence: inferred }
-          - { id: acad-extr-info, code: EXTR INFOR, name: { fr: EXTR INFOR }, confidence: unknown }
+          - { id: acad-extr-info, code: EXTR INFOR, name: { fr: EXTR INFOR }, confidence: unknown, from: "2026-2027" } # first in the 2026-2027 timetable
           - { id: acad-anglais3, code: ANG3, name: { fr: Anglais 3, en: English 3 }, aliases: [anglais], unit: UET }
       - id: s6
         modules:

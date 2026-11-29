@@ -30,11 +30,12 @@ years:
     semesters:
       - id: s3
         modules:
-          - { id: ing-sfsd, code: SFSD, name: { fr: Structures de fichiers et structures de données, en: File and Data Structures }, unit: UEF, credits: 5, coefficient: 5 }
+          - { id: ing-sfsd, code: SFSD, name: { fr: Structures de fichiers et structures de données, en: File and Data Structures }, unit: UEF, credits: 5, coefficient: 5, until: "2024-2025" } # not in the 2025-2026 and 2026-2027 timetables
           - { id: ing-algebre3, code: ALG3, name: { fr: Algèbre 3, en: Algebra 3 }, unit: UEF, credits: 3, coefficient: 4 }
           - { id: ing-poo1, code: POO1, name: { fr: Programmation orientée objet 1, en: Object-Oriented Programming 1 }, aliases: [oop, java], unit: UEF, credits: 5, coefficient: 5 }
-          - { id: ing-algo-complexite, code: ALGO-COMP, name: { fr: Algorithmique et complexité, en: Algorithms and Complexity }, aliases: [complexite], unit: UEF, credits: 3, coefficient: 4 }
-          - { id: ing-archi2, code: ARCHI2, name: { fr: Architecture des ordinateurs 2, en: Computer Architecture 2 }, unit: UEF, credits: 5, coefficient: 5 }
+          - { id: ing-algo-complexite, code: ALGO-COMP, name: { fr: Algorithmique et complexité, en: Algorithms and Complexity }, aliases: [complexite], unit: UEF, credits: 3, coefficient: 4, until: "2024-2025" }
+          - { id: ing-archi2, code: ARCHI2, name: { fr: Architecture des ordinateurs 2, en: Computer Architecture 2 }, unit: UEF, credits: 5, coefficient: 5, until: "2024-2025" }
+          - { id: ing-asd3, code: ASD3, name: { fr: Algorithmique et structures de données 3, en: Algorithms and Data Structures 3 }, aliases: [algo structure données3], from: "2025-2026" }
           - { id: ing-analyse3, code: ANAL3, name: { fr: Analyse mathématique 3, en: Calculus 3 }, unit: UEF, credits: 5, coefficient: 4 }
           - { id: ing-proba-stat2, code: PS2, name: { fr: Probabilités et statistiques 2, en: Probability and Statistics 2 }, unit: UEM, credits: 3, coefficient: 2 }
           - { id: ing-si, code: SI, name: { fr: Systèmes d'information, en: Information Systems }, confidence: inferred }

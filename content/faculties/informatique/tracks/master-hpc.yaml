@@ -22,6 +22,7 @@ years:
           - { id: hpc-calcul-par, code: "CALCUL PARAL", name: { fr: "Calcul parallèle", en: "Parallel Computing" }, confidence: inferred }
           - { id: hpc-res-proto, code: "RES PROTO", name: { fr: "Réseaux et protocoles", en: "Networks and Protocols" }, confidence: inferred }
           - { id: hpc-prog-av, code: "TECH PROG AV", name: { fr: "Techniques de programmation avancées", en: "Advanced Programming Techniques" }, confidence: inferred }
+          - { id: hpc-big-data-bio, code: "BIG-DATA", name: { fr: "Big Data (bio-informatique)", en: "Big Data (Bioinformatics)" } } # in the 2023-2024 and 2025-2026 M1 S2 timetables
           - { id: hpc-anglais2, code: "ANG", name: { fr: "Anglais", en: "English" } }
   - id: m2
     semesters:

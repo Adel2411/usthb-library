@@ -14,6 +14,7 @@ years:
           - { id: ssi-intr-secu, code: "INTR.SECU", name: { fr: "Introduction à la sécurité", en: "Introduction to Security" }, confidence: inferred }
           - { id: ssi-syst, code: "SYST", name: { fr: "Systèmes d'exploitation", en: "Operating Systems" }, confidence: inferred }
           - { id: ssi-vtbda, code: "VTBDA", name: { fr: "VTBDA", en: "VTBDA" }, confidence: unknown }
+          - { id: ssi-aspects-jur, code: "ASPECT JUR", name: { fr: "Aspects juridiques", en: "Legal Aspects" }, confidence: inferred, until: "2025-2026" } # in the 2024-2025 and 2025-2026 timetables, not 2026-2027
           - { id: ssi-anglais1, code: "ANG", name: { fr: "Anglais", en: "English" } }
       - id: s2
         modules:
@@ -31,6 +32,7 @@ years:
         modules:
           - { id: ssi-aut-sec, code: "AUT SEC", name: { fr: "AUT SEC", en: "AUT SEC" }, confidence: unknown }
           - { id: ssi-meop, code: "MEOP", name: { fr: "MEOP", en: "MEOP" }, confidence: unknown }
+          - { id: ssi-mpod, code: "MPOD", name: { fr: "MPOD", en: "MPOD" }, confidence: unknown, until: "2025-2026" } # in the 2024-2025 and 2025-2026 timetables, not 2026-2027
           - { id: ssi-modelisation, code: "MODELISATION", name: { fr: "Modélisation", en: "Modeling" }, confidence: inferred }
           - { id: ssi-pssr, code: "PSSR", name: { fr: "PSSR", en: "PSSR" }, confidence: unknown }
           - { id: ssi-sec-ctrl-traf, code: "SEC CTRL TRAF", name: { fr: "Sécurité et contrôle de trafic", en: "Traffic Security and Control" }, confidence: inferred }

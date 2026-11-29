@@ -132,7 +132,7 @@ export function modulesOf(text: string): string[] {
   const found = new Set<string>();
   const joined = text.replace(/\s*\n\s*/g, " ");
   // New format, group sessions: "G1:TP.C3A/Algorithmique et Complexité Avancées -- PW, ANANE"
-  for (const m of joined.matchAll(/G\d+\s*:\s*[^/\s]*\/\s*([^/]+?)\s+--\s+(?:DW|PW|TD|TP|Course)\b/g)) found.add((m[1] ?? "").trim());
+  for (const m of joined.matchAll(/G\d+\s*:\s*[^/\s]*\s*\/\s*([^/]+?)\s+--\s+(?:DW|PW|TD|TP|Course)\b/g)) found.add((m[1] ?? "").trim());
   // New format, lectures: "Génie logiciel course :C204HACHEMI" — walk back to the start of the name.
   for (const m of joined.matchAll(/([^]{0,160}?)\s+course\s*:/g)) {
     const tokens = (m[1] ?? "").split(/\s+/);
