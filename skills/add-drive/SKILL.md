@@ -39,7 +39,7 @@ The catalog started from the faculty's official programme pages, and reality dif
 
 When you notice the catalog itself is wrong (a module name or semester that the Drive's files clearly contradict, a module that no longer exists), say so in your report: the user can tell the maintainers at <https://library.microclub.info/en/report/> ("Report wrong or missing information").
 
-Only a whole **specialty** that does not exist in the catalog cannot be created from here. List those under "Needs a new specialty" with the program, years and module names you saw, so the user can ask the maintainers ([open an issue](https://github.com/Adel2411/usthb-library/issues/new)).
+Only a whole **specialty** that does not exist in the catalog cannot be created from here. List those under "Needs a new specialty" with the program, years and module names you saw, so the user can ask the maintainers ([open an issue](https://github.com/MicroClub-USTHB/usthb-library/issues/new)).
 
 Never submit:
 

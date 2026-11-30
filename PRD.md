@@ -4,9 +4,9 @@
 |---|---|
 | **Status** | Draft v1 — awaiting validation |
 | **Date** | 2026-11-28 |
-| **Owner** | Adel (maintainer) |
+| **Owner** | MicroClub USTHB (created by Adel HB) |
 | **MVP scope** | Faculty of Computer Science (Faculté d'Informatique), USTHB |
-| **Repository** | `git@github.com:Adel2411/usthb-library.git` |
+| **Repository** | `git@github.com:MicroClub-USTHB/usthb-library.git` |
 | **Deep-dive docs** | [`docs/`](docs/README.md) |
 
 ---

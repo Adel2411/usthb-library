@@ -7,7 +7,7 @@
   ·
   <a href="https://library.microclub.info/en/contribute/">Share a resource</a>
   ·
-  <a href="https://github.com/Adel2411/usthb-library/issues">Report a problem</a>
+  <a href="https://github.com/MicroClub-USTHB/usthb-library/issues">Report a problem</a>
 </p>
 
 ---
@@ -31,7 +31,7 @@ Got a useful Drive? Open [the contribution page](https://library.microclub.info/
 Let your AI coding agent do it. The `add-drive` skill reads public Drive links, works out the year, specialty, module and content (lectures, TD, exams…), shows you what it found, and submits only the entries it is sure about once you approve.
 
 ```bash
-npx skills add Adel2411/usthb-library --skill add-drive
+npx skills add MicroClub-USTHB/usthb-library --skill add-drive
 ```
 
 Then, in Claude Code, Codex, Cursor or any agent that supports skills:

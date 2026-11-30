@@ -14,22 +14,22 @@ Target: **GitHub Pages**, deployed by GitHub Actions from `main`. Cost: zero.
 
 | Setup | Site URL | `NEXT_PUBLIC_BASE_PATH` |
 |---|---|---|
-| Default | `https://adel2411.github.io/usthb-library/` | `/usthb-library` |
+| Default | `https://microclub-usthb.github.io/usthb-library/` | `/usthb-library` |
 | Custom domain (e.g. `library.example.dz`) | `https://library.example.dz/` | empty |
 
 - In CI the value comes from `actions/configure-pages` (`steps.pages.outputs.base_path`). It switches automatically when a custom domain is configured.
 - Locally: `pnpm dev` runs without a base path. `NEXT_PUBLIC_BASE_PATH=/usthb-library pnpm build && pnpm preview` reproduces production.
-- Custom domain: add it in *Settings → Pages*, add `public/CNAME` with the domain, and configure DNS (`CNAME` → `adel2411.github.io`). Enforce HTTPS.
+- Custom domain: add it in *Settings → Pages*, add `public/CNAME` with the domain, and configure DNS (`CNAME` → `microclub-usthb.github.io`). Enforce HTTPS.
 
 ### Custom domain: `library.microclub.info`
 
 Recommended subdomain, next to Edtly (`edtly.microclub.info`), so both Micro Club tools share one home.
 
-1. **DNS** (where `microclub.info` is managed): add a `CNAME` record, name `library`, value `adel2411.github.io` (no `https://`, no path). Remove any other `A`/`AAAA`/`CNAME` record on `library`.
-2. **Verify the domain on GitHub** (prevents domain takeover): GitHub → Settings (account) → Pages → Add a domain → `microclub.info`, then add the `TXT` record GitHub shows (`_github-pages-challenge-adel2411`).
-3. **Point Pages at it:** repository → Settings → Pages → Custom domain → `library.microclub.info` → Save. Wait for the DNS check, then tick **Enforce HTTPS** (certificate can take up to an hour). Same thing from the CLI: `gh api -X PUT repos/Adel2411/usthb-library/pages -f cname=library.microclub.info`.
+1. **DNS** (where `microclub.info` is managed): add a `CNAME` record, name `library`, value `microclub-usthb.github.io` (no `https://`, no path). Remove any other `A`/`AAAA`/`CNAME` record on `library`.
+2. **Verify the domain on GitHub** (prevents domain takeover): GitHub → MicroClub-USTHB organization → Settings → Pages → Add a domain → `microclub.info`, then add the `TXT` record GitHub shows (`_github-pages-challenge-MicroClub-USTHB`).
+3. **Point Pages at it:** repository → Settings → Pages → Custom domain → `library.microclub.info` → Save. Wait for the DNS check, then tick **Enforce HTTPS** (certificate can take up to an hour). Same thing from the CLI: `gh api -X PUT repos/MicroClub-USTHB/usthb-library/pages -f cname=library.microclub.info`.
 4. **Redeploy:** Actions → Deploy → Run workflow. `actions/configure-pages` now returns an empty base path and `https://library.microclub.info` as the site URL, so links, sitemap, manifest and the service worker follow without code changes. No `CNAME` file is needed with Actions deployments.
-5. **After the switch:** update the Sheet's `Modules` tab to `=IMPORTDATA("https://library.microclub.info/data/modules.csv")`. The old `adel2411.github.io/usthb-library/` address redirects to the new domain automatically. An app installed from the old address must be reinstalled (different origin), so switch before launch.
+5. **After the switch:** update the Sheet's `Modules` tab to `=IMPORTDATA("https://library.microclub.info/data/modules.csv")`. The `microclub-usthb.github.io/usthb-library/` address redirects to the new domain automatically. An app installed from the old address must be reinstalled (different origin), so switch before launch.
 
 ## 3. Workflows
 
@@ -118,7 +118,7 @@ The same `out/` folder deploys unchanged to **Cloudflare Pages** (build `pnpm bu
 | Name | Where | Example | Purpose |
 |---|---|---|---|
 | `NEXT_PUBLIC_BASE_PATH` | build | `/usthb-library` | base path for Pages |
-| `NEXT_PUBLIC_SITE_URL` | build | `https://adel2411.github.io/usthb-library` | canonical URLs, sitemap, OG |
+| `NEXT_PUBLIC_SITE_URL` | build | `https://library.microclub.info` | canonical URLs, sitemap, OG |
 | `RESOURCES_CSV_URL` | sync job | `https://docs.google.com/.../pub?...&output=csv` | moderated resources |
 
 Everything else (form URLs and entry IDs, official links) is public configuration in `src/config/site.ts`, versioned with the code. There are no secrets in this project.
