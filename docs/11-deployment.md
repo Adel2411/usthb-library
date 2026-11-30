@@ -2,34 +2,56 @@
 
 Target: **GitHub Pages**, deployed by GitHub Actions from `main`. Cost: zero.
 
-## 1. One-time setup
+## 1. Ownership
 
-1. Repository → *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
-2. Repository → *Settings → Secrets and variables → Actions → Variables*:
-   - `RESOURCES_CSV_URL` — the published CSV URL of the Sheet's `Published` tab ([05-contribution-pipeline.md](05-contribution-pipeline.md)).
-3. Repository → *Settings → Actions → General → Workflow permissions*: read and write (the sync job commits the generated JSON).
-4. Protect `main`: require the CI workflow to pass; allow the GitHub Actions bot to push (or let the sync job open a PR instead, if branch protection forbids direct pushes).
+| Piece | Owner | Where |
+|---|---|---|
+| Repository | GitHub organization **MicroClub-USTHB** | `git@github.com:MicroClub-USTHB/usthb-library.git` |
+| Hosting | GitHub Pages of that repository | <https://library.microclub.info> |
+| Domain | `microclub.info` (club DNS) | `library` CNAME to `microclub-usthb.github.io` |
+| Forms and moderation Sheet | Club Google account | IDs in `src/config/forms.ts`, CSV in `RESOURCES_CSV_URL` |
 
-## 2. URLs and base path
+The project was created by Adel HB and transferred to the organization in November 2026 so club members can maintain and moderate it over the years. Old `Adel2411/usthb-library` URLs redirect to the organization. Keep the credits (LICENSE, About page) as they are.
+
+### Handing over to new maintainers
+
+- **Repository:** org owners add members with the **Maintain** role (moderation of issues and PRs) or **Admin** (settings). Keep at least two org owners so access is never lost.
+- **Forms and Sheet:** share with new moderators as editors, or transfer ownership to another club Google account. Never use *Make a copy*: a copy gets new form IDs and a new CSV URL, which breaks submissions and the sync.
+- **Domain:** whoever holds the `microclub.info` registrar and DNS account must keep it renewed. If the domain expires, the site goes offline.
+
+## 2. Setup (already done; check these after any transfer)
+
+1. **Organization** → *Settings → Actions → General*: Actions allowed, including actions created by GitHub.
+2. **Organization** → *Settings → Pages*: `microclub.info` is a **verified domain**. DNS keeps the `TXT` record `_github-pages-challenge-microclub-usthb.microclub.info`. Do not delete it: it stops anyone outside the organization from claiming `library.microclub.info` on GitHub Pages (domain takeover).
+3. **Repository** → *Settings → Pages*: Source **GitHub Actions**, custom domain `library.microclub.info`, **Enforce HTTPS** on.
+4. **Repository** → *Settings → Secrets and variables → Actions → Variables*: `RESOURCES_CSV_URL`, the published CSV URL of the Sheet's `Published` tab ([05-contribution-pipeline.md](05-contribution-pipeline.md)).
+5. Workflow permissions can stay on the organization default (read). Each workflow declares what it needs (`sync-resources.yml` asks for `contents: write`).
+6. Protect `main` if needed: require CI to pass and allow the GitHub Actions bot to push, or the sync job cannot commit.
+
+Quick check from a terminal:
+
+```bash
+gh api repos/MicroClub-USTHB/usthb-library/pages -q '{cname,https_enforced,protected_domain_state}'
+```
+
+Expect `library.microclub.info`, `true` and `"verified"`.
+
+### URLs and base path
 
 | Setup | Site URL | `NEXT_PUBLIC_BASE_PATH` |
 |---|---|---|
-| Default | `https://microclub-usthb.github.io/usthb-library/` | `/usthb-library` |
-| Custom domain (e.g. `library.example.dz`) | `https://library.example.dz/` | empty |
+| Custom domain (current) | `https://library.microclub.info/` | empty |
+| Without custom domain | `https://microclub-usthb.github.io/usthb-library/` | `/usthb-library` |
 
-- In CI the value comes from `actions/configure-pages` (`steps.pages.outputs.base_path`). It switches automatically when a custom domain is configured.
-- Locally: `pnpm dev` runs without a base path. `NEXT_PUBLIC_BASE_PATH=/usthb-library pnpm build && pnpm preview` reproduces production.
-- Custom domain: add it in *Settings → Pages*, add `public/CNAME` with the domain, and configure DNS (`CNAME` → `microclub-usthb.github.io`). Enforce HTTPS.
+- In CI the value comes from `actions/configure-pages` (`steps.pages.outputs.base_path`). It follows the Pages settings automatically; no `CNAME` file is needed with Actions deployments.
+- Locally: `pnpm dev` runs without a base path. `NEXT_PUBLIC_BASE_PATH=/usthb-library pnpm build && pnpm preview` reproduces the base-path setup.
 
-### Custom domain: `library.microclub.info`
+### Moving the custom domain
 
-Recommended subdomain, next to Edtly (`edtly.microclub.info`), so both Micro Club tools share one home.
-
-1. **DNS** (where `microclub.info` is managed): add a `CNAME` record, name `library`, value `microclub-usthb.github.io` (no `https://`, no path). Remove any other `A`/`AAAA`/`CNAME` record on `library`.
-2. **Verify the domain on GitHub** (prevents domain takeover): GitHub → MicroClub-USTHB organization → Settings → Pages → Add a domain → `microclub.info`, then add the `TXT` record GitHub shows (`_github-pages-challenge-MicroClub-USTHB`).
-3. **Point Pages at it:** repository → Settings → Pages → Custom domain → `library.microclub.info` → Save. Wait for the DNS check, then tick **Enforce HTTPS** (certificate can take up to an hour). Same thing from the CLI: `gh api -X PUT repos/MicroClub-USTHB/usthb-library/pages -f cname=library.microclub.info`.
-4. **Redeploy:** Actions → Deploy → Run workflow. `actions/configure-pages` now returns an empty base path and `https://library.microclub.info` as the site URL, so links, sitemap, manifest and the service worker follow without code changes. No `CNAME` file is needed with Actions deployments.
-5. **After the switch:** update the Sheet's `Modules` tab to `=IMPORTDATA("https://library.microclub.info/data/modules.csv")`. The `microclub-usthb.github.io/usthb-library/` address redirects to the new domain automatically. An app installed from the old address must be reinstalled (different origin), so switch before launch.
+1. **DNS:** `CNAME` record `library` to `microclub-usthb.github.io` (no `https://`, no path), and no other record on `library`.
+2. **Pages:** set the custom domain, or `gh api -X PUT repos/MicroClub-USTHB/usthb-library/pages -f cname=library.microclub.info`. Wait for the DNS check, then enforce HTTPS (the certificate can take up to an hour).
+3. **Redeploy:** Actions → Deploy → Run workflow.
+4. Update the Sheet's `Modules` tab to `=IMPORTDATA("https://<domain>/data/modules.csv")`. An installed app must be reinstalled after a domain change (different origin).
 
 ## 3. Workflows
 
@@ -142,7 +164,7 @@ Waiting on you (track B and manual checks):
 
 - [ ] B1 — confirm the 325 `inferred`/`unknown` modules (list: [02-academic-taxonomy.md](02-academic-taxonomy.md) §7)
 - [x] B2 — Forms A and B created on the project Google account (short answers only), IDs in `src/config/forms.ts`
-- [ ] B2 — Sheet tabs, formulas, validation and published CSV configured; `RESOURCES_CSV_URL` set; manual sync run succeeded
+- [x] B2 — Sheet tabs, formulas, validation and published CSV configured; `RESOURCES_CSV_URL` set; manual sync run succeeded
 - [ ] B3 — moderators invited, 48 h SLA agreed; add their names to the About page
 - [ ] B4 — seed content: at least 1 resource for the top 30 modules
 - [ ] Install on real devices: Android Chrome, iPhone Safari, desktop Chrome
