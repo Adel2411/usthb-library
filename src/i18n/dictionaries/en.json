@@ -54,7 +54,9 @@
     "titleLine2": "Ace your exams.",
     "yearsLabel": "Or pick your year",
     "proof": "{drives} drives · {modules} modules · synced every 6 h",
-    "newThisWeek": "New this week"
+    "newThisWeek": "New this week",
+    "eyebrow": "USTHB Computer Science",
+    "trackTitle": "Your semester, one search away."
   },
   "resource": {
     "open": "Open",

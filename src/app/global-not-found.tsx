@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { themeScript } from "@/features/theme/theme-script";
 import { basePath } from "@/lib/base-path";
 import { fontVariables } from "./fonts";
-import { HeroArt } from "@/components/catalog/hero-art";
+import { Glow } from "@/components/brand/glow";
 import { buttonClass } from "@/components/ui/button";
 import fr from "@/i18n/dictionaries/fr.json";
 import en from "@/i18n/dictionaries/en.json";
@@ -37,8 +37,8 @@ export default function GlobalNotFound() {
             </div>
           </header>
           <main className="flex flex-1 items-center justify-center px-4 py-10">
-            <section className="flex w-full max-w-xl flex-col items-center gap-6 rounded-2xl border border-line bg-surface bg-[linear-gradient(160deg,rgb(255_255_255/0.07),rgb(255_255_255/0.01)_60%)] px-6 py-10 text-center shadow-inset md:px-10 md:py-14">
-              <HeroArt className="h-16 w-auto opacity-80 md:h-20" />
+            <section className="flex w-full max-w-xl flex-col items-center gap-6 hero-surface rounded-3xl px-6 py-10 text-center md:px-10 md:py-14">
+              <Glow id="nf-glow" className="h-24 w-auto md:h-28" />
               <p className="font-mono text-6xl font-medium tracking-tight text-accent-text md:text-7xl">404</p>
               <div lang="en" className="flex flex-col gap-2">
                 <h1 className="text-2xl font-normal text-fg md:text-3xl">{en.notFound.title}</h1>

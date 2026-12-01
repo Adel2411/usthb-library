@@ -31,6 +31,7 @@ const c = {
 };
 
 const logo = readFile(join(process.cwd(), "public/brand/u-mark-dark.svg"), "base64").then((b) => `data:image/svg+xml;base64,${b}`);
+const glow = readFile(join(process.cwd(), "public/brand/glow.svg"), "base64").then((b) => `data:image/svg+xml;base64,${b}`);
 const host = new URL(site.url).host;
 
 /** Fewer characters, bigger type: the title stays readable in a small mobile preview. */
@@ -38,7 +39,7 @@ const titleSize = (title: string) => (title.length <= 20 ? 80 : title.length <= 
 const codeSize = (code: string) => (code.length <= 3 ? 116 : code.length <= 5 ? 92 : code.length <= 7 ? 72 : 54);
 
 /** The design system's module tile (docs/08-design-system.md §4.4), scaled up. */
-function Tile({ tile, logoSrc }: { tile: OgTile; logoSrc: string }) {
+function Tile({ tile, glowSrc }: { tile: OgTile; glowSrc: string }) {
   return (
     <div
       style={{
@@ -56,7 +57,7 @@ function Tile({ tile, logoSrc }: { tile: OgTile; logoSrc: string }) {
     >
       {tile.kind === "code" && <span style={{ fontFamily: "DM Mono", fontWeight: 500, fontSize: codeSize(tile.text), letterSpacing: "-0.02em", color: c.fg }}>{tile.text}</span>}
       {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
-      {tile.kind === "logo" && <img src={logoSrc} width={144} height={144} alt="" />}
+      {tile.kind === "logo" && <img src={glowSrc} width={300} height={300} alt="" />}
       {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
       {tile.kind === "icon" && <img src={iconDataUrl(tile.icon, c.glow)} width={128} height={128} alt="" />}
     </div>
@@ -107,7 +108,7 @@ export async function GET(_: Request, { params }: RouteContext<"/og/[locale]/[pa
           </div>
         </div>
 
-        <Tile tile={card.tile} logoSrc={logoSrc} />
+        <Tile tile={card.tile} glowSrc={await glow} />
       </div>
     ),
     { width: 1200, height: 630, fonts: await ogFonts() },

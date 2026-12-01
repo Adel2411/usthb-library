@@ -4,6 +4,7 @@ import { Hero } from "@/components/catalog/hero";
 import { YearShortcuts } from "@/features/catalog/browse-years";
 import { NewThisWeek, ProofLine } from "@/features/catalog/home-proof";
 import { pageMetadata } from "@/features/catalog/metadata";
+import { HomeEyebrow } from "@/features/personal/home-eyebrow";
 import { HomeTrackPicker } from "@/features/personal/home-track-picker";
 import { MyTrackHome } from "@/features/personal/my-track-home";
 import { HomeFavorites, HomeRecents } from "@/features/personal/personal-lists";
@@ -27,18 +28,22 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const t = await getDictionary(locale);
   return (
     <>
-      {/* Hidden once a track is saved: the student's modules come first (search stays in the header, ⌘K). */}
-      <div className="home-hero">
-        <Hero title={<>{t.home.title}<br />{t.home.titleLine2}</>} subtitle={t.home.subtitle}>
-          <HeroSearch />
-          <ProofLine locale={locale} facultyId={FACULTY} t={t} />
-        </Hero>
-      </div>
+      <Hero
+        eyebrow={<HomeEyebrow fallback={t.home.eyebrow} />}
+        title={
+          <>
+            <span className="home-hero">{t.home.title} {t.home.titleLine2}</span>
+            <span className="home-title-alt">{t.home.trackTitle}</span>
+          </>
+        }
+      >
+        <HeroSearch />
+        <ProofLine locale={locale} facultyId={FACULTY} t={t} />
+      </Hero>
       <div className="home-hero flex flex-col gap-8">
         <HomeTrackPicker />
         <YearShortcuts locale={locale} facultyId={FACULTY} label={t.home.yearsLabel} />
       </div>
-      <h1 className="home-title-alt sr-only">{`${t.home.title} ${t.home.titleLine2}`}</h1>
       <MyTrackHome />
       <HomeRecents />
       <HomeFavorites />

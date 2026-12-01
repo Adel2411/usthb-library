@@ -54,7 +54,9 @@
     "titleLine2": "Réussis tes examens.",
     "yearsLabel": "Ou choisis ton année",
     "proof": "{drives} drives · {modules} modules · mis à jour toutes les 6 h",
-    "newThisWeek": "Nouveau cette semaine"
+    "newThisWeek": "Nouveau cette semaine",
+    "eyebrow": "Informatique USTHB",
+    "trackTitle": "Ton semestre, à une recherche."
   },
   "resource": {
     "open": "Ouvrir",
