@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     creator: site.author.name,
     category: "education",
     formatDetection: { telephone: false, email: false, address: false },
-    appleWebApp: { title: site.name, statusBarStyle: "black-translucent" },
+    appleWebApp: { title: site.name, statusBarStyle: "default" },
     alternates: { languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/`])), "x-default": "/en/" } },
     openGraph: { ...openGraphBase(locale), title: site.name, description: t.meta.description, images: [ogImage(locale, "home.png", t.meta.ogImageAlt)] },
     twitter: { card: "summary_large_image", title: site.name, description: t.meta.description, images: [`/og/${locale}/home.png`] },
