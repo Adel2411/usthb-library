@@ -51,6 +51,13 @@ describe("golden queries", () => {
     expect(first("algo1", { myTracks: ["licence-acad"] })).toBe("m:l1-algo1");
   });
 
+  it("ranks earlier cycles first on a code prefix and merges same-name modules", () => {
+    const hits = flatten(searchIndex(fr, "algo")).filter((h) => h.kind === "module");
+    expect(hits[0]?.context).toMatch(/^L/);
+    const ids = hits.map((h) => `${h.codeCompact}|${h.name}`);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
   it("falls back to OR for long, partly wrong queries", () => {
     expect(flatten(searchIndex(fr, "compilation zzzzqqq")).length).toBeGreaterThan(0);
   });

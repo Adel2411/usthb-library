@@ -4,7 +4,7 @@ import { Command } from "cmdk";
 import { ArrowUpRight, BookOpen, FileText, Heart, Languages, Layers, PlusCircle, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { switchLocalePath } from "@/features/locale/locale";
-import { format } from "@/i18n/format";
+import { format, plural } from "@/i18n/format";
 import { useI18n } from "@/i18n/i18n-provider";
 import { cn } from "@/lib/cn";
 import { useStoredValue } from "@/lib/storage";
@@ -100,10 +100,17 @@ export function SearchCommand({ query, onQueryChange, onDone, autoFocus, showCom
                     <Command.Item key={hit.id} value={hit.id} onSelect={() => select(hit)} className={item}>
                       <Icon aria-hidden className={iconClass} strokeWidth={1.75} />
                       {hit.code && <span className="w-24 shrink-0 truncate font-mono text-fg">{hit.code}</span>}
-                      <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                         <span className="truncate text-fg">{hit.name}</span>
-                        {hit.context && <span className="truncate text-xs text-fg-subtle">{hit.context}</span>}
+                        {hit.context && (
+                          <span className="flex flex-wrap gap-1 text-xs text-fg-muted">
+                            {hit.also.length > 0
+                              ? [hit.context, ...hit.also.map((a) => a.context)].map((c) => <span key={c} className="rounded-full border border-line px-1.5 font-mono">{c}</span>)
+                              : <span className="truncate">{hit.context}</span>}
+                          </span>
+                        )}
                       </span>
+                      {hit.kind !== "resource" && hit.resources > 0 && <span className="shrink-0 font-mono text-xs text-fg-muted">{plural(locale, messages.catalog.drives, hit.resources)}</span>}
                       {hit.kind === "resource" && <ArrowUpRight aria-hidden className={iconClass} />}
                     </Command.Item>
                   );

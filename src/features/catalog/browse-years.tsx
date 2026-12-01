@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CycleYears } from "./cycle-years";
 import { pick, plural } from "@/i18n/format";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -66,30 +67,15 @@ export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyI
   );
 }
 
-/** Year shortcuts for the home page, grouped by cycle: one tap to your year's specialties. */
+/** Year shortcuts for the home page, one cycle at a time. */
 export function YearShortcuts({ locale, facultyId, label }: { locale: Locale; facultyId: string; label: string }) {
   const tracks = getTracks(facultyId, { includeArchived: false });
   const groups = getFaculty(facultyId).programs.map((p) => ({
     id: p.id,
     name: pick(p.name, locale),
-    years: programYears[p.id].filter((year) => tracks.some((tr) => tr.program === p.id && tr.years.some((y) => y.id === year && !y.inheritedFrom))),
+    years: programYears[p.id]
+      .filter((year) => tracks.some((tr) => tr.program === p.id && tr.years.some((y) => y.id === year && !y.inheritedFrom)))
+      .map((year) => ({ id: year, label: yearLabel(year), href: routes.browse(locale, year) })),
   }));
-  return (
-    <nav aria-label={label} className="flex flex-col items-center gap-3">
-      <p className="text-xs text-fg-subtle">{label}</p>
-      <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-        {groups.map((g) => (
-          <ul key={g.id} aria-label={g.name} className="flex gap-1.5">
-            {g.years.map((year) => (
-              <li key={year}>
-                <Link href={routes.browse(locale, year)} className="flex h-10 min-w-11 items-center justify-center rounded-md border border-line bg-surface px-2.5 font-mono text-sm text-fg-muted hover:border-line-strong hover:text-fg">
-                  {yearLabel(year)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </nav>
-  );
+  return <CycleYears label={label} groups={groups} />;
 }

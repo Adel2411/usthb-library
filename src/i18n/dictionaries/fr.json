@@ -29,7 +29,9 @@
     "about": "À propos",
     "browse": "Parcourir",
     "breadcrumb": "Fil d'Ariane",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "saved": "Enregistrés",
+    "share": "Partager"
   },
   "programs": {
     "licence": "Licence",
@@ -50,7 +52,9 @@
     "subtitle": "Informatique USTHB, partagé par les étudiants. Gratuit et hors ligne.",
     "browseBody": "Choisis ton année, puis ta spécialité.",
     "titleLine2": "Réussis tes examens.",
-    "yearsLabel": "Ou choisis ton année"
+    "yearsLabel": "Ou choisis ton année",
+    "proof": "{drives} drives · {modules} modules · mis à jour toutes les 6 h",
+    "newThisWeek": "Nouveau cette semaine"
   },
   "resource": {
     "open": "Ouvrir",
@@ -75,7 +79,21 @@
     },
     "report": "Signaler un problème",
     "copyLink": "Copier le lien",
-    "copied": "Lien copié"
+    "copied": "Lien copié",
+    "fullDrive": "Drive complet du module",
+    "examsSolutions": "Examens + corrigés",
+    "yearUnknown": "Année inconnue",
+    "openSource": "Ouvrir la source {n}",
+    "sources": {
+      "one": "{count} source",
+      "other": "{count} sources"
+    },
+    "kinds": {
+      "folder": "Dossier",
+      "file": "Fichier",
+      "doc": "Document",
+      "unknown": "Lien Drive"
+    }
   },
   "collection": {
     "wholeYear": "Toute la {year}",
@@ -129,7 +147,18 @@
     "taughtUntil": "Dernière année : {until}",
     "taughtBetween": "Enseigné de {from} à {until}",
     "replacedBy": "Remplacé par",
-    "formerly": "Anciennement {name}, jusqu'en {until}"
+    "formerly": "Anciennement {name}, jusqu'en {until}",
+    "filterAll": "Tout",
+    "filterExams": "Examens seulement",
+    "filterSolutions": "Corrigés",
+    "fullYearDrives": "Drives de l'année",
+    "seeAllDrives": "Voir les {count} drives",
+    "semesters": "Semestre",
+    "drives": {
+      "zero": "Aucun drive",
+      "one": "{count} drive",
+      "other": "{count} drives"
+    }
   },
   "search": {
     "label": "Rechercher un module, un parcours ou une ressource",
@@ -165,7 +194,8 @@
     "error": "Impossible de charger le catalogue.",
     "settingTitle": "Mon parcours",
     "saved": "Enregistré. L'accueil s'ouvre maintenant sur tes modules.",
-    "remove": "Retirer mon parcours"
+    "remove": "Retirer mon parcours",
+    "pickTitle": "Choisis ton parcours"
   },
   "favorites": {
     "title": "Favoris",
@@ -249,7 +279,8 @@
       "loadFailed": "Impossible de charger les modules. Recharge la page.",
       "older": "ancien programme",
       "alsoTitle": "Même module dans d'autres parcours",
-      "alsoHint": "Coche ceux où ce Drive sert aussi : il apparaîtra sur chacun."
+      "alsoHint": "Coche ceux où ce Drive sert aussi : il apparaîtra sur chacun.",
+      "yearNudge": "Ajoute l'année universitaire si tu la connais : les drives sans année sont listés en dernier."
     },
     "catalogReport": "Un module ou une spécialité pose problème (manquant, mal nommé, plus enseigné) ?"
   },
@@ -342,7 +373,9 @@
     "theme": "Thème",
     "dark": "Sombre",
     "light": "Clair",
-    "language": "Langue"
+    "language": "Langue",
+    "display": "Affichage et langue",
+    "close": "Fermer"
   },
   "browse": {
     "title": "Parcourir",

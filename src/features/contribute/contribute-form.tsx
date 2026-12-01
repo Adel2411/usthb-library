@@ -232,8 +232,8 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
       </ChipGroup>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="c-ay" label={t.academicYear}>
-          <Select id="c-ay" value={academicYear} onChange={(e) => setAcademicYear(e.target.value)}>
+        <Field id="c-ay" label={t.academicYear} hint={academicYear ? undefined : t.yearNudge}>
+          <Select id="c-ay" aria-describedby={describedBy("c-ay", academicYear ? undefined : t.yearNudge)} value={academicYear} onChange={(e) => setAcademicYear(e.target.value)}>
             <option value="">{t.notSure}</option>
             {academicYears().map((y) => <option key={y} value={y}>{y}</option>)}
             <option value="several">{t.severalYears}</option>

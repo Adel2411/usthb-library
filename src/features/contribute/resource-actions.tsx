@@ -1,14 +1,14 @@
 "use client";
 
 import { Menu } from "@base-ui/react/menu";
-import { Copy, Flag, MoreHorizontal } from "lucide-react";
+import { ArrowUpRight, Copy, Flag, MoreHorizontal } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/i18n/i18n-provider";
 import Link from "next/link";
 import { routes } from "@/features/catalog/routes";
 
-/** "⋯" menu on a resource: report a problem, copy the Drive link. */
-export function ResourceActions({ resourceId, url, title }: { resourceId: string; url: string; title: string }) {
+/** "⋯" menu on a resource: other sources of a merged row, report a problem, copy the Drive link. */
+export function ResourceActions({ resourceId, url, title, sources = [] }: { resourceId: string; url: string; title: string; sources?: { url: string; label: string }[] }) {
   const { locale, messages } = useI18n();
   const t = messages.resource;
   const [copied, setCopied] = useState(false);
@@ -22,6 +22,12 @@ export function ResourceActions({ resourceId, url, title }: { resourceId: string
       <Menu.Portal>
         <Menu.Positioner sideOffset={4} align="end" className="z-50 outline-none">
           <Menu.Popup className="min-w-52 origin-[var(--transform-origin)] rounded-lg border border-line bg-surface p-1 shadow-overlay transition-[opacity,scale] duration-150 data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0">
+            {sources.map((s) => (
+              <Menu.LinkItem key={s.url} className={item} render={<a href={s.url} target="_blank" rel="noopener noreferrer" />}>
+                <ArrowUpRight aria-hidden strokeWidth={1.75} />
+                {s.label}
+              </Menu.LinkItem>
+            ))}
             <Menu.LinkItem
               className={item}
               render={<Link href={routes.report(locale, { id: resourceId, url, title })} />}

@@ -1,8 +1,9 @@
-import { Compass, Heart, House, Settings } from "lucide-react";
+import { Compass, House, Plus, Settings, Star } from "lucide-react";
 import Link from "next/link";
 import { RecentsTracker } from "@/features/personal/recents-tracker";
 import { PwaClient } from "@/features/pwa/pwa-client";
 import { CommandPalette, SearchTrigger } from "@/features/search/command-palette";
+import { PreferencesSheet } from "@/features/settings/preferences-sheet";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { Footer } from "./footer";
@@ -28,12 +29,13 @@ export function AppShell({ locale, t, children }: { locale: Locale; t: Dictionar
           <Logo href={`${base}/`} label="USTHB Library" />
           <nav aria-label={t.nav.main} className="hidden items-center gap-1 md:flex">
             <TopNavLink href={`${base}/browse/`}>{t.nav.browse}</TopNavLink>
-            <TopNavLink href={`${base}/favorites/`}>{t.nav.favorites}</TopNavLink>
+            <TopNavLink href={`${base}/favorites/`}>{t.nav.saved}</TopNavLink>
             <TopNavLink href={`${base}/contribute/`}>{t.nav.contribute}</TopNavLink>
           </nav>
           <div className="ms-auto flex items-center gap-1 md:gap-2">
             <SearchTrigger />
-            <Link href={`${base}/settings/`} aria-label={t.nav.settings} className="hidden size-10 items-center justify-center rounded-md text-fg-muted hover:bg-surface-2 hover:text-fg md:flex">
+            <PreferencesSheet />
+            <Link href={`${base}/settings/`} aria-label={t.nav.settings} className="flex size-11 items-center justify-center rounded-md text-fg-muted hover:bg-surface-2 hover:text-fg md:flex">
               <Settings {...icon} className="size-5" />
             </Link>
           </div>
@@ -51,8 +53,8 @@ export function AppShell({ locale, t, children }: { locale: Locale; t: Dictionar
         <div className="flex">
           <TabLink href={`${base}/`} exact icon={<House {...icon} />}>{t.nav.home}</TabLink>
           <TabLink href={`${base}/browse/`} icon={<Compass {...icon} />}>{t.nav.browse}</TabLink>
-          <TabLink href={`${base}/favorites/`} icon={<Heart {...icon} />}>{t.nav.favorites}</TabLink>
-          <TabLink href={`${base}/settings/`} icon={<Settings {...icon} />}>{t.nav.settings}</TabLink>
+          <TabLink href={`${base}/favorites/`} icon={<Star {...icon} />}>{t.nav.saved}</TabLink>
+          <TabLink href={`${base}/contribute/`} icon={<Plus {...icon} />}>{t.nav.share}</TabLink>
         </div>
       </nav>
 

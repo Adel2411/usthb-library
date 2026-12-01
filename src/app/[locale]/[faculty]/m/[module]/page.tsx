@@ -8,6 +8,8 @@ import { Notice } from "@/components/ui/notice";
 import { Collections } from "@/features/catalog/collections";
 import { taughtLabel, trackLabel, trackYearLabel } from "@/features/catalog/labels";
 import { pageMetadata } from "@/features/catalog/metadata";
+import { ReportLine } from "@/features/catalog/report-line";
+import { fromResource } from "@/features/catalog/resource-item";
 import { ResourceList } from "@/features/catalog/resource-list";
 import { FavoriteButton } from "@/features/personal/favorite-button";
 import { moduleContribute } from "@/features/contribute/contribute-action";
@@ -110,7 +112,6 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
           {mod.formerNames.map((f) => (
             <span key={f.until}>{format(t.catalog.formerly, { name: `${f.code ? `${f.code} · ` : ""}${pick(f.name, locale)}`, until: f.until })}</span>
           ))}
-          <Link href={routes.report(locale, { module: mod.id })} className="text-accent-text underline underline-offset-4 hover:no-underline">{t.report.fixLink}</Link>
         </p>
       </PageHeader>
 
@@ -121,31 +122,21 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
           action={addButton}
         />
       ) : (
-        <ResourceList
-          reportedLabel={t.notice.reported}
-          resources={resources.map((r) => ({
-            id: r.id,
-            title: r.title,
-            url: r.url,
-            types: r.types,
-            academicYear: r.academicYear,
-            contributor: r.contributor,
-            reported: r.status === "reported",
-          }))}
-        />
+        <ResourceList resources={resources.map(fromResource)} />
       )}
 
       {primary && (
         <Collections
           id="year-drives"
-          title={t.catalog.yearDrives}
+          title={t.catalog.fullYearDrives}
           scope={format(t.collection.wholeYear, { year: trackYearLabel(primary.track, primary.slot.yearId) })}
           resources={yearDrives}
+          locale={locale}
           t={t}
         />
       )}
 
-      <p className="text-xs text-fg-subtle">{t.catalog.communityNote}</p>
+      <ReportLine href={routes.report(locale, { module: mod.id })} label={t.report.fixLink} note={t.catalog.communityNote} />
     </>
   );
 }

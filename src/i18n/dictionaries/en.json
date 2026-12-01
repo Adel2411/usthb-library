@@ -29,7 +29,9 @@
     "about": "About",
     "browse": "Browse",
     "breadcrumb": "Breadcrumb",
-    "settings": "Settings"
+    "settings": "Settings",
+    "saved": "Saved",
+    "share": "Share"
   },
   "programs": {
     "licence": "Licence",
@@ -50,7 +52,9 @@
     "subtitle": "USTHB Computer Science, shared by students. Free and offline.",
     "browseBody": "Pick your year, then your specialty.",
     "titleLine2": "Ace your exams.",
-    "yearsLabel": "Or pick your year"
+    "yearsLabel": "Or pick your year",
+    "proof": "{drives} drives · {modules} modules · synced every 6 h",
+    "newThisWeek": "New this week"
   },
   "resource": {
     "open": "Open",
@@ -75,7 +79,21 @@
     },
     "report": "Report a problem",
     "copyLink": "Copy link",
-    "copied": "Link copied"
+    "copied": "Link copied",
+    "fullDrive": "Full module drive",
+    "examsSolutions": "Exams + solutions",
+    "yearUnknown": "Year unknown",
+    "openSource": "Open source {n}",
+    "sources": {
+      "one": "{count} source",
+      "other": "{count} sources"
+    },
+    "kinds": {
+      "folder": "Folder",
+      "file": "File",
+      "doc": "Document",
+      "unknown": "Drive link"
+    }
   },
   "collection": {
     "wholeYear": "All of {year}",
@@ -129,7 +147,18 @@
     "taughtUntil": "Last taught in {until}",
     "taughtBetween": "Taught {from} to {until}",
     "replacedBy": "Replaced by",
-    "formerly": "Formerly {name}, until {until}"
+    "formerly": "Formerly {name}, until {until}",
+    "filterAll": "All",
+    "filterExams": "Exams only",
+    "filterSolutions": "Solutions",
+    "fullYearDrives": "Full-year drives",
+    "seeAllDrives": "All {count} drives",
+    "semesters": "Semester",
+    "drives": {
+      "zero": "No drives",
+      "one": "{count} drive",
+      "other": "{count} drives"
+    }
   },
   "search": {
     "label": "Search a module, track or resource",
@@ -165,7 +194,8 @@
     "error": "Couldn't load the catalog.",
     "settingTitle": "My track",
     "saved": "Saved. Home now opens on your modules.",
-    "remove": "Remove my track"
+    "remove": "Remove my track",
+    "pickTitle": "Pick your track"
   },
   "favorites": {
     "title": "Favorites",
@@ -249,7 +279,8 @@
       "loadFailed": "Couldn't load the modules. Reload the page.",
       "older": "older curriculum",
       "alsoTitle": "Same course in other tracks",
-      "alsoHint": "Tick the ones this Drive also fits: it will show on each of them."
+      "alsoHint": "Tick the ones this Drive also fits: it will show on each of them.",
+      "yearNudge": "Add the academic year if you know it: drives without one are listed last."
     },
     "catalogReport": "Something wrong with a module or a specialty (missing, misnamed, no longer taught)?"
   },
@@ -342,7 +373,9 @@
     "theme": "Theme",
     "dark": "Dark",
     "light": "Light",
-    "language": "Language"
+    "language": "Language",
+    "display": "Display and language",
+    "close": "Close"
   },
   "browse": {
     "title": "Browse",

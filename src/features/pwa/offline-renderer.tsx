@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { ModuleTile } from "@/components/catalog/module-tile";
-import { ResourceRow } from "@/components/catalog/resource-row";
 import { SemesterSection } from "@/components/catalog/semester-section";
 import { EmptyState } from "@/components/layout/empty-state";
 import { routes } from "@/features/catalog/routes";
 import { moduleContext, useCatalog } from "@/features/catalog/use-catalog";
-import { ResourceActions } from "@/features/contribute/resource-actions";
+import { fromCatalog, ResourceRows } from "@/features/catalog/resource-item";
 import { FavoriteButton } from "@/features/personal/favorite-button";
 import { format, pick, plural } from "@/i18n/format";
 import { useI18n } from "@/i18n/i18n-provider";
@@ -89,24 +88,7 @@ function OfflineView({ catalog, route, fallback }: { catalog: Catalog; route: Ex
         {resources.length === 0 ? (
           <EmptyState title={messages.empty.moduleTitle} body={messages.empty.moduleBody} />
         ) : (
-          <ul>
-            {resources.map((r) => (
-              <li key={r.id}>
-                <ResourceRow
-                  resourceId={r.id}
-                  title={r.ti}
-                  url={r.u}
-                  types={r.ty.map((id) => ({ id, label: messages.resource.types[id] }))}
-                  academicYear={r.ay}
-                  contributor={r.co}
-                  reportedLabel={r.st === "reported" ? messages.notice.reported : undefined}
-                  openLabel={messages.resource.open}
-                  newTabLabel={messages.resource.opensInNewTab}
-                  actions={<><FavoriteButton kind="resources" id={r.id} label={r.ti} /><ResourceActions resourceId={r.id} url={r.u} title={r.ti} /></>}
-                />
-              </li>
-            ))}
-          </ul>
+          <ResourceRows resources={resources.map(fromCatalog)} locale={locale} t={messages} />
         )}
       </>
     );

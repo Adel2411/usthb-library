@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CollectionCard } from "@/components/catalog/collection-card";
 import { ModuleTile } from "@/components/catalog/module-tile";
-import { ResourceRow } from "@/components/catalog/resource-row";
+import { fromResource, ResourceRows } from "@/features/catalog/resource-item";
 import { SemesterSection } from "@/components/catalog/semester-section";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
@@ -57,6 +57,7 @@ export default async function UiGallery({ params }: PageProps<"/[locale]/dev/ui"
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <YearBadge year="2024-2025" />
+          <YearBadge unknown={t.resource.yearUnknown} />
           <Notice kind="unconfirmed">{t.notice.unconfirmed}</Notice>
           <Notice kind="archived">{t.notice.archived}</Notice>
           <Notice kind="reported">{t.notice.reported}</Notice>
@@ -68,9 +69,10 @@ export default async function UiGallery({ params }: PageProps<"/[locale]/dev/ui"
           key={c.id}
           resourceId={c.id}
           title={c.title}
-          scope={format(t.collection.wholeYear, { year: "L2 ACAD" })}
+          meta={format(t.collection.wholeYear, { year: "L2 ACAD" })}
           url={c.url}
           academicYear={c.academicYear}
+          yearUnknownLabel={t.resource.yearUnknown}
           openLabel={t.resource.open}
           newTabLabel={t.resource.opensInNewTab}
         />
@@ -100,20 +102,7 @@ export default async function UiGallery({ params }: PageProps<"/[locale]/dev/ui"
 
       <section className="flex flex-col">
         <h2 className="mb-2 text-lg">Resources for THL</h2>
-        {resources.map((r) => (
-          <ResourceRow
-            key={r.id}
-            resourceId={r.id}
-            title={r.title}
-            url={r.url}
-            types={types(r.types)}
-            academicYear={r.academicYear}
-            contributor={r.contributor}
-            reportedLabel={r.status === "reported" ? t.notice.reported : undefined}
-            openLabel={t.resource.open}
-            newTabLabel={t.resource.opensInNewTab}
-          />
-        ))}
+        <ResourceRows resources={resources.map(fromResource)} locale={locale} t={t} />
       </section>
 
       <EmptyState title={t.empty.moduleTitle} body={t.empty.moduleBody} action={<ButtonLink href={`/${locale}/contribute/`} variant="primary" size="sm">{t.cta.action}</ButtonLink>} />

@@ -7,6 +7,7 @@ import { Notice } from "@/components/ui/notice";
 import { Collections } from "@/features/catalog/collections";
 import { taughtLabel, trackLabel, yearLabel } from "@/features/catalog/labels";
 import { pageMetadata } from "@/features/catalog/metadata";
+import { ReportLine } from "@/features/catalog/report-line";
 import { routes } from "@/features/catalog/routes";
 import { format, pick, plural } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
@@ -54,7 +55,6 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/[facult
               <Link href={routes.track(locale, faculty, replacement.id)} className="text-accent-text hover:underline">{`${trackLabel(replacement)} · ${pick(replacement.name, locale)}`}</Link>
             </span>
           )}
-          <Link href={routes.report(locale, { track: track.id })} className="text-accent-text underline underline-offset-4 hover:no-underline">{t.report.fixLink}</Link>
         </p>
       </PageHeader>
 
@@ -85,7 +85,9 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/[facult
         )}
       </section>
 
-      <Collections id="track-drives" title={t.catalog.trackDrives} scope={t.collection.wholeTrack} resources={getTrackCollections(faculty, track.id)} t={t} />
+      <Collections id="track-drives" title={t.catalog.trackDrives} scope={t.collection.wholeTrack} resources={getTrackCollections(faculty, track.id)} locale={locale} t={t} />
+
+      <ReportLine href={routes.report(locale, { track: track.id })} label={t.report.fixLink} />
     </>
   );
 }
