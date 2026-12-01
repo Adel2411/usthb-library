@@ -1,6 +1,7 @@
 {
   "meta": {
     "description": "Cours, TD, TP et examens de l'Informatique à l'USTHB. Gratuit, sans compte, hors ligne.",
+    "ogImageAlt": "Logo USTHB Library",
     "pages": {
       "home": {
         "title": "USTHB Library : cours, TD et examens d'informatique",

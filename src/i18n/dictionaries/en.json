@@ -1,6 +1,7 @@
 {
   "meta": {
     "description": "Courses, tutorials and past exams for USTHB Computer Science. Free, no account, works offline.",
+    "ogImageAlt": "USTHB Library logo",
     "pages": {
       "home": {
         "title": "USTHB Library: Computer Science courses, TD and exams",
