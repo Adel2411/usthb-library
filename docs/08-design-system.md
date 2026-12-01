@@ -48,7 +48,7 @@ Specification:
 
 ## 4. Tokens
 
-Tokens are CSS custom properties in `src/app/globals.css`, exposed to Tailwind 4 through `@theme inline`. Dark is the default. Light applies with `[data-theme="light"]` (or system preference when the user chose "system").
+Tokens are CSS custom properties in `src/app/globals.css`, exposed to Tailwind 4 through `@theme inline`. Dark is the default on first visit, whatever the system preference. Light applies with `[data-theme="light"]`, set from the Light mode toggle in the top-bar display sheet or in Settings, and remembered in `localStorage`.
 
 ### 4.1 Color — brand scale (from USTHB `#00A1E3`)
 

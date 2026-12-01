@@ -99,8 +99,8 @@ Priority: **P0** = MVP blocker, **P1** = MVP, **P2** = after MVP.
 | F8 | **My track**: first-visit picker (Program → Specialty → Year). Stored in `localStorage`. The home page then shows "Your modules — L2 ACAD · S3" first. Changeable anytime. | P1 |
 | F9 | **Favorites**: star modules and resources; a Favorites page; works offline. | P1 |
 | F10 | **Recently opened**: the last 10 resources opened, shown on home. | P1 |
-| F11 | **Theme**: dark by default, light available, follows system on first visit. | P0 |
-| F12 | **Language**: FR (default) / EN switch; choice remembered. | P0 |
+| F11 | **Theme**: dark by default; a Light mode toggle in the top-bar display sheet and in Settings; choice remembered. | P0 |
+| F12 | **Language**: English by default; a French switch in the top-bar display sheet and in Settings; choice remembered. | P0 |
 
 ### 6.3 Contribution and quality
 
