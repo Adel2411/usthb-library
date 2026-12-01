@@ -1,0 +1,959 @@
+<title>USTHB Library Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@600&family=Schibsted+Grotesk:wght@600&family=Hanken+Grotesk:wght@600&display=swap">
+<style>
+/* Layout: sticky contents rail on wide screens, one reading column. The brand board scopes its own tokens; desktop mockups scale with container units so they read like full-screen captures at any width. */
+:root{
+  color-scheme:dark;
+  --bg:#080B12; --bg-2:#0D111A; --panel:#121723; --panel-2:#181E2C;
+  --line:rgba(190,215,240,.09); --line-2:rgba(190,215,240,.17);
+  --fg:#ECF1F7; --muted:#A2ABBB; --subtle:#8B94A6;
+  --hi:#FF6369; --med:#F5B544; --low:#8B94A6; --ok:#4CC38A;
+  --f-head:"Host Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-ui:"DM Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  color-scheme:light;
+  --bg:#F4F7FB; --bg-2:#EBEFF5; --panel:#FFFFFF; --panel-2:#F1F4F8;
+  --line:rgba(10,18,32,.09); --line-2:rgba(10,18,32,.17);
+  --fg:#0A1220; --muted:#4F5A6E; --subtle:#5D687C;
+  --hi:#C62A2F; --med:#9A5800; --low:#5D687C; --ok:#1C7A4E;
+}}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F4F7FB; --bg-2:#EBEFF5; --panel:#FFFFFF; --panel-2:#F1F4F8;
+  --line:rgba(10,18,32,.09); --line-2:rgba(10,18,32,.17);
+  --fg:#0A1220; --muted:#4F5A6E; --subtle:#5D687C;
+  --hi:#C62A2F; --med:#9A5800; --low:#5D687C; --ok:#1C7A4E;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#080B12; --bg-2:#0D111A; --panel:#121723; --panel-2:#181E2C;
+  --line:rgba(190,215,240,.09); --line-2:rgba(190,215,240,.17);
+  --fg:#ECF1F7; --muted:#A2ABBB; --subtle:#8B94A6;
+  --hi:#FF6369; --med:#F5B544; --low:#8B94A6; --ok:#4CC38A;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:15.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3,h4{font-family:var(--f-head);text-wrap:balance;margin:0;font-weight:500;letter-spacing:-.025em;line-height:1.12}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
+.muted{color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:48px}
+@media (min-width:1100px){.wrap{grid-template-columns:190px minmax(0,1fr)}}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px))}
+.bar-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.bar-title{font:600 14px var(--f-head);letter-spacing:-.01em;margin-inline-end:auto}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;gap:2px}
+.seg button{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted);background:none;border:0;border-radius:999px;padding:8px 12px;min-height:32px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.bar-label{font:12px var(--f-mono);color:var(--subtle)}
+
+.toc{display:none}
+@media (min-width:1100px){.toc{display:block;position:sticky;top:84px;align-self:start}
+  .toc ol{list-style:none;display:grid;gap:2px}
+  .toc a{display:flex;gap:10px;text-decoration:none;color:var(--muted);font-size:13px;padding:6px 8px;border-radius:6px}
+  .toc a:hover{color:var(--fg);background:var(--panel)}
+  .toc a span{font-family:var(--f-mono);color:var(--subtle);font-size:12px;min-width:18px}}
+
+main{min-width:0;display:grid;gap:96px}
+.intro{padding-top:56px;display:grid;gap:20px;max-width:800px}
+.intro h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.04em}
+.intro .lede{font-size:18px;color:var(--muted);max-width:62ch}
+.status{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--f-mono);padding:7px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--med)}
+.changes{border:1px solid var(--line-2);border-radius:14px;padding:16px 18px;display:grid;gap:8px;background:var(--panel)}
+.changes b{font:600 14px var(--f-head)}
+.changes ul{list-style:none;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.changes li::before{content:"→ ";font-family:var(--f-mono);color:var(--subtle)}
+
+section.sec{display:grid;gap:28px;min-width:0}
+.sec-head{display:grid;gap:10px;max-width:800px}
+.sec-head h2{font-size:clamp(28px,3.8vw,40px)}
+.sec-head p{color:var(--muted);font-size:16px;max-width:64ch}
+.sub{display:grid;gap:14px;min-width:0}
+.sub h3{font-size:20px}
+.prose{max-width:68ch;color:var(--muted)}
+.prose strong{color:var(--fg);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{padding:16px 18px;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:4px;margin:0 -1px -1px 0}
+.stat b{font:500 28px/1.1 var(--f-head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--subtle);background:var(--bg-2)}
+tr:last-child td{border-bottom:0}
+td strong{font-weight:600}
+
+.trends{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.trend{background:var(--bg);padding:18px;display:grid;gap:6px;align-content:start}
+.trend h4{font-size:16px}
+.trend p{font-size:14px;color:var(--muted)}
+.trend .take{font-size:13px;color:var(--fg)}
+.trend .take::before{content:"Take: ";font-family:var(--f-mono);color:var(--subtle)}
+
+.audit{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.finding{display:grid;grid-template-columns:1fr;gap:10px;padding:18px;border-bottom:1px solid var(--line)}
+.finding:last-child{border-bottom:0}
+@media (min-width:820px){.finding{grid-template-columns:96px minmax(0,1.1fr) minmax(0,1fr);gap:20px}}
+.sev{font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid currentColor;width:max-content}
+.sev.h{color:var(--hi)} .sev.m{color:var(--med)} .sev.l{color:var(--low)}
+.finding h4{font-size:16px;margin-bottom:4px}
+.finding .ev{font-size:14px;color:var(--muted)}
+.finding .fix{font-size:14px}
+.finding .fix::before{content:"Fix";display:block;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--subtle);margin-bottom:2px}
+.keep{display:flex;flex-wrap:wrap;gap:8px}
+.keep li{list-style:none;font-size:13px;padding:6px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.keep li::before{content:"✓ ";color:var(--ok)}
+
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none}
+.principles li{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:4px;background:var(--panel)}
+.principles b{font:600 15.5px var(--f-head)}
+.principles span{font-size:14px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){.flow{grid-template-columns:1fr 1fr}}
+.flow-col{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.flow-col h4{font-size:15px}
+.flow-col ol{list-style:none;display:grid;gap:6px;counter-reset:f}
+.flow-col li{counter-increment:f;display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--bg-2)}
+.flow-col li::before{content:counter(f);font:500 12px/1.6 var(--f-mono);color:var(--subtle)}
+.flow-col li.bad{outline:1px dashed var(--hi);outline-offset:-1px}
+.flow-col li.good{outline:1px solid var(--ok);outline-offset:-1px}
+.flow-col small{display:block;color:var(--muted);font-size:12.5px}
+
+/* ===== Brand board ===== */
+.board{border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);display:grid;gap:44px;background:var(--bg-2);min-width:0}
+.cols{display:grid;grid-template-columns:1fr;gap:24px}
+@media (min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.kv{display:grid;gap:12px;margin:0}
+.kv div{display:grid;gap:2px}
+.kv dt{font:500 11px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--subtle)}
+.kv dd{margin:0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2)}
+.board-label{font:500 11px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--subtle);margin-bottom:10px}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+.note{font-size:13.5px;color:var(--muted);border-inline-start:2px solid var(--line-2);padding-inline-start:12px;max-width:76ch}
+
+/* Halo tokens (specimens set their own bg and fg together, so they read on either page theme) */
+.halo{--d-bg:#05080F;--d-s1:#0C1320;--d-s2:#131C2E;--d-glass:rgba(130,190,240,.06);--d-gline:rgba(190,220,250,.12);--d-fg:#EEF3FA;--d-muted:#9AA6BD;--d-brand:#00A1E3;--d-acc:#0070C0;--d-on:#FFFFFF;--d-acct:#7FD3F5;--d-chrome:#C9D6EA;--d-glow:rgba(0,161,227,.36);--d-u:#EEF3FA;
+  --d-head:"Host Grotesk",var(--f-ui);--d-ui:"DM Sans",var(--f-ui);--d-mono:"DM Mono",var(--f-mono)}
+[data-mode="light"] .halo{--d-bg:#F4F7FB;--d-s1:#FFFFFF;--d-s2:#E8EEF6;--d-glass:rgba(255,255,255,.75);--d-gline:rgba(10,18,32,.10);--d-fg:#0A1220;--d-muted:#4A5670;--d-brand:#00A1E3;--d-acc:#006CA8;--d-on:#FFFFFF;--d-acct:#006CA8;--d-chrome:#8EA0BC;--d-glow:rgba(0,161,227,.16);--d-u:#0A1220}
+
+/* Logo */
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.lg{border-radius:16px;padding:20px;display:grid;place-items:center;gap:12px;min-height:160px;border:1px solid var(--line)}
+.lg.dark{background:radial-gradient(120% 90% at 50% 0%,#0B2A44,#05080F 70%);color:#EEF3FA}
+.lg.light{background:#F4F7FB;color:#0A1220}
+.lg.blue{background:#00A1E3;color:#03121C}
+.lg small{font:11px var(--f-mono);letter-spacing:.05em;opacity:.75}
+.lk{display:inline-flex;align-items:baseline;font:700 30px/1 "Host Grotesk",var(--f-ui);letter-spacing:-.035em;white-space:nowrap}
+.lk svg{height:.72em;width:.72em;margin-inline-end:.05em;overflow:visible}
+.lk .l{font-weight:500;margin-inline-start:.24em;opacity:.72}
+.lk.sm{font-size:20px}
+.lk.xs{font-size:15px}
+.sizes{display:flex;align-items:end;gap:16px}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.build figure{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px;display:grid;gap:10px}
+.build svg{width:100%;max-width:220px;height:auto;margin:0 auto;display:block}
+.build figcaption{font-size:13.5px;color:var(--muted)}
+.build figcaption b{display:block;color:var(--fg);font:600 14px var(--f-head);margin-bottom:2px}
+.donts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.donts li{font-size:13.5px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line-2);color:var(--muted)}
+.donts li::before{content:"✕ ";color:var(--hi);font-family:var(--f-mono)}
+
+/* Palette */
+.pal{display:grid;gap:14px}
+.pal-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.sw .chip{height:64px;display:flex;align-items:end;justify-content:end;padding:6px 8px;font:500 11px var(--f-mono)}
+.sw .meta{padding:8px 10px;display:grid;gap:1px}
+.sw .meta b{font:600 13px var(--f-head)}
+.sw .meta code{font:12px var(--f-mono);color:var(--muted)}
+.sw .meta span{font-size:11.5px;color:var(--subtle)}
+
+/* Type */
+.type{display:grid;gap:10px}
+.spec{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;background:var(--panel)}
+.spec .who{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px var(--f-mono);color:var(--subtle)}
+.scale{font:12.5px var(--f-mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+.groteks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.gk{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;background:var(--panel)}
+.gk.pick{border-color:var(--fg)}
+.gk .s{font-size:26px;letter-spacing:-.03em;line-height:1}
+.gk b{font:500 12px var(--f-mono);color:var(--subtle);letter-spacing:.04em}
+.gk.pick b{color:var(--fg)}
+.gk p{font-size:13px;color:var(--muted)}
+
+.rules{display:grid;gap:10px;list-style:none}
+.rules li{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.rules li:last-child{border-bottom:0}
+.rules b{font:500 11.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--subtle);padding-top:2px}
+@media (max-width:480px){.rules li{grid-template-columns:1fr;gap:2px}}
+
+/* Screens */
+.frame{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 30px 60px -30px rgba(0,0,0,.6);background:#000}
+.frame-top{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#15161A}
+.frame-top i{width:9px;height:9px;border-radius:50%;background:#3A3C44}
+.frame-top span{margin-inline:auto;font:11px var(--f-mono);color:#8C8F98;background:#0D0E11;padding:3px 14px;border-radius:6px}
+.desk{aspect-ratio:16/10;container-type:inline-size;position:relative;overflow:hidden;color:var(--d-fg);font-family:var(--d-ui);font-size:1.12cqi;line-height:1.4;transition:background .2s,color .2s;
+  display:grid;grid-template-columns:17cqi 1fr;background:radial-gradient(70% 55% at 62% -8%,var(--d-glow),transparent 70%),var(--d-bg)}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;justify-items:center}
+.phones figure{margin:0;display:grid;gap:4px;justify-items:center;width:100%}
+.phone{width:100%;max-width:260px;border-radius:34px;padding:7px;background:#000;box-shadow:0 0 0 1px var(--line-2)}
+.screen{border-radius:28px;overflow:hidden;color:var(--d-fg);font-family:var(--d-ui);font-size:11.5px;line-height:1.4;display:flex;flex-direction:column;aspect-ratio:9/19;position:relative;transition:background .2s,color .2s;
+  background:radial-gradient(90% 40% at 70% 0%,var(--d-glow),transparent 70%),var(--d-bg)}
+.sb{display:flex;justify-content:space-between;padding:10px 18px 4px;font:600 10.5px var(--d-ui)}
+.pbody{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.ic16{width:1em;height:1em}
+
+/* Desktop: sidebar */
+.side{padding:2.4cqi 1.6cqi;display:flex;flex-direction:column;gap:.5cqi;border-inline-end:1px solid var(--d-gline);background:color-mix(in srgb,var(--d-bg) 70%,transparent)}
+.side .lk{font-size:1.5cqi;color:var(--d-fg);margin:0 0 2.2cqi 1cqi}
+.nav{display:flex;align-items:center;gap:.9cqi;padding:.75cqi 1cqi;border-radius:1cqi;color:var(--d-muted);font-size:1.12cqi}
+.nav svg{width:1.4cqi;height:1.4cqi}
+.nav.on{color:var(--d-fg);background:linear-gradient(90deg,var(--d-glass),transparent);box-shadow:inset 0 0 0 1px var(--d-gline)}
+.nav.on svg{color:var(--d-acct)}
+.div{height:1px;background:var(--d-gline);margin:1.2cqi 0}
+.lab{font:500 .82cqi var(--d-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--d-muted);padding:.3cqi 1cqi}
+.trk{padding:.75cqi 1cqi;border-radius:1cqi;font:500 1.05cqi var(--d-mono);display:flex;justify-content:space-between}
+.trk span{color:var(--d-acct)}
+.share{margin-top:auto;padding:1.4cqi;border-radius:1.4cqi;background:linear-gradient(160deg,rgba(0,161,227,.16),rgba(0,161,227,.03)),var(--d-s1);box-shadow:inset 0 0 0 1px var(--d-gline);display:grid;gap:.8cqi}
+[data-mode="light"] .share{background:linear-gradient(160deg,rgba(0,161,227,.12),#FFFFFF)}
+.share b{font:500 1.15cqi/1.25 var(--d-head);letter-spacing:-.01em}
+.share small{font-size:.9cqi;color:var(--d-muted)}
+.share span{justify-self:start;font-weight:600;font-size:.95cqi;padding:.6cqi 1.1cqi;border-radius:.8cqi;background:var(--d-acc);color:var(--d-on)}
+/* Desktop: main */
+.main{padding:2.4cqi 3cqi;display:flex;flex-direction:column;gap:2.2cqi;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:2cqi}
+.top h5{margin:0;font:500 2cqi/1 var(--d-head);letter-spacing:-.025em;color:var(--d-muted)}
+.crumb{font:500 1cqi var(--d-mono);color:var(--d-muted)}
+.crumb b{color:var(--d-fg);font-weight:500}
+.tsearch{display:flex;align-items:center;gap:.8cqi;padding:.8cqi 1.2cqi;border-radius:1cqi;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);color:var(--d-muted);font-size:1cqi;min-width:22cqi}
+.tsearch kbd{margin-inline-start:auto;font:500 .8cqi var(--d-mono)}
+.btn{display:inline-flex;align-items:center;gap:.6cqi;padding:.85cqi 1.5cqi;border-radius:1cqi;background:var(--d-acc);color:var(--d-on);font-weight:600;font-size:1.05cqi;white-space:nowrap}
+.btn.ghost{background:var(--d-glass);color:var(--d-fg);box-shadow:inset 0 0 0 1px var(--d-gline)}
+.hero{position:relative;border-radius:2cqi;padding:3cqi;min-height:21cqi;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%),var(--d-s1);box-shadow:inset 0 0 0 1px var(--d-gline),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:1.4cqi}
+[data-mode="light"] .hero{background:linear-gradient(160deg,#FFFFFF,#EAF4FB)}
+.hero .ey{font:500 .95cqi var(--d-mono);letter-spacing:.06em;color:var(--d-acct);text-transform:uppercase}
+.hero h6{margin:0;font:500 3.7cqi/1.02 var(--d-head);letter-spacing:-.045em;max-width:15ch}
+.hsearch{display:flex;align-items:center;gap:.9cqi;width:52%;padding:1.1cqi 1.3cqi;border-radius:1.2cqi;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);color:var(--d-muted);font-size:1.1cqi;backdrop-filter:blur(8px)}
+.hsearch kbd{margin-inline-start:auto;font:500 .85cqi var(--d-mono);padding:.25cqi .55cqi;border-radius:.4cqi;box-shadow:inset 0 0 0 1px var(--d-gline)}
+.hobj{position:absolute;right:3cqi;top:50%;transform:translateY(-50%);width:24cqi;height:auto}
+.shead{display:flex;justify-content:space-between;align-items:baseline}
+.shead b{font:500 1.6cqi var(--d-head);letter-spacing:-.02em}
+.shead span{font-size:1cqi;color:var(--d-muted)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqi}
+.tile{display:grid;gap:.8cqi}
+.tile .face{aspect-ratio:16/10;border-radius:1.4cqi;display:grid;place-items:center;font:500 2.3cqi var(--d-mono);letter-spacing:-.03em;position:relative;
+  background:radial-gradient(110% 90% at 0% 0%,rgba(0,161,227,.26),transparent 60%),radial-gradient(90% 80% at 100% 100%,rgba(127,211,245,.12),transparent 60%),var(--d-s1);box-shadow:inset 0 0 0 1px var(--d-gline),inset 0 1px 0 rgba(255,255,255,.07)}
+[data-mode="light"] .tile .face{background:radial-gradient(110% 90% at 0% 0%,rgba(0,161,227,.16),transparent 60%),#FFFFFF}
+.tile .face i{position:absolute;right:.9cqi;bottom:.8cqi;font:500 .8cqi var(--d-mono);font-style:normal;color:var(--d-muted);background:var(--d-glass);padding:.25cqi .55cqi;border-radius:.5cqi;box-shadow:inset 0 0 0 1px var(--d-gline)}
+.tile .nm{font-size:1.05cqi}
+.tile .mt{font-size:.9cqi;color:var(--d-muted);margin-top:-.5cqi}
+/* Desktop: module page */
+.mhead{display:flex;align-items:center;gap:2cqi}
+.mcode{display:grid;place-items:center;min-width:12cqi;height:8cqi;padding:0 1.6cqi;border-radius:1.6cqi;font:500 3.4cqi var(--d-mono);letter-spacing:-.04em;background:radial-gradient(120% 100% at 0% 0%,rgba(0,161,227,.32),transparent 65%),var(--d-s1);box-shadow:inset 0 0 0 1px var(--d-gline),inset 0 1px 0 rgba(255,255,255,.08)}
+[data-mode="light"] .mcode{background:radial-gradient(120% 100% at 0% 0%,rgba(0,161,227,.18),transparent 65%),#FFFFFF}
+.minfo{display:grid;gap:.5cqi;flex:1}
+.minfo h6{margin:0;font:500 2.8cqi/1.05 var(--d-head);letter-spacing:-.04em}
+.minfo span{font-size:1.05cqi;color:var(--d-muted)}
+.mact{display:flex;gap:.8cqi}
+.mbody{display:grid;grid-template-columns:minmax(0,1fr) 23cqi;gap:2.2cqi;flex:1;min-height:0}
+.filt{display:flex;gap:.6cqi;margin-bottom:1.4cqi}
+.filt span{padding:.55cqi 1.2cqi;border-radius:99cqi;font-size:.98cqi;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);color:var(--d-muted)}
+.filt span.on{background:var(--d-fg);color:var(--d-bg);box-shadow:none}
+.rows{display:grid;gap:1cqi}
+.rrow{display:grid;grid-template-columns:11cqi minmax(0,1fr) 7cqi auto;align-items:center;gap:1.4cqi;padding:1.2cqi 1.4cqi;border-radius:1.3cqi;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01)),var(--d-s1);box-shadow:inset 0 0 0 1px var(--d-gline)}
+[data-mode="light"] .rrow{background:#FFFFFF}
+.rrow .k{font:500 .82cqi var(--d-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--d-acct)}
+.rrow .t{display:grid;gap:.2cqi;font-size:1.08cqi;min-width:0}
+.rrow .t small{font-size:.88cqi;color:var(--d-muted)}
+.rrow .y{font:500 .95cqi var(--d-mono);color:var(--d-muted)}
+.rrow .go{font-weight:600;font-size:.95cqi;padding:.65cqi 1.2cqi;border-radius:.9cqi;background:var(--d-acc);color:var(--d-on)}
+.rail{display:grid;gap:1cqi;align-content:start}
+.rail .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4cqi}
+.rail .h b{font:500 1.3cqi var(--d-head);letter-spacing:-.02em}
+.rail .h span{font-size:.9cqi;color:var(--d-acct)}
+.coll{display:flex;align-items:center;gap:1cqi;padding:1cqi 1.2cqi;border-radius:1.2cqi;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);font-size:.98cqi}
+.coll i{width:2.6cqi;height:2.6cqi;border-radius:.8cqi;display:grid;place-items:center;background:rgba(0,161,227,.16);color:var(--d-acct);font-style:normal;flex:none}
+.coll i svg{width:1.3cqi;height:1.3cqi}
+.coll small{display:block;color:var(--d-muted);font-size:.85cqi}
+
+/* Phone parts */
+.ptop{display:flex;align-items:center;gap:8px;padding:6px 12px 10px}
+.ptop .lk{font-size:15px;margin-inline-end:auto}
+.ptop .s{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);color:var(--d-muted)}
+.pcode{font:500 32px/1 var(--d-mono);letter-spacing:-.04em}
+.pname{font:500 16px/1.15 var(--d-head);letter-spacing:-.025em}
+.pmeta{font:10.5px var(--d-mono);color:var(--d-muted)}
+.pfilt{display:flex;gap:5px}
+.pfilt span{padding:5px 10px;border-radius:999px;font-size:10.5px;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);color:var(--d-muted)}
+.pfilt span.on{background:var(--d-fg);color:var(--d-bg);box-shadow:none}
+.pcard{border-radius:16px;padding:11px;display:grid;gap:5px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),var(--d-s1);box-shadow:inset 0 0 0 1px var(--d-gline)}
+[data-mode="light"] .pcard{background:#FFFFFF}
+.pcard .k{font:500 9.5px var(--d-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--d-acct)}
+.pcard .h{font-weight:500;font-size:12px}
+.pcard .row{display:flex;justify-content:space-between;align-items:center;font:10px var(--d-mono);color:var(--d-muted)}
+.pcard .go{font:600 10.5px var(--d-ui);background:var(--d-acc);color:var(--d-on);padding:6px 11px;border-radius:10px}
+.phello{display:grid;gap:3px}
+.phello b{font:500 20px/1.1 var(--d-head);letter-spacing:-.035em}
+.pseg{display:flex;justify-content:space-between;align-items:center}
+.pseg b{font:500 13px var(--d-head)}
+.pseg span{display:flex;gap:3px;padding:3px;border-radius:999px;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline)}
+.pseg span i{font:500 10px var(--d-mono);font-style:normal;padding:3px 9px;border-radius:999px;color:var(--d-muted)}
+.pseg span i.on{background:var(--d-fg);color:var(--d-bg)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ptile{border-radius:14px;aspect-ratio:16/11;display:grid;place-items:center;font:500 14px var(--d-mono);letter-spacing:-.03em;position:relative;background:radial-gradient(110% 90% at 0% 0%,rgba(0,161,227,.26),transparent 60%),var(--d-s1);box-shadow:inset 0 0 0 1px var(--d-gline)}
+[data-mode="light"] .ptile{background:radial-gradient(110% 90% at 0% 0%,rgba(0,161,227,.16),transparent 60%),#FFFFFF}
+.ptile i{position:absolute;right:6px;bottom:5px;font:500 8.5px var(--d-mono);font-style:normal;color:var(--d-muted)}
+.prec{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);font-size:11px}
+.prec i{font:500 9px var(--d-mono);font-style:normal;padding:5px 6px;border-radius:7px;background:rgba(0,161,227,.16);color:var(--d-acct)}
+.prec small{display:block;color:var(--d-muted);font-size:9.5px}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);margin:0 10px 10px;border-radius:20px;background:color-mix(in srgb,var(--d-s1) 80%,transparent);box-shadow:inset 0 0 0 1px var(--d-gline);backdrop-filter:blur(12px);padding:8px 4px}
+.ptabs span{display:grid;justify-items:center;gap:2px;font-size:9px;color:var(--d-muted)}
+.ptabs svg{width:17px;height:17px}
+.ptabs .on{color:var(--d-fg)}
+.ptabs .on svg{color:var(--d-acct)}
+
+/* Posters and banners */
+.promo{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:880px){.promo{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}}
+.promo figure{margin:0;display:grid;gap:8px;min-width:0}
+.promo figcaption{font-size:13px;color:var(--muted)}
+.poster{aspect-ratio:1/1.414;max-width:100%;border-radius:10px;overflow:hidden;container-type:inline-size;position:relative;color:var(--d-fg);font-family:var(--d-ui);box-shadow:0 0 0 1px var(--line-2);background:radial-gradient(90% 55% at 50% 28%,var(--d-glow),transparent 70%),var(--d-bg);padding:8cqi;display:flex;flex-direction:column}
+.poster .lk{font-size:5cqi;color:var(--d-fg)}
+.poster .obj{width:70%;margin:6cqi auto 0}
+.poster h4{margin-top:auto;font:500 12cqi/.96 var(--d-head);letter-spacing:-.055em}
+.poster p{font-size:3.8cqi;color:var(--d-muted);margin-top:3cqi}
+.poster .ft{display:flex;justify-content:space-between;align-items:center;margin-top:6cqi;padding-top:3cqi;border-top:.3cqi solid var(--d-gline);font:3cqi var(--d-mono);color:var(--d-muted)}
+.banner{aspect-ratio:1200/630;max-width:100%;border-radius:10px;overflow:hidden;container-type:inline-size;position:relative;color:var(--d-fg);font-family:var(--d-ui);box-shadow:0 0 0 1px var(--line-2);background:radial-gradient(60% 90% at 78% 40%,var(--d-glow),transparent 70%),var(--d-bg);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding:6cqi;gap:3cqi}
+.banner + .banner{margin-top:12px}
+.banner .lk{font-size:2.6cqi;margin-bottom:3cqi;color:var(--d-fg)}
+.banner h4{font:500 5.8cqi/1 var(--d-head);letter-spacing:-.05em}
+.banner p{font:1.9cqi var(--d-mono);color:var(--d-muted);margin-top:2.4cqi}
+.banner .obj{width:100%}
+.bstack{display:grid;gap:12px}
+
+.refs{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.refs li::before{content:"↗ ";color:var(--subtle);font-family:var(--f-mono)}
+
+.rec{border:1px solid var(--line-2);border-radius:20px;padding:clamp(18px,3vw,32px);display:grid;gap:24px;background:var(--panel)}
+.rec .verdict{font:500 clamp(24px,3.4vw,34px)/1.15 var(--f-head);letter-spacing:-.035em;max-width:28ch}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid3 > div{display:grid;gap:8px;align-content:start}
+.grid3 h4{font-size:16px}
+.grid3 ul{list-style:none;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.grid3 li{padding-inline-start:14px;position:relative}
+.grid3 li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:6px;height:1.5px;background:var(--subtle)}
+.steps{list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 13px/1.5 var(--f-mono);color:var(--subtle)}
+.steps b{font-weight:600}
+.steps span{color:var(--muted)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.objnote{margin:20px 0 0;font-size:14.5px;color:var(--muted);max-width:72ch}
+.objnote b{color:var(--fg)}
+.objopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0 16px}
+.oc{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);display:grid;grid-template-rows:auto auto 1fr}
+.oc .dk{background:radial-gradient(120% 90% at 50% 0%,#0B2A44,#05080F 70%);padding:20px;display:grid;place-items:center}
+.oc .dk svg{width:100%;max-width:160px;height:auto}
+.oc .lt{background:#F4F7FB;--obj-tint:.5;padding:12px;display:flex;gap:16px;justify-content:center;align-items:center}
+.oc .lt svg{width:64px;height:64px}
+.oc .lt svg+svg{width:32px;height:32px}
+.oc .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.oc h4{margin:0;font:600 16px var(--f-head);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oc .rec{font:500 10.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:5px 8px}
+.oc p{margin:0;font-size:13.5px;color:var(--muted)}
+.oc button{align-self:flex-start;margin-top:auto;font:500 12px/1 var(--f-mono);min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:none;color:var(--fg);cursor:pointer}
+.oc button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.oc button:focus-visible,.seg button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+[data-mode="light"] .halo{--obj-tint:.5}
+.objopts.one{grid-template-columns:1fr}
+@media (min-width:760px){.objopts.one .oc{grid-template-columns:1.1fr .8fr 1.5fr;grid-template-rows:auto}}
+.oc .tx ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);display:grid;gap:4px}
+.oc .tx ol b{color:var(--fg);font-weight:600}
+</style>
+
+<!-- Shared SVG symbols: the U lettermark and the glass U object -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Edtly's E geometry, rotated 90° counter-clockwise so the opening faces up: an E becomes a U. -->
+    <symbol id="uShape" viewBox="0 0 120 120"><path transform="rotate(-90 60 60)" d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z"/></symbol>
+    <symbol id="uPill" viewBox="0 0 120 120"><rect transform="rotate(-90 60 60)" x="45" y="45" width="50" height="30" rx="15"/></symbol>
+    <symbol id="edtlyE" viewBox="0 0 120 120"><path d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z"/></symbol>
+    <symbol id="edtlyPill" viewBox="0 0 120 120"><rect x="45" y="45" width="50" height="30" rx="15"/></symbol>
+    <filter id="bluG" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter><filter id="shuG" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter><clipPath id="cpuG"><path d="M0 90V15A15 15 0 0 1 30 15V75A15 15 0 0 0 45 90H75A15 15 0 0 0 90 75V15A15 15 0 0 1 120 15V90A30 30 0 0 1 90 120H30A30 30 0 0 1 0 90Z"/></clipPath><filter id="b2uG" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="b9uG" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="11"/></filter><linearGradient id="pduG" gradientUnits="userSpaceOnUse" x1="45" y1="25" x2="45" y2="75"><stop offset="0" stop-color="#DDF3FC"/><stop offset=".35" stop-color="#7FD3F5"/><stop offset="1" stop-color="#00A1E3"/></linearGradient><linearGradient id="kduG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#7FD3F5" stop-opacity=".7"/></linearGradient><linearGradient id="hduG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="50"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="fguG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120"><stop offset="0" stop-color="#D6E6F7" stop-opacity=".26"/><stop offset="1" stop-color="#D6E6F7" stop-opacity=".07"/></linearGradient><radialGradient id="rguG" gradientUnits="userSpaceOnUse" cx="60" cy="50" r="56"><stop offset="0" stop-color="#7FD3F5" stop-opacity=".6"/><stop offset=".55" stop-color="#7FD3F5" stop-opacity=".16"/><stop offset="1" stop-color="#7FD3F5" stop-opacity="0"/></radialGradient><radialGradient id="wguG" gradientUnits="userSpaceOnUse" cx="60" cy="50" r="48"><stop offset=".25" stop-color="#DDF3FC" stop-opacity=".95"/><stop offset=".6" stop-color="#7FD3F5" stop-opacity=".55"/><stop offset="1" stop-color="#7FD3F5" stop-opacity="0"/></radialGradient><radialGradient id="kguG" gradientUnits="userSpaceOnUse" cx="60" cy="50" r="95"><stop offset=".2" stop-color="#DDF3FC" stop-opacity=".95"/><stop offset=".5" stop-color="#7FD3F5" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></radialGradient>
+    <symbol id="uObj" viewBox="0 0 120 120"><g transform="translate(18 14) scale(.7)"><path d="M0 90V15A15 15 0 0 1 30 15V75A15 15 0 0 0 45 90H75A15 15 0 0 0 90 75V15A15 15 0 0 1 120 15V90A30 30 0 0 1 90 120H30A30 30 0 0 1 0 90Z" transform="translate(0 8)" fill="#00A1E3" opacity=".3" filter="url(#shuG)"/><path d="M0 90V15A15 15 0 0 1 30 15V75A15 15 0 0 0 45 90H75A15 15 0 0 0 90 75V15A15 15 0 0 1 120 15V90A30 30 0 0 1 90 120H30A30 30 0 0 1 0 90Z" fill="#00A1E3" style="fill-opacity:var(--obj-tint,0)"/><path d="M0 90V15A15 15 0 0 1 30 15V75A15 15 0 0 0 45 90H75A15 15 0 0 0 90 75V15A15 15 0 0 1 120 15V90A30 30 0 0 1 90 120H30A30 30 0 0 1 0 90Z" fill="url(#fguG)"/><path d="M0 90V15A15 15 0 0 1 30 15V75A15 15 0 0 0 45 90H75A15 15 0 0 0 90 75V15A15 15 0 0 1 120 15V90A30 30 0 0 1 90 120H30A30 30 0 0 1 0 90Z" fill="url(#rguG)"/><g clip-path="url(#cpuG)"><path d="M0 90V15A15 15 0 0 1 30 15V75A15 15 0 0 0 45 90H75A15 15 0 0 0 90 75V15A15 15 0 0 1 120 15V90A30 30 0 0 1 90 120H30A30 30 0 0 1 0 90Z" fill="none" stroke="url(#wguG)" stroke-width="10" filter="url(#b2uG)"/></g><path d="M0 90V15A15 15 0 0 1 30 15V75A15 15 0 0 0 45 90H75A15 15 0 0 0 90 75V15A15 15 0 0 1 120 15V90A30 30 0 0 1 90 120H30A30 30 0 0 1 0 90Z" fill="url(#hduG)"/><path d="M0 90V15A15 15 0 0 1 30 15V75A15 15 0 0 0 45 90H75A15 15 0 0 0 90 75V15A15 15 0 0 1 120 15V90A30 30 0 0 1 90 120H30A30 30 0 0 1 0 90Z" fill="none" stroke="url(#kguG)" stroke-width="1.3"/><rect x="45" y="25" width="30" height="50" rx="15.0" fill="#7FD3F5" opacity=".85" filter="url(#bluG)"/><rect x="45" y="25" width="30" height="50" rx="15.0" fill="url(#pduG)"/></g></symbol>
+    </defs>
+</svg>
+
+<div class="bar" role="region" aria-label="Preview controls">
+  <div class="bar-in">
+    <span class="bar-title">USTHB Library · Halo brand v7</span>
+    <span class="bar-label" id="lbl-mode">Mockups</span>
+    <div class="seg" role="group" aria-labelledby="lbl-mode">
+      <button type="button" data-mode="dark" aria-pressed="true">Dark</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mockup language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="root" data-mode="dark" data-lang="en">
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#research"><span>1</span>Research</a></li>
+      <li><a href="#audit"><span>2</span>UX audit</a></li>
+      <li><a href="#principles"><span>3</span>Principles</a></li>
+      <li><a href="#brand"><span>4</span>Halo brand</a></li>
+      <li><a href="#screens"><span>5</span>Screens</a></li>
+      <li><a href="#promo"><span>6</span>Posters</a></li>
+      <li><a href="#why"><span>7</span>Why Halo</a></li>
+      <li><a href="#next"><span>8</span>Next steps</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="intro">
+      <div class="status">
+        <span class="pill"><span class="dot"></span>Approved</span>
+        <span class="pill">v7 · 1 Dec 2026</span>
+        <span class="pill">No project files changed</span>
+      </div>
+      <h1>USTHB Library, redesigned</h1>
+      <p class="lede">One direction now: Halo. A calm navy night, one glow of USTHB blue, and frosted glass where it guides the eye. The UX audit is unchanged. Use the switches at the top to see every screen in light mode or in French.</p>
+      <div class="changes">
+        <b>What changed in v4</b>
+        <ul>
+          <li>The lettermark is now Edtly's exact E, turned a quarter turn into a U, so both apps share one family of icons</li>
+          <li>Headings use Host Grotesk; DM Sans stays for text and DM Mono for module codes</li>
+          <li>Kept from v3: Halo as the single direction, USTHB blue #00A1E3, no Micro Club in the brand, "Made by Adel HB" on the About page</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 1 RESEARCH -->
+    <section class="sec" id="research">
+      <div class="sec-head">
+        <p class="eyebrow">1 · Project research</p>
+        <h2>What the product is, and who it serves</h2>
+        <p>A free, static, offline catalog of Google Drive study material for the Faculty of Computer Science at USTHB. No accounts, no backend, no ads. Students find a module and open its drive in three taps or fewer.</p>
+      </div>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>1,340</b><span>published resources</span></div>
+        <div class="stat" role="listitem"><b>93</b><span>whole-year collection drives</span></div>
+        <div class="stat" role="listitem"><b>≈ 450</b><span>module entries across 18 tracks</span></div>
+        <div class="stat" role="listitem"><b>305</b><span>modules with at least one drive</span></div>
+        <div class="stat" role="listitem"><b>89%</b><span>tagged Cours + TD + Examens at once</span></div>
+        <div class="stat" role="listitem"><b>17%</b><span>with no academic year</span></div>
+      </div>
+      <div class="cols">
+        <div class="sub">
+          <h3>Audience</h3>
+          <dl class="kv">
+            <div><dt>Who</dt><dd>18 to 25 year-old CS students at USTHB: Licence (L1 to L3), Engineering (ING1 to ING5) and eight Masters. Taught in French, fluent in technical English.</dd></div>
+            <div><dt>Context</dt><dd>Mostly phones on weak 4G, often at night before an exam. Links reach them today through Telegram, Facebook and WhatsApp groups.</dd></div>
+            <div><dt>Job to be done</dt><dd>"Get me the right drive for this module, now."</dd></div>
+            <div><dt>Project</dt><dd>Independent student project, made by Adel HB. Not affiliated with USTHB.</dd></div>
+          </dl>
+        </div>
+        <div class="sub">
+          <h3>Core value proposition</h3>
+          <p class="prose"><strong>Every drive for your module, in one search, with no account and no ads, even offline.</strong> No competitor offers both the exact USTHB curriculum structure (tracks, years, semesters, module codes) and zero friction.</p>
+          <p class="prose">Default language note: the PRD (F12) still says French is the default, while the code (<span class="mono">src/i18n/config.ts</span>) and this brief say English. The proposal follows English and flags the PRD for an update.</p>
+        </div>
+      </div>
+      <div class="sub">
+        <h3>Competitive landscape</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>What it does well</th><th>Where it fails students</th><th>Lesson for us</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Telegram, Facebook and WhatsApp groups</strong><br><span class="muted">the real competitor</span></td><td>Instant, social, push notifications, already installed.</td><td>Unsearchable, links rot, you must know the group and join it, no structure by module.</td><td>Win on findability. Reach students inside those groups with share cards and campus posters.</td></tr>
+              <tr><td><strong>Trésor</strong> <span class="mono muted">tresor.cse.club</span><br><span class="muted">club-run, same category</span></td><td>The repository already credits it for the centered, search-first hero.</td><td>Could not be inspected first-hand: the site served a bot-verification wall during research, so no claims are made about its current UI.</td><td>Same model, so identity and depth must differentiate: offline, exact tracks, a brand students remember.</td></tr>
+              <tr><td><strong>Edtly</strong><br><span class="muted">USTHB CS student tool</span></td><td>A simple, confident lettermark that students already recognize.</td><td>Not a resource library, so not a direct competitor.</td><td>Share its logo language so USTHB student tools feel like one family.</td></tr>
+              <tr><td><strong>GitHub drive repos</strong><br><span class="muted">ESI SBA octolib, ESI Lib</span></td><td>Open, versioned, organized by level and module.</td><td>A folder tree in a README: no search, no phone UX, intimidating for non-developers.</td><td>Structure alone is not a product. Presentation and search are the product.</td></tr>
+              <tr><td><strong>Studocu, Acemate</strong><br><span class="muted">global platforms with USTHB pages</span></td><td>Volume, polish, AI study tools.</td><td>Account walls, upsells, generic taxonomy that does not match USTHB tracks.</td><td>Say "no account, no ads" out loud. It is a brand promise, not a footnote.</td></tr>
+              <tr><td><strong>finfo.usthb.dz</strong><br><span class="muted">official faculty site</span></td><td>Authoritative programs, timetables and exam schedules.</td><td>No study material, dated interface.</td><td>Link to it. Never look like it, so nobody mistakes us for an official service.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sub">
+        <h3>Design trends that matter here (late 2026)</h3>
+        <div class="trends">
+          <div class="trend"><h4>Command-first utility</h4><p>Raycast, Linear and Arc made search and ⌘K the main navigation, not a feature.</p><p class="take">Search stays the hero; results rank by context.</p></div>
+          <div class="trend"><h4>Translucency with purpose</h4><p>Since Apple's Liquid Glass (2025), frosted layers signal depth. Used everywhere, they blur hierarchy and slow cheap phones.</p><p class="take">Glass on chrome and heroes; content stays solid.</p></div>
+          <div class="trend"><h4>Tinted darks</h4><p>Navy darks replace flat greys. They feel premium and are easier on eyes at night.</p><p class="take">Neutrals tinted toward USTHB blue.</p></div>
+          <div class="trend"><h4>Mono as data</h4><p>Codes, counts and dates in monospace with tabular figures read as trustworthy data.</p><p class="take">Module codes remain the visual anchor.</p></div>
+          <div class="trend"><h4>Grotesk headlines</h4><p>Characterful grotesks for titles over a calm geometric text face: personality where it is read once, comfort where it is read often.</p><p class="take">Host Grotesk on titles, DM Sans everywhere else.</p></div>
+          <div class="trend"><h4>Bilingual by design</h4><p>French runs 15 to 25% longer than English. Systems now design for the longer language first.</p><p class="take">Size labels for French; keep logical CSS for future Arabic.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 AUDIT -->
+    <section class="sec" id="audit">
+      <div class="sec-head">
+        <p class="eyebrow">2 · UX audit · unchanged</p>
+        <h2>Ten issues, ranked by how much they slow a student down</h2>
+        <p>Observed on the live site at 1280 px and 375 px, in both languages, and measured against the catalog data. Severity reflects impact on the "three taps to a drive" goal.</p>
+      </div>
+      <div class="audit">
+        <div class="finding"><span class="sev h">High</span><div><h4>Modules are buried on track-year pages</h4><p class="ev">L2 ACAD shows 18 "Complete drives" rows before the first module tile. The 14 tiles start about 1,900 px down a 3,180 px page.</p></div><p class="fix">Semester grid first, current semester open. Collections collapse to 3 rows plus "All 18 drives".</p></div>
+        <div class="finding"><span class="sev h">High</span><div><h4>Rows look identical</h4><p class="ev">462 of 1,340 resources share their title with another. L2 ACAD lists "ACAD L2 S3: examens (2023-2024)" three times with nothing to tell them apart.</p></div><p class="fix">Show what differs: source, group (ACAD B, C), folder or file, date added. Merge true duplicates into one row with "3 sources".</p></div>
+        <div class="finding"><span class="sev h">High</span><div><h4>Search ignores who is searching</h4><p class="ev">"algo" ranks M1 IV Algorithmique first and L1 ALGO1 fourth, the PRD's own L1 persona. "ALGO REP" appears three times for three Masters. Results show no drive counts.</p></div><p class="fix">Boost the saved track and earlier cycles, show counts, merge same-name modules into one result with track chips.</p></div>
+        <div class="finding"><span class="sev h">High</span><div><h4>Type chips carry no signal</h4><p class="ev">89% of resources carry Cours, TD and Examens together, so most rows show the same three colored chips. THL filters read Lectures 14, Tutorials 13, Exams 14.</p></div><p class="fix">Label bundles once as "Full module drive". Show type chips only when they distinguish. Filters become All, Exams only, Solutions.</p></div>
+        <div class="finding"><span class="sev m">Medium</span><div><h4>First visit has no proof and no next step</h4><p class="ev">Without a saved track the home page is one hero card, then the footer. Nothing shows size, freshness or what is new.</p></div><p class="fix">One proof line (1,340 drives · 305 modules · synced every 6 h), a "New this week" strip, the track picker inline.</p></div>
+        <div class="finding"><span class="sev m">Medium</span><div><h4>Contributing is hidden on phones</h4><p class="ev">Phone tabs are Home, Browse, Favorites, Settings. Contribute lives only in the footer, yet the catalog grows only through contributions.</p></div><p class="fix">Tabs become Home, Browse, Saved, Share. Theme and language move to a sheet from the top bar.</p></div>
+        <div class="finding"><span class="sev m">Medium</span><div><h4>The identity says nothing about USTHB</h4><p class="ev">The current look borrows Mass's glass and chrome but pairs it with a rounded Varela wordmark that clashes with the Geist UI, and a mark few students read as USTHB.</p></div><p class="fix">The Halo brand below: USTHB blue and a U lettermark that completes the word USTHB.</p></div>
+        <div class="finding"><span class="sev m">Medium</span><div><h4>Freshness is unclear</h4><p class="ev">224 resources (17%) have no academic year and sit among dated ones.</p></div><p class="fix">An explicit "Year unknown" badge, sorted last, and a nudge in the contribution form.</p></div>
+        <div class="finding"><span class="sev l">Low</span><div><h4>Year shortcuts crowd the phone hero</h4><p class="ev">Ten mono pills wrap onto three rows under the search field. ING1 to ING5 take a full row although Licence is the largest audience.</p></div><p class="fix">A Licence, Engineering, Master switch, then that cycle's years.</p></div>
+        <div class="finding"><span class="sev l">Low</span><div><h4>Report links compete with titles</h4><p class="ev">"Wrong or outdated? Tell us" sits directly under every page title.</p></div><p class="fix">Move it to the row overflow menu and the end of the page.</p></div>
+      </div>
+      <div class="sub">
+        <h3>Keep what already works</h3>
+        <ul class="keep">
+          <li>Search first, ⌘K everywhere</li><li>No login, no ads, no cookies</li><li>Offline PWA</li><li>Mono module codes as anchor</li><li>AA-checked color tokens</li><li>Bottom tab bar on phones</li><li>Logical CSS properties (RTL-ready)</li><li>Static, free hosting</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 PRINCIPLES -->
+    <section class="sec" id="principles">
+      <div class="sec-head">
+        <p class="eyebrow">3 · Principles</p>
+        <h2>The rules underneath the brand</h2>
+        <p>These fix the audit's high-severity issues and keep every screen clear on phone and desktop.</p>
+      </div>
+      <ul class="principles">
+        <li><b>One job per screen</b><span>Home finds, track picks a module, module picks a drive. Anything else moves down or out.</span></li>
+        <li><b>Show what differs</b><span>Hide what repeats across rows. Surface source, group and year instead.</span></li>
+        <li><b>Personal after the first visit</b><span>A saved track turns home into "your modules this semester", with recents.</span></li>
+        <li><b>Contribution is a tab</b><span>Sharing a drive is one tap from anywhere, not a footer link.</span></li>
+        <li><b>Proof over decoration</b><span>Counts and freshness earn trust. Decoration only frames them.</span></li>
+        <li><b>Dark, English, French one tap away</b><span>Dark by default for night study. Labels sized for French, the longer language.</span></li>
+        <li><b>Glass with a budget</b><span>Real blur only on the top bar, tab bar, sheets and the hero. Cards and rows use pre-mixed translucent fills, so mid-range Android phones stay smooth.</span></li>
+        <li><b>Desktop scales up</b><span>A fluid root size (16 px at 1280, up to 22 px at 2560) enlarges everything, so a large screen shows the same calm layout bigger. Grids add at most one column.</span></li>
+      </ul>
+      <div class="flow">
+        <div class="flow-col">
+          <h4>Track-year page today</h4>
+          <ol>
+            <li>Header, breadcrumbs, report link</li>
+            <li class="bad">Complete drives: 18 rows<small>Three share one identical title</small></li>
+            <li>Semester 3 · 7 modules</li>
+            <li>Semester 4 · 7 modules</li>
+          </ol>
+        </div>
+        <div class="flow-col">
+          <h4>Proposed</h4>
+          <ol>
+            <li>Header with "Set as my track"</li>
+            <li class="good">Semester switch S3 | S4, current first<small>Module grid visible without scrolling on phones</small></li>
+            <li>Full-year drives: 3 shown<small>"All 18 drives" opens the full list, grouped by source</small></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 BRAND -->
+    <section class="sec" id="brand">
+      <div class="sec-head">
+        <p class="eyebrow">4 · Brand identity</p>
+        <h2>Halo</h2>
+        <p>A quiet night sky over the campus, with one source of light in USTHB blue. Calm, premium and focused, so the drives and module codes stay the clearest thing on screen.</p>
+      </div>
+      <div class="board halo">
+        <div class="cols">
+          <dl class="kv">
+            <div><dt>Concept</dt><dd>Near-black navy, a soft halo of USTHB blue above the content, and frosted glass only where it guides the eye: the sidebar, the hero and the tab bar. The lettermark in frosted glass, its inner walls lit by the blue book, is the one sculptural object, as the lightning bolt is in your Mass reference.</dd></div>
+            <div><dt>Personality</dt><dd><span class="chips"><span>Calm</span><span>Premium</span><span>Focused</span><span>Proudly USTHB</span><span>Student-made</span></span></dd></div>
+            <div><dt>Positioning</dt><dd>"The library of USTHB students." It looks like a polished product while saying plainly that it is an independent student project.</dd></div>
+            <div><dt>Voice</dt><dd>Short, direct, friendly. "Find your courses. Ace your exams." In French, students are addressed with "tu".</dd></div>
+          </dl>
+          <div>
+            <p class="board-label">Primary lockup</p>
+            <div class="logos">
+              <div class="lg dark" style="min-height:200px"><span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="#EEF3FA"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span><small>Primary, on dark</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <p class="board-label">Logo · the U lettermark</p>
+          <div class="build">
+            <figure>
+              <svg viewBox="-8 -8 80 80" aria-label="Lettermark construction">
+                <g stroke="#7FD3F5" stroke-opacity=".35" stroke-width=".3" fill="none"><path d="M-8 0H72M-8 64H72M0 -8V72M64 -8V72M16 -8V72M48 -8V72M24 -8V72M40 -8V72M-8 48H72M-8 13.3H72M-8 40H72"/><circle cx="8" cy="8" r="8"/><circle cx="56" cy="8" r="8"/><circle cx="16" cy="48" r="16"/><circle cx="48" cy="48" r="16"/></g>
+                <use href="#uShape" width="64" height="64" fill="#EEF3FA" opacity=".9"/><use href="#uPill" width="64" height="64" fill="#00A1E3"/>
+              </svg>
+              <figcaption><b>Construction</b>Edtly's E, unchanged, turned a quarter turn so it opens upward. Same 120-unit grid: 30-unit strokes, 15-radius round caps, 30-radius outer corners, a 30 × 50 pill. Nothing is redrawn, so the two marks are exact siblings.</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 120 64" aria-label="Lettermark becomes the U of USTHB"><use href="#uShape" x="0" y="6" width="52" height="52" fill="#EEF3FA"/><use href="#uPill" x="0" y="6" width="52" height="52" fill="#00A1E3"/><text x="56" y="46" font-family="Host Grotesk, sans-serif" font-weight="700" font-size="38" letter-spacing="-1.5" fill="#EEF3FA">STHB</text></svg>
+              <figcaption><b>Reads as USTHB</b>Like Edtly's E, the mark is the first letter of the word. The open cup is the U; the pill inside stands up like a book on its shelf.</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 120 120" aria-label="Brand object: the U in glass" style="max-width:180px"><use class="o" href="#uObj"/></svg>
+              <figcaption><b>Brand object</b>The same mark, upright, in glass lit by its blue book. Used once per hero, poster or banner.</figcaption>
+            </figure>
+          </div>
+          <p class="objnote"><b>Chosen: Glow.</b> The U stands upright in frosted glass, and the walls facing the book catch its light. It uses the same recipe as the glass panels in the UI, so the object and the interface read as one system. In light mode a 50% brand tint sits under the glass so it never washes out.</p>
+          <div class="objopts one"><div class="oc"><div class="dk"><svg viewBox="0 0 120 120" aria-label="Glow brand object, dark"><use href="#uObj"/></svg></div><div class="lt"><svg viewBox="0 0 120 120" aria-label="Glow brand object, light, 64 px"><use href="#uObj"/></svg><svg viewBox="0 0 120 120" aria-label="Glow brand object, light, 32 px"><use href="#uObj"/></svg></div><div class="tx"><h4>Glow <span class="rec">Chosen</span></h4><p>Layers, back to front:</p><ol><li><b>Shadow</b>: soft, brand-tinted, 8 units below</li><li><b>Body</b>: frosted: chrome tint from 26% at the top to 7% at the bottom</li><li><b>Inner light</b>: radial glow from the book, 60% at its centre</li><li><b>Inner walls</b>: the 10-unit edge facing the book catches its light, fading out within 48 units</li><li><b>Top highlight</b>: white 20% over the top 40%</li><li><b>Edge</b>: 1.3-unit hairline, bright near the book, 35% white elsewhere</li><li><b>Book</b>: pale to glow to brand gradient with a soft bloom</li></ol></div></div></div>
+          <div class="logos">
+            <div class="lg dark"><span class="lk sm"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="#EEF3FA"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span><small>Lockup, dark</small></div>
+            <div class="lg light"><span class="lk sm"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="#0A1220"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span><small>Lockup, light</small></div>
+            <div class="lg blue"><span class="lk sm"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="#03121C"/><use href="#uPill" fill="#FFFFFF"/></svg>STHB<span class="l">Library</span></span><small>One color, on USTHB blue</small></div>
+            <div class="lg dark">
+              <div class="sizes">
+                <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0070C0"/><use href="#uShape" x="11" y="11" width="42" height="42" fill="#FFFFFF"/><use href="#uPill" x="11" y="11" width="42" height="42" fill="#FFFFFF"/></svg>
+                <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0070C0"/><use href="#uShape" x="11" y="11" width="42" height="42" fill="#FFFFFF"/><use href="#uPill" x="11" y="11" width="42" height="42" fill="#FFFFFF"/></svg>
+                <svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0070C0"/><use href="#uShape" x="9" y="9" width="46" height="46" fill="#FFFFFF"/></svg>
+              </div>
+              <small>App icon · 32 · 16 px</small>
+            </div>
+          </div>
+          <div class="build">
+            <figure>
+              <div style="display:flex;justify-content:center;gap:20px;align-items:center;padding:8px 0">
+                <svg viewBox="0 0 64 64" width="88" height="88" aria-label="Edtly app icon"><rect width="64" height="64" rx="15" fill="#D03232"/><use href="#edtlyE" x="11" y="11" width="42" height="42" fill="#FFFFFF"/><use href="#edtlyPill" x="11" y="11" width="42" height="42" fill="#FFFFFF"/></svg>
+                <svg viewBox="0 0 64 64" width="88" height="88" aria-label="USTHB Library app icon"><rect width="64" height="64" rx="15" fill="#0070C0"/><use href="#uShape" x="11" y="11" width="42" height="42" fill="#FFFFFF"/><use href="#uPill" x="11" y="11" width="42" height="42" fill="#FFFFFF"/></svg>
+              </div>
+              <figcaption><b>One family of apps</b>Same tile (64 grid, 15 radius), same glyph, same scale and padding. Edtly is the red E; USTHB Library is the blue U. On a phone home screen they read as siblings.</figcaption>
+            </figure>
+            <figure>
+              <div style="display:grid;gap:14px;justify-items:center;padding:14px 0;background:#0B0B0D;border-radius:10px">
+                <span class="lk sm" style="color:#F2F2F2"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#edtlyE" fill="#F2F2F2"/><use href="#edtlyPill" fill="#F06A6A"/></svg><span style="font-weight:500;letter-spacing:-.02em">dtly</span></span>
+                <span class="lk sm" style="color:#EEF3FA"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="#EEF3FA"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span>
+              </div>
+              <figcaption><b>Wordmarks side by side</b>Both use the glyph as the first letter, white with a colored pill. Edtly's pill is coral; ours is USTHB blue.</figcaption>
+            </figure>
+          </div>
+          <ul class="donts">
+            <li>Never use USTHB's official emblem or seal alongside or inside the mark</li>
+            <li>Never recolor the book: it is always USTHB blue, or white on blue</li>
+            <li>Never set the lockup as "USTHB" plus a separate U: the mark is the U</li>
+            <li>Always keep "Independent student project. Not affiliated with USTHB." in the footer</li>
+          </ul>
+        </div>
+
+        <div class="pal">
+          <p class="board-label">Palette · contrast against the dark canvas, then the light one</p>
+          <div class="pal-row">
+            <div class="sw"><div class="chip" style="background:#05080F;color:#EEF3FA">canvas</div><div class="meta"><b>Abyss</b><code>#05080F</code><span>Background</span></div></div>
+            <div class="sw"><div class="chip" style="background:#0C1320;color:#EEF3FA">surface</div><div class="meta"><b>Deep navy</b><code>#0C1320</code><span>Cards, hero, sidebar</span></div></div>
+            <div class="sw"><div class="chip" style="background:#EEF3FA;color:#05080F">18:1</div><div class="meta"><b>Starlight</b><code>#EEF3FA</code><span>Primary text, logo</span></div></div>
+            <div class="sw"><div class="chip" style="background:#9AA6BD;color:#05080F">8.2:1</div><div class="meta"><b>Mist</b><code>#9AA6BD</code><span>Secondary text</span></div></div>
+            <div class="sw"><div class="chip" style="background:#00A1E3;color:#04121C">6.9:1</div><div class="meta"><b>USTHB blue</b><code>#00A1E3</code><span>Brand: logo book, glow, focus</span></div></div>
+            <div class="sw"><div class="chip" style="background:#0070C0;color:#FFFFFF">5.2:1</div><div class="meta"><b>Action blue</b><code>#0070C0</code><span>Primary buttons, white text</span></div></div>
+            <div class="sw"><div class="chip" style="background:#7FD3F5;color:#05080F">12:1</div><div class="meta"><b>Glow</b><code>#7FD3F5</code><span>Links, active labels</span></div></div>
+            <div class="sw"><div class="chip" style="background:#C9D6EA;color:#05080F">13.6:1</div><div class="meta"><b>Chrome</b><code>#C9D6EA</code><span>Accent: glass object edges</span></div></div>
+          </div>
+          <div class="pal-row">
+            <div class="sw"><div class="chip" style="background:#F4F7FB;color:#0A1220">light canvas</div><div class="meta"><b>Daylight</b><code>#F4F7FB</code><span>Light background</span></div></div>
+            <div class="sw"><div class="chip" style="background:#0A1220;color:#F4F7FB">17.5:1</div><div class="meta"><b>Ink navy</b><code>#0A1220</code><span>Light primary text, logo</span></div></div>
+            <div class="sw"><div class="chip" style="background:#4A5670;color:#FFFFFF">6.8:1</div><div class="meta"><b>Slate</b><code>#4A5670</code><span>Light secondary text</span></div></div>
+            <div class="sw"><div class="chip" style="background:#006CA8;color:#FFFFFF">5.3:1</div><div class="meta"><b>Blue 700</b><code>#006CA8</code><span>Light buttons and links</span></div></div>
+            <div class="sw"><div class="chip" style="background:#00A1E3;color:#04121C">fill only</div><div class="meta"><b>USTHB blue</b><code>#00A1E3</code><span>Logo and glow only in light: 2.7:1 as text</span></div></div>
+          </div>
+        </div>
+
+        <div class="type">
+          <p class="board-label">Typography · Host Grotesk + DM Sans + DM Mono</p>
+          <div class="spec" style="font-family:'Host Grotesk',var(--f-ui)"><div class="who"><span>Headings · Host Grotesk 500 · −4%</span><span>Hero, page and section titles, logo</span></div><p style="font-size:clamp(32px,4.6vw,50px);font-weight:500;letter-spacing:-.045em;line-height:1">Your semester, one search away.</p></div>
+          <div class="spec" style="font-family:'DM Sans',var(--f-ui)"><div class="who"><span>Text and UI · DM Sans 400/500/600</span><span>Body, buttons, labels, inputs</span></div><p style="font-size:16px">Théorie des langages : séries de TD, EMD et corrigés, partagés par les étudiants. Ouvre le drive en un geste.</p></div>
+          <div class="spec" style="font-family:'DM Mono',var(--f-mono)"><div class="who"><span>Codes and data · DM Mono 500</span><span>Module codes, counts, years</span></div><p style="font-size:18px;font-weight:500">ALGO1 · SYS.EXP1 · META.H · 2024–25 · 14 drives</p></div>
+          <p class="scale"><span>52/52 hero</span><span>32/36 page title</span><span>22/28 section</span><span>16/24 body (DM Sans)</span><span>13/18 meta</span><span>codes 1.1× body (DM Mono)</span></p>
+          <p class="board-label" style="margin-top:12px">Grotesks considered for headings</p>
+          <div class="groteks">
+            <div class="gk pick"><span class="s" style="font-family:'Host Grotesk';font-weight:600">Ace your exams.</span><b>Host Grotesk · chosen</b><p>A contemporary grotesk with calm, slightly squared curves: the quiet, premium headings of your Mass reference. Weights 300 to 800, full French accents, free. Its sturdy bold sits well beside the rounded U.</p></div>
+            <div class="gk"><span class="s" style="font-family:'Space Grotesk';font-weight:600">Ace your exams.</span><b>Space Grotesk</b><p>More technical character, but its quirky letterforms compete with the module codes for attention.</p></div>
+            <div class="gk"><span class="s" style="font-family:'Schibsted Grotesk';font-weight:600">Ace your exams.</span><b>Schibsted Grotesk</b><p>Strong and editorial, built for news headlines. Reads more newspaper than study tool.</p></div>
+            <div class="gk"><span class="s" style="font-family:'Hanken Grotesk';font-weight:600">Ace your exams.</span><b>Hanken Grotesk</b><p>Friendly and neutral, but has little character at display sizes.</p></div>
+          </div>
+          <p class="note">Host Grotesk and DM Sans are close relatives, so contrast comes from size, weight and tracking: headings at 500 with −4% tracking, text at 400 with normal spacing. DM Mono stays for module codes because it is DM Sans's own monospace. Host Grotesk 700 also sets the wordmark.</p>
+        </div>
+
+        <div class="sub">
+          <p class="board-label">UI visual language</p>
+          <ul class="rules">
+            <li><b>Light</b><span>One radial halo of USTHB blue above the content on each page. Never more than one glow per screen.</span></li>
+            <li><b>Glass</b><span>Sidebar, hero, top bar and floating tab bar. A 1 px inner border and a top highlight define each panel.</span></li>
+            <li><b>Shape</b><span>16 to 20 px radius on panels, 10 to 12 px on buttons, 999 px on filters. The same soft corners as the lettermark.</span></li>
+            <li><b>Tiles</b><span>Module codes in DM Mono over a soft blue corner glow, like Mass's image grid without images to download.</span></li>
+            <li><b>Color use</b><span>USTHB blue for the brand, glow and focus. Action blue for buttons. Everything else is navy and white.</span></li>
+            <li><b>Motion</b><span>The halo drifts a few pixels on scroll; cards lift 2 px on hover. Static under reduced motion.</span></li>
+            <li><b>Credit</b><span>"Made by Adel HB" stays on the About page. The footer keeps the independent-project disclaimer.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 SCREENS -->
+    <section class="sec" id="screens">
+      <div class="sec-head">
+        <p class="eyebrow">5 · Screens</p>
+        <h2>Desktop fills the screen; phone stays one-handed</h2>
+        <p>Desktop screens are drawn at 1440 × 900 and scale with the window. Toggle light mode and French at the top.</p>
+      </div>
+
+      <div class="halo" style="display:grid;gap:28px">
+        <figure style="margin:0">
+          <div class="frame"><div class="frame-top"><i></i><i></i><i></i><span>library.microclub.info/en/</span></div>
+            <div class="desk" aria-label="Desktop home mockup">
+              <aside class="side">
+                <span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="currentColor"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span>
+                <div class="nav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg><span data-fr="Accueil">Home</span></div>
+                <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 1 2-5z"/></svg><span data-fr="Parcourir">Browse</span></div>
+                <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-fr="Enregistrés">Saved</span></div>
+                <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-fr="Réglages">Settings</span></div>
+                <div class="div"></div>
+                <span class="lab" data-fr="Ton parcours">Your track</span>
+                <div class="trk">L2 ACAD <span>S3</span></div>
+                <span class="lab" data-fr="Cycles">Programs</span>
+                <div class="nav">Licence</div><div class="nav" data-fr="Ingénieur">Engineering</div><div class="nav">Master</div>
+                <div class="share"><b data-fr="Tu as un drive utile ?">Got a useful drive?</b><small data-fr="Partage-le en une minute.">Share it in one minute.</small><span data-fr="Partager">Share a drive</span></div>
+              </aside>
+              <div class="main">
+                <div class="top"><h5 data-fr="Accueil">Home</h5><span class="tsearch"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-fr="Rechercher">Search</span><kbd>⌘K</kbd></span></div>
+                <div class="hero">
+                  <span class="ey" data-fr="L2 ACAD · Semestre 3">L2 ACAD · Semester 3</span>
+                  <h6 data-fr="Ton semestre,<br>à une recherche.">Your semester,<br>one search away.</h6>
+                  <div class="hsearch"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-fr="Cherche un module, ex. THL">Search a module, e.g. THL</span><kbd>/</kbd></div>
+                  <svg class="hobj" viewBox="0 0 120 120" aria-hidden="true"><use class="o" href="#uObj"/></svg>
+                </div>
+                <div class="shead"><b data-fr="Tes modules">Your modules</b><span data-fr="7 modules · 92 drives">7 modules · 92 drives</span></div>
+                <div class="grid4">
+                  <div class="tile"><div class="face">ALGO.S.D<i>15</i></div><span class="nm" data-fr="Algorithmique et SD">Algorithms and Data Structures</span><span class="mt">S3</span></div>
+                  <div class="tile"><div class="face">ARCHI1<i>15</i></div><span class="nm" data-fr="Architecture des ordinateurs 1">Computer Architecture 1</span><span class="mt">S3</span></div>
+                  <div class="tile"><div class="face">SYS.INFO<i>15</i></div><span class="nm" data-fr="Systèmes d'information">Information Systems</span><span class="mt">S3</span></div>
+                  <div class="tile"><div class="face">LOG.MATH<i>15</i></div><span class="nm" data-fr="Logique mathématique">Mathematical Logic</span><span class="mt">S3</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="cap">Desktop home for a returning student. The sidebar's bottom card (Mass's "Endorsed by" slot) asks for contributions instead.</figcaption>
+        </figure>
+
+        <figure style="margin:0">
+          <div class="frame"><div class="frame-top"><i></i><i></i><i></i><span>library.microclub.info/en/informatique/m/acad-thl/</span></div>
+            <div class="desk" aria-label="Desktop module page mockup">
+              <aside class="side">
+                <span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="currentColor"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span>
+                <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg><span data-fr="Accueil">Home</span></div>
+                <div class="nav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 1 2-5z"/></svg><span data-fr="Parcourir">Browse</span></div>
+                <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-fr="Enregistrés">Saved</span></div>
+                <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-fr="Réglages">Settings</span></div>
+                <div class="div"></div>
+                <span class="lab" data-fr="Ton parcours">Your track</span>
+                <div class="trk">L2 ACAD <span>S3</span></div>
+                <span class="lab" data-fr="Cycles">Programs</span>
+                <div class="nav">Licence</div><div class="nav" data-fr="Ingénieur">Engineering</div><div class="nav">Master</div>
+                <div class="share"><b data-fr="Tu as un drive utile ?">Got a useful drive?</b><small data-fr="Partage-le en une minute.">Share it in one minute.</small><span data-fr="Partager">Share a drive</span></div>
+              </aside>
+              <div class="main">
+                <div class="top"><span class="crumb">Informatique / L2 ACAD / S4 / <b>THL</b></span><span class="tsearch"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-fr="Rechercher">Search</span><kbd>⌘K</kbd></span></div>
+                <div class="mhead">
+                  <span class="mcode">THL</span>
+                  <div class="minfo"><h6 data-fr="Théorie des langages">Formal Language Theory</h6><span data-fr="L2 ACAD · Semestre 4 · 14 drives · ajouté nov. 2026">L2 ACAD · Semester 4 · 14 drives · added Nov 2026</span></div>
+                  <div class="mact"><span class="btn ghost" data-fr="☆ Enregistrer">☆ Save</span><span class="btn" data-fr="+ Ajouter un drive">+ Add a drive</span></div>
+                </div>
+                <div class="mbody">
+                  <div>
+                    <div class="filt"><span class="on" data-fr="Tout 14">All 14</span><span data-fr="Examens 3">Exams only 3</span><span data-fr="Corrigés 1">Solutions 1</span><span data-fr="Toutes les années ▾">All years ▾</span></div>
+                    <div class="rows">
+                      <div class="rrow"><span class="k" data-fr="Drive complet">Full drive</span><span class="t">Théorie des langages (ACAD B)<small data-fr="Dossier · groupe B">Folder · group B</small></span><span class="y">2024–25</span><span class="go" data-fr="Ouvrir ↗">Open ↗</span></div>
+                      <div class="rrow"><span class="k" data-fr="Drive complet">Full drive</span><span class="t">Théorie des langages (ACAD C)<small data-fr="Dossier · groupe C">Folder · group C</small></span><span class="y">2024–25</span><span class="go" data-fr="Ouvrir ↗">Open ↗</span></div>
+                      <div class="rrow"><span class="k" data-fr="Examens + corrigés">Exams + solutions</span><span class="t">EMD 2023–2024 + corrigés<small data-fr="Fichier · 3 sources">File · 3 sources</small></span><span class="y">2023–24</span><span class="go" data-fr="Ouvrir ↗">Open ↗</span></div>
+                    </div>
+                  </div>
+                  <div class="rail">
+                    <div class="h"><b data-fr="Drives de l'année">Full-year drives</b><span data-fr="Tout voir 18">See all 18</span></div>
+                    <div class="coll"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg></i><span>ACAD B L2 2024–25<small data-fr="S3 et S4">S3 and S4</small></span></div>
+                    <div class="coll"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg></i><span>ACAD C L2 2024–25<small data-fr="S3 et S4">S3 and S4</small></span></div>
+                    <div class="coll"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg></i><span data-fr="Examens S4 2023–24<small>3 sources</small>">S4 exams 2023–24<small>3 sources</small></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="cap">Desktop module page. Rows say what differs (group, file or folder, number of sources); full-year drives move to a side column with "See all 18".</figcaption>
+        </figure>
+
+        <div class="phones">
+          <figure>
+            <div class="phone"><div class="screen" aria-label="Phone home mockup">
+              <div class="sb"><span>9:41</span><span>4G</span></div>
+              <div class="ptop"><span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="currentColor"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span><span class="s"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></div>
+              <div class="pbody">
+                <div class="phello"><span class="pmeta">L2 ACAD</span><b data-fr="Ton semestre,<br>à une recherche.">Your semester,<br>one search away.</b></div>
+                <div class="pseg"><b data-fr="Tes modules">Your modules</b><span><i class="on">S3</i><i>S4</i></span></div>
+                <div class="pgrid"><div class="ptile">ALGO.S.D<i>15</i></div><div class="ptile">ARCHI1<i>15</i></div><div class="ptile">SYS.INFO<i>15</i></div><div class="ptile">LOG.MATH<i>15</i></div></div>
+                <div class="pseg"><b data-fr="Récemment ouverts">Recently opened</b></div>
+                <div class="prec"><i>THL</i><span>EMD 2023–24<small data-fr="il y a 2 h">2 h ago</small></span></div>
+              </div>
+              <div class="ptabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg><span data-fr="Accueil">Home</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 1 2-5z"/></svg><span data-fr="Parcourir">Browse</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-fr="Enregistrés">Saved</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-fr="Partager">Share</span></span></div>
+            </div></div>
+            <figcaption class="cap">Phone home, returning student.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><div class="screen" aria-label="Phone module page mockup">
+              <div class="sb"><span>9:41</span><span>4G</span></div>
+              <div class="ptop"><span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="currentColor"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span><span class="s"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></div>
+              <div class="pbody">
+                <span class="pmeta">L2 ACAD · S4</span>
+                <div class="pcode">THL</div>
+                <p class="pname" data-fr="Théorie des langages">Formal Language Theory</p>
+                <span class="pmeta" data-fr="14 drives · ajouté nov. 2026">14 drives · added Nov 2026</span>
+                <div class="pfilt"><span class="on" data-fr="Tout">All</span><span data-fr="Examens">Exams</span><span data-fr="Corrigés">Solutions</span></div>
+                <div class="pcard"><span class="k" data-fr="Drive complet">Full module drive</span><span class="h">Théorie des langages (ACAD B)</span><span class="row"><span data-fr="2024–25 · dossier">2024–25 · folder</span><span class="go" data-fr="Ouvrir ↗">Open ↗</span></span></div>
+                <div class="pcard"><span class="k" data-fr="Examens + corrigés">Exams + solutions</span><span class="h">EMD 2023–2024 + corrigés</span><span class="row"><span data-fr="2023–24 · 3 sources">2023–24 · 3 sources</span><span class="go" data-fr="Ouvrir ↗">Open ↗</span></span></div>
+              </div>
+              <div class="ptabs"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg><span data-fr="Accueil">Home</span></span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 1 2-5z"/></svg><span data-fr="Parcourir">Browse</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-fr="Enregistrés">Saved</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-fr="Partager">Share</span></span></div>
+            </div></div>
+            <figcaption class="cap">Phone module page. Floating glass tab bar.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 PROMO -->
+    <section class="sec" id="promo">
+      <div class="sec-head">
+        <p class="eyebrow">6 · Posters and banners</p>
+        <h2>One object, one line, one address</h2>
+        <p>The glass U carries every campaign. Each piece says one thing.</p>
+      </div>
+      <div class="promo halo">
+        <figure>
+          <div class="poster">
+            <span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="currentColor"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span>
+            <svg class="obj" viewBox="0 0 120 120" aria-hidden="true"><use class="o" href="#uObj"/></svg>
+            <h4 data-fr="Chaque drive.<br>Une recherche.">Every drive.<br>One search.</h4>
+            <p data-fr="Informatique USTHB · gratuit · hors ligne · sans compte">USTHB Computer Science · free · offline · no login</p>
+            <div class="ft"><span>library.microclub.info</span><span data-fr="Projet étudiant">Student project</span></div>
+          </div>
+          <figcaption>A3 campus poster, exam season.</figcaption>
+        </figure>
+        <div class="bstack">
+          <figure style="margin:0;display:grid;gap:8px">
+            <div class="banner">
+              <div><span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="currentColor"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span><h4 data-fr="Trouve tes cours.<br>Réussis tes examens.">Find your courses.<br>Ace your exams.</h4><p>library.microclub.info</p></div>
+              <svg class="obj" viewBox="0 0 120 120" aria-hidden="true"><use class="o" href="#uObj"/></svg>
+            </div>
+            <figcaption>Social share card (1200 × 630), Telegram and Facebook groups.</figcaption>
+          </figure>
+          <figure style="margin:0;display:grid;gap:8px">
+            <div class="banner">
+              <div><span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="currentColor"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span><h4 data-fr="Tu as un drive utile ?<br>Partage-le.">Got a useful drive?<br>Share it.</h4><p data-fr="Une minute, sans compte · library.microclub.info">One minute, no account · library.microclub.info</p></div>
+              <svg class="obj" viewBox="0 0 120 120" aria-hidden="true"><use class="o" href="#uObj"/></svg>
+            </div>
+            <figcaption>Contribution campaign card, start of each semester.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="sub">
+        <p class="board-label">References and inspiration</p>
+        <ul class="refs"><li>Your Mass Framer reference: sidebar, glass hero, sculptural brand object, tile grid</li><li>Your glass app reference: floating glass tab bar, soft blue depth</li><li>Edtly's lettermark: the mark as the first letter of the name</li><li>USTHB's own blue, #00A1E3</li></ul>
+      </div>
+    </section>
+
+    <!-- 7 WHY -->
+    <section class="sec" id="why">
+      <div class="sec-head">
+        <p class="eyebrow">7 · Why Halo</p>
+        <h2>Strengths, trade-offs and how it grows</h2>
+      </div>
+      <div class="rec">
+        <p class="verdict">Halo gives the clean, translucent look of your references while keeping drives and codes the clearest thing on every screen.</p>
+        <div class="grid3">
+          <div><h4>Why it fits</h4><ul>
+            <li>USTHB blue and a U lettermark make the brand unmistakably USTHB, without borrowing the official emblem.</li>
+            <li>Glass appears only where it guides the eye, so speed and readability survive on cheap phones.</li>
+            <li>The sidebar and hero give desktop a full, calm layout that scales up on big screens.</li>
+          </ul></div>
+          <div><h4>Competitive advantage</h4><ul>
+            <li>It looks like a premium product, which no student library in the region does. Trust follows polish.</li>
+            <li>The lettermark is Edtly's own glyph turned into a U, so USTHB student tools read as one family.</li>
+            <li>The glass U gives posters and share cards one recognizable image.</li>
+          </ul></div>
+          <div><h4>Long-term scalability</h4><ul>
+            <li>Tokens map one-to-one onto the existing <span class="mono">globals.css</span> structure; only the fonts and blue values change.</li>
+            <li>A new faculty can tint its halo (for example teal for Mathematics) while the U and the book stay.</li>
+            <li>Blur sits on a few fixed layers, so performance does not degrade as the catalog grows.</li>
+          </ul></div>
+        </div>
+        <div class="grid3">
+          <div><h4>Weaknesses and trade-offs</h4><ul>
+            <li>Close to the Mass template in layout. The U object, USTHB blue and mono codes are what make it ours.</li>
+            <li>Using USTHB's name and blue raises the bar on the disclaimer: it must stay visible in the footer.</li>
+          </ul></div>
+          <div><h4>Light mode</h4><ul>
+            <li>The glow becomes a faint blue wash and glass becomes white panels with soft borders.</li>
+            <li>USTHB blue is too light for text on white (2.7:1), so text and buttons use Blue 700.</li>
+          </ul></div>
+          <div><h4>Migration</h4><ul>
+            <li>Swap Geist for Host Grotesk (headings) and DM Sans (text), and Geist Mono for DM Mono, all through <span class="mono">next/font</span>.</li>
+            <li>Replace the logo files in <span class="mono">public/brand/</span> and the PWA icons.</li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 NEXT -->
+    <section class="sec" id="next">
+      <div class="sec-head">
+        <p class="eyebrow">8 · Next steps, after your approval</p>
+        <h2>What happens once you approve</h2>
+        <p>Nothing in the repository has been changed. Each step waits for your go-ahead.</p>
+      </div>
+      <ol class="steps">
+        <li><div><b>Fix the high-severity UX issues.</b> <span>Track-year order, duplicate rows, search ranking and bundle labels. These can start now.</span></div></li>
+        <li><div><b>Lock Halo as the design system.</b> <span>Tokens for both themes, type scale, glass rules, components and the logo spec, replacing docs/08.</span></div></li>
+        <li><div><b>Produce the logo files.</b> <span>Master SVGs, optical checks at 16 px, PWA and maskable icons, OG image template.</span></div></li>
+        <li><div><b>Apply the system to the app.</b> <span>Desktop sidebar, phone tab bar (Home, Browse, Saved, Share), module and track pages, light mode and French checked with axe in both themes.</span></div></li>
+        <li><div><b>Produce the launch kit.</b> <span>The A3 poster and share cards for exam season and the contribution campaign.</span></div></li>
+      </ol>
+      <p class="note">Data comes from content/resources/informatique.json and the live site, observed on 30 November 2026. Contrast ratios use the WCAG 2.2 relative-luminance formula.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('root');
+  var fr=[].slice.call(document.querySelectorAll('[data-fr]'));
+  fr.forEach(function(el){el.dataset.en=el.innerHTML;});
+  function press(attr,val){document.querySelectorAll('button['+attr+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute(attr)===val));});}
+  function store(k,v){try{localStorage.setItem('ulp:'+k,v);}catch(e){}}
+  function read(k){try{return localStorage.getItem('ulp:'+k);}catch(e){return null;}}
+  function setMode(m){root.dataset.mode=m;press('data-mode',m);store('mode',m);}
+  function setLang(l){root.dataset.lang=l;press('data-lang',l);fr.forEach(function(el){el.innerHTML=l==='fr'?el.dataset.fr:el.dataset.en;});store('lang',l);}
+  document.querySelectorAll('button[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-mode'));});});
+  document.querySelectorAll('button[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});});
+  if(read('mode')==='light')setMode('light');
+  if(read('lang')==='fr')setLang('fr');
+})();
+</script>
