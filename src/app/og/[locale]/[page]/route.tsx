@@ -54,7 +54,7 @@ function Tile({ tile, logoSrc }: { tile: OgTile; logoSrc: string }) {
         boxShadow: "inset 0 2px 0 rgba(255,255,255,0.08)",
       }}
     >
-      {tile.kind === "code" && <span style={{ fontFamily: "Geist Mono", fontWeight: 500, fontSize: codeSize(tile.text), letterSpacing: "-0.02em", color: c.fg }}>{tile.text}</span>}
+      {tile.kind === "code" && <span style={{ fontFamily: "DM Mono", fontWeight: 500, fontSize: codeSize(tile.text), letterSpacing: "-0.02em", color: c.fg }}>{tile.text}</span>}
       {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
       {tile.kind === "logo" && <img src={logoSrc} width={144} height={144} alt="" />}
       {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
@@ -73,7 +73,7 @@ export async function GET(_: Request, { params }: RouteContext<"/og/[locale]/[pa
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", gap: 64, padding: 72, backgroundColor: c.bg, backgroundImage: `radial-gradient(70% 90% at 80% 40%, ${c.halo}, transparent 70%)`, color: c.fg, fontFamily: "Geist" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", gap: 64, padding: 72, backgroundColor: c.bg, backgroundImage: `radial-gradient(70% 90% at 80% 40%, ${c.halo}, transparent 70%)`, color: c.fg, fontFamily: "DM Sans" }}>
         <div style={{ flex: 1, height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
@@ -91,12 +91,12 @@ export async function GET(_: Request, { params }: RouteContext<"/og/[locale]/[pa
                 ))}
               </div>
             )}
-            <span style={{ display: "block", fontSize: titleSize(card.title), fontWeight: 600, lineHeight: 1.06, letterSpacing: "-0.02em", lineClamp: 3 }}>{card.title}</span>
+            <span style={{ display: "block", fontFamily: "Host Grotesk", fontSize: titleSize(card.title), fontWeight: 500, lineHeight: 1.06, letterSpacing: "-0.04em", lineClamp: 3 }}>{card.title}</span>
             {card.description && card.title.length <= 34 && <span style={{ display: "block", marginTop: 24, fontSize: 28, lineHeight: 1.35, color: c.muted, lineClamp: 2 }}>{card.description}</span>}
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 22 }}>
-            <span style={{ fontFamily: "Geist Mono", fontWeight: 500, color: c.muted }}>{host}</span>
+            <span style={{ fontFamily: "DM Mono", fontWeight: 500, color: c.muted }}>{host}</span>
             {card.stat && (
               <span style={{ display: "flex", alignItems: "center", gap: 10, color: c.glow, fontWeight: 500 }}>
                 <span style={{ width: 10, height: 10, borderRadius: 9999, backgroundColor: c.brand }} />
