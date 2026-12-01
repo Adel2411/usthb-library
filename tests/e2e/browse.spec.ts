@@ -9,6 +9,7 @@ test("home → year → specialty → module → Drive in 3 clicks", async ({ pa
   await expect(page).toHaveURL(/\/fr\/browse\/#l2$/);
   await page.locator("#l2").getByRole("link", { name: /ACAD/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("L2 ACAD");
+  await page.getByRole("button", { name: "Semestre 4" }).click();
   await page.getByRole("link", { name: /THL/ }).first().click();
   await expect(page).toHaveURL(/\/fr\/informatique\/m\/acad-thl\/$/);
 
@@ -41,7 +42,7 @@ test("shared L1 opened from ACAD offers a way back", async ({ page }) => {
 test("empty modules invite contributions", async ({ page }) => {
   await page.goto("en/informatique/m/acad-anglais1/");
   await expect(page.getByRole("heading", { name: "No resources yet" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Add a resource" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Add a drive" }).first()).toBeVisible();
 });
 
 test.describe("without JavaScript", () => {

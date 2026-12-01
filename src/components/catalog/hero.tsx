@@ -9,7 +9,7 @@ export function Hero({ eyebrow, title, subtitle, children }: { eyebrow: React.Re
   return (
     <section className="hero-surface glass relative isolate z-10 @container rounded-3xl">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-3xl">
-        <div className="absolute -top-1/3 end-[-10%] h-[140%] w-3/5 bg-[radial-gradient(closest-side,var(--halo),transparent)]" />
+        <div className="absolute inset-y-0 end-0 w-3/5 bg-[radial-gradient(closest-side,var(--halo),transparent)]" />
         <Glow id="hero-glow" className="absolute end-[4cqi] top-1/2 hidden w-[26cqi] max-w-80 -translate-y-1/2 @2xl:block" />
       </div>
       <div className="flex flex-col gap-4 p-5 @2xl:max-w-[60cqi] @2xl:gap-5 @2xl:p-[4cqi]">

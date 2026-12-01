@@ -37,7 +37,7 @@ test.describe("app shell", () => {
     test.skip(!isMobile, "phone only");
     await page.goto("fr/");
     const tabs = page.getByRole("navigation", { name: "Navigation principale" });
-    for (const [name, path] of [["Parcourir", "/fr/browse/"], ["Favoris", "/fr/favorites/"], ["Réglages", "/fr/settings/"], ["Accueil", "/fr/"]] as const) {
+    for (const [name, path] of [["Parcourir", "/fr/browse/"], ["Enregistrés", "/fr/favorites/"], ["Partager", "/fr/contribute/"], ["Accueil", "/fr/"]] as const) {
       await tabs.getByRole("link", { name }).click();
       await expect(page).toHaveURL(new RegExp(`${path}$`));
       await expect(tabs.getByRole("link", { name })).toHaveAttribute("aria-current", "page");

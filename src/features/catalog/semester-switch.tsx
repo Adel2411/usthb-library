@@ -10,7 +10,8 @@ const noop = () => () => {};
 
 /**
  * S3 | S4 switch over the semester module grids, current semester first (UX audit: modules visible without scrolling).
- * Every grid is server-rendered; the switch only hides the others. The prerender shows the first semester.
+ * Every grid is server-rendered; the switch only hides the others (CSS, only once JavaScript runs: see
+ * themeScript). Without JavaScript every semester shows.
  */
 export function SemesterSwitch({ semesters, children }: { semesters: { id: string; label: string; panel: React.ReactNode }[]; children?: React.ReactNode }) {
   const { messages } = useI18n();
@@ -30,7 +31,7 @@ export function SemesterSwitch({ semesters, children }: { semesters: { id: strin
         </ToggleGroup>
       )}
       {semesters.map((s) => (
-        <div key={s.id} hidden={s.id !== shown}>
+        <div key={s.id} data-semester-panel data-inactive={s.id !== shown ? "" : undefined}>
           {s.panel}
         </div>
       ))}

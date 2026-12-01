@@ -22,9 +22,9 @@ export function NewThisWeek({ locale, facultyId, t }: { locale: Locale; facultyI
   return (
     <section aria-labelledby="new-title" className="flex flex-col gap-3">
       <h2 id="new-title" className="section-title">{t.home.newThisWeek}</h2>
-      <ul className="flex gap-2 overflow-x-auto pb-1">
+      <ul className="flex flex-wrap gap-2">
         {items.map(({ mod, count }) => (
-          <li key={mod.id} className="shrink-0">
+          <li key={mod.id}>
             <Link href={routes.module(locale, facultyId, mod.id)} className="row-surface flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 hover:bg-surface-2">
               <span className="font-mono text-sm text-fg">{mod.code}</span>
               <span className="text-xs text-accent-text">+{plural(locale, t.catalog.drives, count)}</span>

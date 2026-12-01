@@ -28,7 +28,7 @@ export function AppShell({ locale, t, children }: { locale: Locale; t: Dictionar
         {t.nav.skipToContent}
       </a>
 
-      <aside className="glass sticky top-0 hidden h-dvh flex-col gap-1 rounded-none px-4 py-6 shadow-[inset_-1px_0_0_var(--hairline)] lg:flex">
+      <aside className="glass sticky top-0 hidden h-dvh flex-col gap-1 overflow-y-auto rounded-none px-4 py-6 shadow-[inset_-1px_0_0_var(--hairline)] lg:flex">
         <Logo href={`${base}/`} label="USTHB Library" className="mb-6 ms-2" />
         <nav aria-label={t.nav.main} className="flex flex-col gap-1">
           <SideNavLink href={`${base}/`} exact icon={<House {...icon} />}>{t.nav.home}</SideNavLink>
