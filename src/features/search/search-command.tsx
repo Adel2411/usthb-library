@@ -13,7 +13,7 @@ import { orderedGroups, type Hit } from "./engine";
 import { useSearch } from "./use-search";
 
 const kindIcon = { module: BookOpen, track: Layers, resource: FileText } as const;
-const iconClass = "size-4 shrink-0 text-fg-subtle";
+const iconClass = "size-4 shrink-0 text-fg-muted";
 
 /**
  * Search input + grouped results with full keyboard support (cmdk handles combobox semantics).
@@ -62,16 +62,16 @@ export function SearchCommand({ query, onQueryChange, onDone, autoFocus, showCom
       label={t.label}
       className={cn("flex flex-col", variant === "hero" && "relative")}
     >
-      <div className={cn("flex items-center gap-2", variant === "hero" ? "h-12 rounded-lg border border-line-strong bg-bg/60 px-3 focus-within:border-brand-500" : "h-14 border-b border-line px-4")}>
-        <Search aria-hidden className="size-4 shrink-0 text-fg-subtle" strokeWidth={1.75} />
+      <div className={cn("flex items-center gap-2", variant === "hero" ? "h-12 rounded-lg border border-line-strong bg-bg/60 px-3 focus-within:border-brand" : "h-14 border-b border-line px-4")}>
+        <Search aria-hidden className="size-4 shrink-0 text-fg-muted" strokeWidth={1.75} />
         <Command.Input
           value={query}
           onValueChange={onQueryChange}
           autoFocus={autoFocus}
           placeholder={variant === "hero" ? t.placeholder : t.shortPlaceholder}
-          className="h-full min-w-0 flex-1 bg-transparent text-md text-fg outline-none placeholder:text-fg-subtle"
+          className="h-full min-w-0 flex-1 bg-transparent text-md text-fg outline-none placeholder:text-fg-muted"
         />
-        {variant === "hero" && <kbd className="hidden rounded-sm border border-line px-1.5 font-mono text-xs text-fg-subtle lg:inline">{t.shortcut}</kbd>}
+        {variant === "hero" && <kbd className="hidden rounded-sm border border-line px-1.5 font-mono text-xs text-fg-muted lg:inline">{t.shortcut}</kbd>}
       </div>
 
       {/* Always rendered: the input's aria-controls must reference an existing listbox. */}
@@ -82,18 +82,18 @@ export function SearchCommand({ query, onQueryChange, onDone, autoFocus, showCom
             variant === "hero" ? "absolute inset-x-0 top-full z-30 mt-2 max-h-[min(60vh,28rem)] rounded-lg border border-line bg-surface shadow-overlay" : "max-h-[min(70vh,32rem)]",
           )}
         >
-          {hasQuery && status === "loading" && <Command.Loading><p className="px-3 py-3 text-sm text-fg-subtle">{t.loading}</p></Command.Loading>}
+          {hasQuery && status === "loading" && <Command.Loading><p className="px-3 py-3 text-sm text-fg-muted">{t.loading}</p></Command.Loading>}
           {hasQuery && status === "error" && <p className="px-3 py-3 text-sm text-danger">{t.error}</p>}
           {hasQuery && status === "ready" && total === 0 && (
             <div className="flex flex-col gap-1 px-3 py-3">
               <p className="text-sm text-fg">{format(t.empty, { query: query.trim() })}</p>
-              <p className="text-xs text-fg-subtle">{t.emptyHint}</p>
+              <p className="text-xs text-fg-muted">{t.emptyHint}</p>
             </div>
           )}
 
           {groups.map(({ kind, heading, hits }) =>
             (
-              <Command.Group key={kind} heading={heading} className="py-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-fg-subtle">
+              <Command.Group key={kind} heading={heading} className="py-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-fg-muted">
                 {hits.map((hit) => {
                   const Icon = kindIcon[hit.kind];
                   return (
@@ -120,7 +120,7 @@ export function SearchCommand({ query, onQueryChange, onDone, autoFocus, showCom
           )}
 
           {!hasQuery && showCommands && (
-            <Command.Group heading={t.commands} className="py-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-fg-subtle">
+            <Command.Group heading={t.commands} className="py-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-fg-muted">
               <Command.Item value="favorites" onSelect={() => go(`/${locale}/favorites/`)} className={item}>
                 <Heart aria-hidden className={iconClass} strokeWidth={1.75} />
                 {t.goFavorites}

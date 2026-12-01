@@ -9,7 +9,7 @@ import { useI18n } from "@/i18n/i18n-provider";
 import { useStoredValue } from "@/lib/storage";
 
 const option =
-  "relative flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line bg-surface px-4 text-base text-fg-muted transition-colors duration-150 hover:border-line-strong has-checked:border-brand-500 has-checked:text-fg has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus";
+  "relative flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line bg-surface px-4 text-base text-fg-muted transition-colors duration-150 hover:border-line-strong has-checked:border-brand has-checked:text-fg has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus";
 
 /** Theme and language, set once. Radio buttons: native semantics and keyboard support. */
 export function SettingsForm({ compact = false }: { compact?: boolean }) {

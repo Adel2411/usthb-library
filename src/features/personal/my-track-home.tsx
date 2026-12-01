@@ -34,7 +34,7 @@ export function MyTrackHome() {
   if (!catalog) {
     return (
       <section aria-busy="true" className={`${card} min-h-[34rem] md:min-h-[26rem]`}>
-        <p className="text-sm text-fg-subtle">{t.loading}</p>
+        <p className="text-sm text-fg-muted">{t.loading}</p>
       </section>
     );
   }
@@ -63,7 +63,7 @@ export function MyTrackHome() {
               className="inline-flex gap-0.5 rounded-md border border-line bg-surface p-0.5"
             >
               {year.s.map((s) => (
-                <Toggle key={s.id} value={s.id} className="h-8 rounded-sm px-2.5 font-mono text-xs text-fg-subtle data-pressed:bg-surface-3 data-pressed:text-fg">
+                <Toggle key={s.id} value={s.id} className="h-8 rounded-sm px-2.5 font-mono text-xs text-fg-muted data-pressed:bg-surface-3 data-pressed:text-fg">
                   {s.id.toUpperCase()}
                 </Toggle>
               ))}

@@ -56,7 +56,7 @@ export function OfflineRenderer() {
   );
 
   if (route.kind === "other" || failed) return fallback;
-  if (!catalog) return <p aria-busy="true" className="text-sm text-fg-subtle">{t.offlineLoading}</p>;
+  if (!catalog) return <p aria-busy="true" className="text-sm text-fg-muted">{t.offlineLoading}</p>;
   return <OfflineView catalog={catalog} route={route} fallback={fallback} />;
 }
 
@@ -83,7 +83,7 @@ function OfflineView({ catalog, route, fallback }: { catalog: Catalog; route: Ex
         <header className="flex flex-col gap-1">
           <h1 className="flex items-center gap-2 font-mono text-3xl text-fg">{mod.c}<FavoriteButton kind="modules" id={route.module} label={mod.c} /></h1>
           <p className="text-lg text-fg-muted">{pick(mod.n, locale)}</p>
-          <p className="text-sm text-fg-subtle">{moduleContext(catalog, route.module)}</p>
+          <p className="text-sm text-fg-muted">{moduleContext(catalog, route.module)}</p>
         </header>
         {resources.length === 0 ? (
           <EmptyState title={messages.empty.moduleTitle} body={messages.empty.moduleBody} />

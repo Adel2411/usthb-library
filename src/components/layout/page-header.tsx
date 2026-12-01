@@ -31,7 +31,7 @@ export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }:
               const phone = crumbs.length === 1 ? "" : parent ? "" : "max-md:hidden";
               return (
                 <li key={`${c.label}-${i}`} className={`flex min-w-0 items-center gap-1.5 ${phone}`}>
-                  {i > 0 && <span aria-hidden className={`text-fg-subtle ${parent ? "max-md:hidden" : ""}`}>/</span>}
+                  {i > 0 && <span aria-hidden className={`text-fg-muted ${parent ? "max-md:hidden" : ""}`}>/</span>}
                   {c.href && !last ? (
                     <Link href={c.href} className="flex min-w-0 items-center gap-1 hover:text-fg">
                       {parent && <ChevronLeft aria-hidden className="size-5 shrink-0 md:hidden" strokeWidth={1.75} />}

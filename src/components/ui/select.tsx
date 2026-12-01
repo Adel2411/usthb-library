@@ -16,14 +16,14 @@ export function Select({ size = "md", className, children, ...props }: Omit<Comp
     <span className={cn("relative flex items-center", className)}>
       <select
         className={cn(
-          "w-full cursor-pointer appearance-none rounded-md border border-line-strong bg-surface-2 text-fg transition-colors duration-150 hover:border-fg-subtle focus-visible:border-brand-500 disabled:cursor-not-allowed disabled:opacity-50 [&>option]:bg-surface [&>option]:text-fg",
+          "w-full cursor-pointer appearance-none rounded-md border border-line-strong bg-surface-2 text-fg transition-colors duration-150 hover:border-fg-muted focus-visible:border-brand disabled:cursor-not-allowed disabled:opacity-50 [&>option]:bg-surface [&>option]:text-fg",
           sizes[size],
         )}
         {...props}
       >
         {children}
       </select>
-      <ChevronDown aria-hidden strokeWidth={1.75} className={cn("pointer-events-none absolute text-fg-subtle", size === "md" ? "end-4 size-4" : "end-3 size-3.5")} />
+      <ChevronDown aria-hidden strokeWidth={1.75} className={cn("pointer-events-none absolute text-fg-muted", size === "md" ? "end-4 size-4" : "end-3 size-3.5")} />
     </span>
   );
 }

@@ -77,7 +77,7 @@ export function FavoritesView() {
   const { catalog, failed } = useCatalog(hasAny);
   if (!hasAny) return <EmptyState title={messages.favorites.title} body={messages.favorites.empty} />;
   if (failed) return <p className="text-sm text-danger">{messages.myTrack.error}</p>;
-  if (!catalog) return <p aria-busy="true" className="text-sm text-fg-subtle">{messages.myTrack.loading}</p>;
+  if (!catalog) return <p aria-busy="true" className="text-sm text-fg-muted">{messages.myTrack.loading}</p>;
   const modules = favs.modules.filter((id) => catalog.modules[id]);
   const byId = new Map(catalog.resources.map((r) => [r.id, r]));
   const resources = favs.resources.flatMap((id) => byId.get(id) ?? []);

@@ -20,11 +20,11 @@ export function AppShell({ locale, t, children }: { locale: Locale; t: Dictionar
   const base = `/${locale}`;
   return (
     <div className="flex min-h-dvh flex-col">
-      <a href="#main" className="fixed start-2 top-2 z-50 -translate-y-20 rounded-md bg-brand-500 px-3 py-2 text-sm text-on-brand focus:translate-y-0">
+      <a href="#main" className="fixed start-2 top-2 z-50 -translate-y-20 rounded-md bg-action px-3 py-2 text-sm text-on-action focus:translate-y-0">
         {t.nav.skipToContent}
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-line bg-overlay backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-line glass backdrop-blur-md">
         <div className="mx-auto flex h-14 w-full max-w-[80rem] items-center gap-2 px-4 md:h-16 md:gap-4 md:px-6">
           <Logo href={`${base}/`} label="USTHB Library" />
           <nav aria-label={t.nav.main} className="hidden items-center gap-1 md:flex">
@@ -49,7 +49,7 @@ export function AppShell({ locale, t, children }: { locale: Locale; t: Dictionar
         <Footer locale={locale} t={t} />
       </div>
 
-      <nav aria-label={t.nav.main} className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-overlay pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+      <nav aria-label={t.nav.main} className="fixed inset-x-0 bottom-0 z-30 border-t border-line glass pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
         <div className="flex">
           <TabLink href={`${base}/`} exact icon={<House {...icon} />}>{t.nav.home}</TabLink>
           <TabLink href={`${base}/browse/`} icon={<Compass {...icon} />}>{t.nav.browse}</TabLink>

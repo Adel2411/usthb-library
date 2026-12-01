@@ -54,7 +54,7 @@ export function PwaClient() {
       {!online && (
         <p role="status" title={t.offlineHint} className="pointer-events-auto flex items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-1.5 text-xs text-fg-muted shadow-overlay">
           <WifiOff aria-hidden className="size-3.5" strokeWidth={1.75} />
-          {t.offline} · <span className="text-fg-subtle">{t.offlineHint}</span>
+          {t.offline} · <span className="text-fg-muted">{t.offlineHint}</span>
         </p>
       )}
       {update && (

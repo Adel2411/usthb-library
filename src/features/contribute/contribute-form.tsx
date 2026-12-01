@@ -219,7 +219,7 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
               );
             })}
           </ChipGroup>
-          <p className="text-xs text-fg-subtle">{t.alsoHint}</p>
+          <p className="text-xs text-fg-muted">{t.alsoHint}</p>
         </div>
       )}
 

@@ -30,7 +30,7 @@ export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyI
         <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="flex scroll-mt-32 flex-col gap-6">
           <div className="flex flex-col gap-1">
             <h2 id={`${p.id}-title`} className="text-xl text-fg">{pick(p.name, locale)}</h2>
-            {p.description && <p className="text-sm text-fg-subtle">{pick(p.description, locale)}</p>}
+            {p.description && <p className="text-sm text-fg-muted">{pick(p.description, locale)}</p>}
           </div>
           {programYears[p.id].map((year) => {
             const owners = tracks.filter((track) => track.program === p.id && track.years.some((y) => y.id === year && !y.inheritedFrom));
@@ -51,7 +51,7 @@ export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyI
                           <span className="w-16 shrink-0 font-mono text-lg text-fg">{track.code}</span>
                           <span className="flex min-w-0 flex-col">
                             <span className="text-sm text-fg">{pick(track.name, locale)}</span>
-                            <span className="text-xs text-fg-subtle">{plural(locale, t.catalog.modules, modules)}</span>
+                            <span className="text-xs text-fg-muted">{plural(locale, t.catalog.modules, modules)}</span>
                           </span>
                         </Link>
                       </li>

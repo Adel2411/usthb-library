@@ -87,7 +87,7 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
         ]}
         action={{ ...contribute, label: t.cta.action }}
       >
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-subtle">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-muted">
           {primary && <span>{primary.label}</span>}
           {slots.length > 1 && (
             <span>

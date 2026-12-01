@@ -2,7 +2,7 @@ import { AlertTriangle, Archive, HelpCircle } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const kinds = {
-  unconfirmed: { Icon: HelpCircle, className: "text-fg-subtle" },
+  unconfirmed: { Icon: HelpCircle, className: "text-fg-muted" },
   archived: { Icon: Archive, className: "text-fg-muted" },
   reported: { Icon: AlertTriangle, className: "text-warning" },
 } as const;

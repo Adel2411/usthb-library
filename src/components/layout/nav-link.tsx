@@ -29,7 +29,7 @@ export function TabLink({ href, exact, icon, children }: { href: string; exact?:
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium transition-colors duration-150 [&_svg]:size-5",
-        active ? "text-accent-text" : "text-fg-subtle hover:text-fg",
+        active ? "text-accent-text" : "text-fg-muted hover:text-fg",
       )}
     >
       {icon}

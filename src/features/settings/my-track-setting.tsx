@@ -24,7 +24,7 @@ export function MyTrackSetting() {
       {failed ? (
         <p className="text-sm text-danger">{t.error}</p>
       ) : !catalog ? (
-        <p aria-busy="true" className="min-h-28 text-sm text-fg-subtle">{t.loading}</p>
+        <p aria-busy="true" className="min-h-28 text-sm text-fg-muted">{t.loading}</p>
       ) : (
         <TrackPicker key={saved?.track ?? "none"} catalog={catalog} initial={saved} onDone={() => setDone(true)} onRemove={saved ? () => { myTrack.write(null); setDone(false); } : undefined} />
       )}

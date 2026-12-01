@@ -19,7 +19,7 @@ export function FavoriteButton({ kind, id, label, className }: { kind: keyof Fav
       onClick={() => toggleFavorite(kind, id)}
       className={cn(
         "flex size-11 items-center justify-center rounded-md transition-colors duration-150 hover:bg-surface-2",
-        active ? "text-warning" : "text-fg-subtle hover:text-fg",
+        active ? "text-warning" : "text-fg-muted hover:text-fg",
         className,
       )}
     >

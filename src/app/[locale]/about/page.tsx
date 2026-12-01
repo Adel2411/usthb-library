@@ -68,7 +68,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <section className="flex items-center gap-4 rounded-lg border border-line p-4">
         {/* eslint-disable-next-line @next/next/no-img-element -- static SVG under the base path */}
         <img src={withBase("/brand/usthb-logo.svg")} alt="USTHB" width={48} height={46} className="h-12 w-auto" />
-        <p className="flex flex-col gap-1 text-xs text-fg-subtle">
+        <p className="flex flex-col gap-1 text-xs text-fg-muted">
           <span>{ab.disclaimer}</span>
           {/* Quiet author credit, same weight as the disclaimer. */}
           <span>
