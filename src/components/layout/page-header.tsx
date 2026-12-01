@@ -5,8 +5,8 @@ import { ButtonLink } from "@/components/ui/button";
 export type Crumb = { label: string; href?: string };
 
 /**
- * Mass-style page bar: location on the left ("Accueil", "Informatique / ACAD / L2"),
- * "Ajouter une ressource" on the right — on every page — then an optional page heading.
+ * Page bar: mono breadcrumb on the left ("Informatique / L2 ACAD / S4 / THL"), the primary action on the right
+ * (phones reach it from the Share tab), then the page heading.
  */
 export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }: {
   /** Path to the current page; the last item is the current page. */
@@ -19,10 +19,10 @@ export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }:
   children?: React.ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-6">
+    <header className="flex flex-col gap-4">
       <div className="flex min-h-9 items-center justify-between gap-3">
         <nav aria-label={breadcrumbLabel} className="min-w-0">
-          <ol className="flex min-w-0 items-center gap-1.5 text-lg text-fg-muted">
+          <ol className="flex min-w-0 items-center gap-1.5 font-mono text-sm text-fg-muted">
             {crumbs.map((c, i) => {
               const last = i === crumbs.length - 1;
               const parent = i === crumbs.length - 2;
@@ -33,7 +33,7 @@ export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }:
                 <li key={`${c.label}-${i}`} className={`flex min-w-0 items-center gap-1.5 ${phone}`}>
                   {i > 0 && <span aria-hidden className={`text-fg-muted ${parent ? "max-md:hidden" : ""}`}>/</span>}
                   {c.href && !last ? (
-                    <Link href={c.href} className="flex min-w-0 items-center gap-1 hover:text-fg">
+                    <Link href={c.href} className="flex min-h-11 min-w-0 items-center gap-1 hover:text-fg">
                       {parent && <ChevronLeft aria-hidden className="size-5 shrink-0 md:hidden" strokeWidth={1.75} />}
                       <span className="truncate">{c.label}</span>
                     </Link>
@@ -45,11 +45,11 @@ export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }:
             })}
           </ol>
         </nav>
-        {action && <ButtonLink href={action.href} size="sm" className="shrink-0">{action.label}</ButtonLink>}
+        {action && <ButtonLink href={action.href} variant="primary" size="sm" className="shrink-0 max-md:hidden">{action.label}</ButtonLink>}
       </div>
       {(title || children) && (
         <div className="flex flex-col gap-2">
-          {title && <h1 className="text-2xl font-normal text-fg lg:text-3xl">{title}</h1>}
+          {title && <h1 className="text-[2rem] leading-9 text-balance text-fg">{title}</h1>}
           {children}
         </div>
       )}

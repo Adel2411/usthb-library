@@ -69,7 +69,7 @@ function OfflineView({ catalog, route, fallback }: { catalog: Catalog; route: Ex
     const n = count(id);
     return (
       <li key={id}>
-        <ModuleTile href={routes.module(locale, mod.f, id)} id={id} code={mod.c} name={pick(mod.n, locale)} meta={meta} countLabel={plural(locale, messages.resource.count, n)} empty={n === 0} action={<FavoriteButton kind="modules" id={id} label={mod.c} />} />
+        <ModuleTile href={routes.module(locale, mod.f, id)} id={id} code={mod.c} name={pick(mod.n, locale)} meta={meta} count={n} countLabel={plural(locale, messages.resource.count, n)} empty={n === 0} action={<FavoriteButton kind="modules" id={id} label={mod.c} />} />
       </li>
     );
   };
@@ -119,7 +119,7 @@ function OfflineView({ catalog, route, fallback }: { catalog: Catalog; route: Ex
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
         {track.y.map((y) => (
           <li key={y.id}>
-            <Link href={routes.trackYear(locale, track.f, y.from ?? track.id, y.id)} className="flex rounded-lg border border-line bg-surface p-4 font-mono text-2xl text-fg hover:border-line-strong">
+            <Link href={routes.trackYear(locale, track.f, y.from ?? track.id, y.id)} className="flex row-surface rounded-2xl p-4 font-mono text-2xl text-fg hover:border-line-strong">
               {y.id.toUpperCase()}
             </Link>
           </li>

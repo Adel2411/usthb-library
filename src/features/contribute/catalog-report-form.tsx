@@ -93,18 +93,18 @@ function Form({ t, catalog }: { t: Dictionary["report"]; catalog: Catalog }) {
 
   if (status === "sent")
     return (
-      <div role="status" className="flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-5 shadow-inset">
+      <div role="status" className="flex flex-col items-start gap-3 row-surface rounded-2xl p-5">
         <CheckCircle2 aria-hidden className="size-6 text-success" strokeWidth={1.75} />
-        <p className="text-lg text-fg">{t.sentTitle}</p>
+        <p className="section-title">{t.sentTitle}</p>
         <p className="text-sm text-fg-muted">{t.sent}</p>
         <Button onClick={() => router.back()}>{t.back}</Button>
       </div>
     );
 
   return (
-    <form noValidate onSubmit={submit} className="relative flex flex-col gap-6 rounded-xl border border-line bg-surface p-5 shadow-inset sm:p-6">
+    <form noValidate onSubmit={submit} className="relative flex flex-col gap-6 row-surface rounded-2xl p-5 sm:p-6">
       <div className="flex flex-col gap-1">
-        <h2 className="text-lg text-fg">{t.catalogTitle}</h2>
+        <h2 className="section-title">{t.catalogTitle}</h2>
         <p className="text-sm text-fg-muted">{t.catalogIntro}</p>
       </div>
 

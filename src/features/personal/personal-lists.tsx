@@ -25,14 +25,14 @@ function ModuleItem({ catalog, id }: { catalog: Catalog; id: string }) {
       code={mod.c}
       name={pick(mod.n, locale)}
       meta={moduleContext(catalog, id)}
-      countLabel={plural(locale, messages.resource.count, count)}
+      count={count} countLabel={plural(locale, messages.resource.count, count)}
       empty={count === 0}
       action={<FavoriteButton kind="modules" id={id} label={mod.c} />}
     />
   );
 }
 
-const grid = "grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5";
+const grid = "grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 xl:grid-cols-4";
 
 /** Home: recently opened resources (hidden when empty). */
 export function HomeRecents() {
@@ -45,7 +45,7 @@ export function HomeRecents() {
   if (shown.length === 0) return null;
   return (
     <section aria-labelledby="recents-title" className="flex flex-col gap-2">
-      <h2 id="recents-title" className="text-lg text-fg">{messages.recents.title}</h2>
+      <h2 id="recents-title" className="section-title">{messages.recents.title}</h2>
       <ResourceRows resources={shown.map(fromCatalog)} locale={locale} t={messages} />
     </section>
   );
@@ -61,7 +61,7 @@ export function HomeFavorites() {
   return (
     <section aria-labelledby="favorites-title" className="flex flex-col gap-4">
       <div className="flex items-baseline justify-between">
-        <h2 id="favorites-title" className="text-lg text-fg">{messages.favorites.title}</h2>
+        <h2 id="favorites-title" className="section-title">{messages.favorites.title}</h2>
         <Link href={`/${locale}/favorites/`} className="text-sm text-accent-text hover:underline">{messages.favorites.seeAll}</Link>
       </div>
       <ul className={grid}>{ids.slice(0, 8).map((id) => <li key={id}><ModuleItem catalog={catalog} id={id} /></li>)}</ul>
@@ -86,13 +86,13 @@ export function FavoritesView() {
     <>
       {modules.length > 0 && (
         <section aria-labelledby="fav-modules" className="flex flex-col gap-4">
-          <h2 id="fav-modules" className="text-lg text-fg">{messages.favorites.modules}</h2>
+          <h2 id="fav-modules" className="section-title">{messages.favorites.modules}</h2>
           <ul className={grid}>{modules.map((id) => <li key={id}><ModuleItem catalog={catalog} id={id} /></li>)}</ul>
         </section>
       )}
       {resources.length > 0 && (
         <section aria-labelledby="fav-resources" className="flex flex-col gap-2">
-          <h2 id="fav-resources" className="text-lg text-fg">{messages.favorites.resources}</h2>
+          <h2 id="fav-resources" className="section-title">{messages.favorites.resources}</h2>
           <ResourceRows resources={resources.map(fromCatalog)} locale={locale} t={messages} />
         </section>
       )}

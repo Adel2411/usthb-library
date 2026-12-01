@@ -59,7 +59,7 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/[facult
       </PageHeader>
 
       <section aria-labelledby="years" className="flex flex-col gap-3">
-        <h2 id="years" className="text-lg text-fg">{t.catalog.years}</h2>
+        <h2 id="years" className="section-title">{t.catalog.years}</h2>
         {track.years.length === 0 ? (
           <p className="text-sm text-fg-muted">{t.catalog.trackNeedsHelp}</p>
         ) : (

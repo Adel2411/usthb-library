@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 
 const sizes = {
   md: "h-11 ps-4 pe-12 text-md",
-  sm: "h-9 ps-3 pe-10 text-sm",
+  sm: "h-11 ps-4 pe-10 text-sm",
 } as const;
 
 /**
@@ -16,7 +16,7 @@ export function Select({ size = "md", className, children, ...props }: Omit<Comp
     <span className={cn("relative flex items-center", className)}>
       <select
         className={cn(
-          "w-full cursor-pointer appearance-none rounded-md border border-line-strong bg-surface-2 text-fg transition-colors duration-150 hover:border-fg-muted focus-visible:border-brand disabled:cursor-not-allowed disabled:opacity-50 [&>option]:bg-surface [&>option]:text-fg",
+          "w-full cursor-pointer appearance-none rounded-xl bg-[var(--glass)] text-fg shadow-[inset_0_0_0_1px_var(--hairline)] transition-shadow duration-150 hover:shadow-[inset_0_0_0_1px_var(--line-strong)] disabled:cursor-not-allowed disabled:opacity-50 [&>option]:bg-surface [&>option]:text-fg",
           sizes[size],
         )}
         {...props}

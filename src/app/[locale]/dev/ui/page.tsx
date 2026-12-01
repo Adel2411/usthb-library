@@ -90,7 +90,7 @@ export default async function UiGallery({ params }: PageProps<"/[locale]/dev/ui"
                   code={m.code}
                   name={pick(m.name, locale)}
                   meta={`L2 ACAD · ${s.id.toUpperCase()}`}
-                  countLabel={plural(locale, t.resource.count, count)}
+                  count={count} countLabel={plural(locale, t.resource.count, count)}
                   empty={count === 0}
                   badge={m.confidence !== "confirmed" ? <Notice kind="unconfirmed">{t.notice.unconfirmed}</Notice> : undefined}
                 />

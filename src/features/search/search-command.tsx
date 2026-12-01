@@ -53,7 +53,7 @@ export function SearchCommand({ query, onQueryChange, onDone, autoFocus, showCom
   const headings = { module: t.modules, track: t.tracks, resource: t.resources } as const;
   const groups = orderedGroups(results).map((g) => ({ ...g, heading: headings[g.kind] }));
 
-  const item = "flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm text-fg-muted data-[selected=true]:bg-surface-3 data-[selected=true]:text-fg";
+  const item = "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-sm text-fg-muted data-[selected=true]:bg-surface-3 data-[selected=true]:text-fg";
 
   return (
     <Command
@@ -62,7 +62,7 @@ export function SearchCommand({ query, onQueryChange, onDone, autoFocus, showCom
       label={t.label}
       className={cn("flex flex-col", variant === "hero" && "relative")}
     >
-      <div className={cn("flex items-center gap-2", variant === "hero" ? "h-12 rounded-lg border border-line-strong bg-bg/60 px-3 focus-within:border-brand" : "h-14 border-b border-line px-4")}>
+      <div className={cn("flex items-center gap-2", variant === "hero" ? "h-14 rounded-2xl bg-[var(--glass)] px-4 shadow-[inset_0_0_0_1px_var(--hairline)] backdrop-blur-sm focus-within:shadow-[inset_0_0_0_2px_var(--brand)]" : "h-14 border-b border-line px-4")}>
         <Search aria-hidden className="size-4 shrink-0 text-fg-muted" strokeWidth={1.75} />
         <Command.Input
           value={query}
@@ -71,7 +71,7 @@ export function SearchCommand({ query, onQueryChange, onDone, autoFocus, showCom
           placeholder={variant === "hero" ? t.placeholder : t.shortPlaceholder}
           className="h-full min-w-0 flex-1 bg-transparent text-md text-fg outline-none placeholder:text-fg-muted"
         />
-        {variant === "hero" && <kbd className="hidden rounded-sm border border-line px-1.5 font-mono text-xs text-fg-muted lg:inline">{t.shortcut}</kbd>}
+        {variant === "hero" && <kbd className="hidden rounded-md px-1.5 font-mono shadow-[inset_0_0_0_1px_var(--hairline)] text-xs text-fg-muted lg:inline">{t.shortcut}</kbd>}
       </div>
 
       {/* Always rendered: the input's aria-controls must reference an existing listbox. */}
@@ -79,7 +79,7 @@ export function SearchCommand({ query, onQueryChange, onDone, autoFocus, showCom
           className={cn(
             "overflow-y-auto overscroll-contain p-2",
             !hasQuery && !showCommands && "hidden",
-            variant === "hero" ? "absolute inset-x-0 top-full z-30 mt-2 max-h-[min(60vh,28rem)] rounded-lg border border-line bg-surface shadow-overlay" : "max-h-[min(70vh,32rem)]",
+            variant === "hero" ? "absolute inset-x-0 top-full z-30 mt-2 max-h-[min(60vh,28rem)] rounded-2xl bg-surface shadow-[inset_0_0_0_1px_var(--hairline),var(--shadow-sheet)]" : "max-h-[min(70vh,32rem)]",
           )}
         >
           {hasQuery && status === "loading" && <Command.Loading><p className="px-3 py-3 text-sm text-fg-muted">{t.loading}</p></Command.Loading>}

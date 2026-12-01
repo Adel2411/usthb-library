@@ -38,7 +38,7 @@ export function ModuleGrid({ locale, facultyId, semester, title, context, module
               code={m.code}
               name={pick(m.name, locale)}
               meta={`${context} · ${semester.toUpperCase()}`}
-              countLabel={plural(locale, t.resource.count, count)}
+              count={count} countLabel={plural(locale, t.resource.count, count)}
               empty={count === 0}
               badge={m.confidence !== "confirmed" ? <Notice kind="unconfirmed">{t.notice.unconfirmed}</Notice> : undefined}
               action={<FavoriteButton kind="modules" id={m.id} label={m.code} />}

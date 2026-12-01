@@ -18,7 +18,7 @@ export function MyTrackSetting() {
   return (
     <section aria-labelledby="my-track-setting" className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <h2 id="my-track-setting" className="text-lg text-fg">{t.settingTitle}</h2>
+        <h2 id="my-track-setting" className="section-title">{t.settingTitle}</h2>
         <p className="text-sm text-fg-muted">{t.body}</p>
       </div>
       {failed ? (

@@ -27,7 +27,7 @@ export function MyTrackHome() {
     document.documentElement.toggleAttribute("data-my-track", saved !== null);
   }, [saved]);
 
-  const card = "flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 shadow-inset";
+  const card = "flex flex-col gap-4 row-surface rounded-2xl p-5";
   if (!saved) return null;
   if (failed) return <section className={card}><p className="text-sm text-danger">{t.error}</p></section>;
   // Reserve the final height while the catalog loads (no layout shift): picker card, or the modules grid.
@@ -53,30 +53,34 @@ export function MyTrackHome() {
   return (
     <section aria-labelledby="my-track-title" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="my-track-title" className="text-lg text-fg">{format(t.yours, { track: label })}</h2>
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <h2 id="my-track-title" className="section-title">{format(t.yours, { track: label })}</h2>
+          <p className="text-sm text-fg-muted">
+            {`${plural(locale, messages.catalog.modules, semester?.m.length ?? 0)} · ${plural(locale, messages.catalog.drives, (semester?.m ?? []).reduce((sum, id) => sum + (counts.get(id) ?? 0), 0))}`}
+          </p>
+        </div>
         <div className="flex items-center gap-2">
           {year.s.length > 1 && (
             <ToggleGroup
               aria-label={t.year}
               value={semester ? [semester.id] : []}
               onValueChange={(v) => v[0] && setSemesterChoice(v[0])}
-              className="inline-flex gap-0.5 rounded-md border border-line bg-surface p-0.5"
+              className="segmented"
             >
               {year.s.map((s) => (
-                <Toggle key={s.id} value={s.id} className="h-8 rounded-sm px-2.5 font-mono text-xs text-fg-muted data-pressed:bg-surface-3 data-pressed:text-fg">
+                <Toggle key={s.id} value={s.id}>
                   {s.id.toUpperCase()}
                 </Toggle>
               ))}
             </ToggleGroup>
           )}
           <ButtonLink size="sm" variant="ghost" href={`/${locale}/settings/`}>{t.change}</ButtonLink>
-          <Button size="sm" variant="danger" onClick={() => myTrack.write(null)}>
+          <Button size="sm" variant="ghost" aria-label={t.remove} title={t.remove} onClick={() => myTrack.write(null)} className="px-3">
             <Trash2 aria-hidden />
-            {t.remove}
           </Button>
         </div>
       </div>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 xl:grid-cols-4">
         {semester?.m.map((id) => {
           const mod = catalog.modules[id];
           if (!mod) return null;
@@ -89,7 +93,7 @@ export function MyTrackHome() {
                 code={mod.c}
                 name={pick(mod.n, locale)}
                 meta={`${label} · ${semester.id.toUpperCase()}`}
-                countLabel={plural(locale, messages.resource.count, count)}
+                count={count} countLabel={plural(locale, messages.resource.count, count)}
                 empty={count === 0}
                 action={<FavoriteButton kind="modules" id={id} label={mod.c} />}
               />

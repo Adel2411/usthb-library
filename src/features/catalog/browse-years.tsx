@@ -29,7 +29,7 @@ export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyI
       {faculty.programs.map((p) => (
         <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="flex scroll-mt-32 flex-col gap-6">
           <div className="flex flex-col gap-1">
-            <h2 id={`${p.id}-title`} className="text-xl text-fg">{pick(p.name, locale)}</h2>
+            <h2 id={`${p.id}-title`} className="text-[1.75rem] text-fg">{pick(p.name, locale)}</h2>
             {p.description && <p className="text-sm text-fg-muted">{pick(p.description, locale)}</p>}
           </div>
           {programYears[p.id].map((year) => {
@@ -46,7 +46,7 @@ export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyI
                       <li key={track.id}>
                         <Link
                           href={routes.trackYear(locale, facultyId, track.id, year)}
-                          className="flex min-h-16 items-center gap-4 rounded-lg border border-line bg-surface px-4 py-3 shadow-inset transition-colors duration-150 hover:border-line-strong hover:bg-surface-2"
+                          className="flex min-h-16 items-center gap-4 row-surface rounded-2xl px-4 py-3 transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none"
                         >
                           <span className="w-16 shrink-0 font-mono text-lg text-fg">{track.code}</span>
                           <span className="flex min-w-0 flex-col">

@@ -31,7 +31,12 @@
     "breadcrumb": "Fil d'Ariane",
     "settings": "Réglages",
     "saved": "Enregistrés",
-    "share": "Partager"
+    "share": "Partager",
+    "yourTrack": "Ton parcours",
+    "programs": "Cursus",
+    "pickTrack": "Choisis ton parcours",
+    "shareTitle": "Un drive utile ? Partage-le en une minute.",
+    "shareCta": "Partager un drive"
   },
   "programs": {
     "licence": "Licence",
@@ -39,7 +44,8 @@
     "master": "Master"
   },
   "cta": {
-    "action": "Ajouter une ressource"
+    "action": "Ajouter un drive",
+    "addDrive": "Ajouter un drive"
   },
   "footer": {
     "disclaimer": "Projet étudiant indépendant. Non affilié à l'USTHB.",
@@ -62,9 +68,9 @@
     "open": "Ouvrir",
     "opensInNewTab": "s'ouvre dans un nouvel onglet",
     "count": {
-      "zero": "Aucune ressource",
-      "one": "{count} ressource",
-      "other": "{count} ressources"
+      "zero": "Aucun drive",
+      "one": "{count} drive",
+      "other": "{count} drives"
     },
     "more": "Plus d'actions",
     "types": {
@@ -160,7 +166,8 @@
       "zero": "Aucun drive",
       "one": "{count} drive",
       "other": "{count} drives"
-    }
+    },
+    "added": "ajouté {date}"
   },
   "search": {
     "label": "Rechercher un module, un parcours ou une ressource",
@@ -188,7 +195,7 @@
     "year": "Année",
     "choose": "Choisir…",
     "save": "Enregistrer",
-    "yours": "Tes modules ({track})",
+    "yours": "Tes modules",
     "change": "Changer",
     "setAsMine": "Définir comme mon parcours",
     "isMine": "C'est mon parcours",
@@ -206,7 +213,9 @@
     "resources": "Ressources",
     "add": "Ajouter aux favoris",
     "remove": "Retirer des favoris",
-    "seeAll": "Tout voir"
+    "seeAll": "Tout voir",
+    "save": "Enregistrer",
+    "saved": "Enregistré"
   },
   "recents": {
     "title": "Récemment ouverts"

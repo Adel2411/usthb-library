@@ -35,7 +35,7 @@ export function SearchTrigger() {
       onClick={() => setPaletteOpen(true)}
       className={cn(
         // Phones: icon only. Tablet and up: a search field look-alike with the shortcut hint.
-        "flex size-11 items-center justify-center gap-2 rounded-md text-fg-muted hover:text-fg md:h-10 md:w-56 md:justify-start md:border md:border-line md:bg-surface md:px-3 md:text-sm md:hover:border-line-strong lg:w-64",
+        "flex size-11 items-center justify-center gap-2 rounded-xl text-fg-muted hover:text-fg md:h-11 md:w-60 md:justify-start md:bg-[var(--glass)] md:px-3.5 md:text-sm md:shadow-[inset_0_0_0_1px_var(--hairline)] lg:w-72",
       )}
     >
       <Search aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
@@ -76,7 +76,7 @@ export function CommandPalette() {
     >
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/60 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Popup className="fixed inset-0 z-50 flex flex-col bg-surface transition-[opacity,scale] duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 md:inset-x-0 md:top-[12vh] md:bottom-auto md:mx-auto md:w-[min(40rem,calc(100vw-2rem))] md:rounded-xl md:border md:border-line md:shadow-overlay md:data-ending-style:scale-98 md:data-starting-style:scale-98">
+        <Dialog.Popup className="glass fixed inset-0 z-50 flex flex-col rounded-none transition-[opacity,scale] duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 md:inset-x-0 md:top-[12vh] md:bottom-auto md:mx-auto md:w-[min(40rem,calc(100vw-2rem))] md:rounded-3xl md:shadow-overlay md:data-ending-style:scale-98 md:data-starting-style:scale-98">
           <Dialog.Title className="sr-only">{t.label}</Dialog.Title>
           <SearchCommand
             variant="palette"

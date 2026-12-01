@@ -130,9 +130,9 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
 
   if (status === "sent")
     return (
-      <div role="status" className="flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-5 shadow-inset">
+      <div role="status" className="flex flex-col items-start gap-3 row-surface rounded-2xl p-5">
         <CheckCircle2 aria-hidden className="size-6 text-success" strokeWidth={1.75} />
-        <p className="text-lg text-fg">{t.sentTitle}</p>
+        <p className="section-title">{t.sentTitle}</p>
         <p className="text-sm text-fg-muted">{t.sent}</p>
         <Button
           onClick={() => {
@@ -150,8 +150,8 @@ function Form({ t, catalog, start }: { t: Strings; catalog: Catalog; start: Loca
     );
 
   return (
-    <form noValidate onSubmit={submit} className="relative flex flex-col gap-6 rounded-xl border border-line bg-surface p-5 shadow-inset sm:p-6">
-      <h2 className="text-lg text-fg">{t.title}</h2>
+    <form noValidate onSubmit={submit} className="relative flex flex-col gap-6 row-surface rounded-2xl p-5 sm:p-6">
+      <h2 className="section-title">{t.title}</h2>
 
       <Field id="c-link" label={t.link} hint={t.linkHint} error={show(errors.link)}>
         <input id="c-link" type="url" inputMode="url" autoComplete="off" className={`${inputClass} h-11`} value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://drive.google.com/…" aria-invalid={!!show(errors.link)} aria-describedby={describedBy("c-link", t.linkHint, show(errors.link))} />

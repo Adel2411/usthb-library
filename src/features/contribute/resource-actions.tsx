@@ -12,7 +12,7 @@ export function ResourceActions({ resourceId, url, title, sources = [] }: { reso
   const { locale, messages } = useI18n();
   const t = messages.resource;
   const [copied, setCopied] = useState(false);
-  const item = "flex min-h-10 cursor-pointer items-center gap-2.5 rounded-sm px-3 text-sm text-fg-muted outline-none data-highlighted:bg-surface-3 data-highlighted:text-fg [&_svg]:size-4";
+  const item = "flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl px-3 text-sm text-fg-muted outline-none data-highlighted:bg-surface-3 data-highlighted:text-fg [&_svg]:size-4";
 
   return (
     <Menu.Root>
@@ -21,7 +21,7 @@ export function ResourceActions({ resourceId, url, title, sources = [] }: { reso
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner sideOffset={4} align="end" className="z-50 outline-none">
-          <Menu.Popup className="min-w-52 origin-[var(--transform-origin)] rounded-lg border border-line bg-surface p-1 shadow-overlay transition-[opacity,scale] duration-150 data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0">
+          <Menu.Popup className="min-w-52 origin-[var(--transform-origin)] rounded-2xl bg-surface p-1 shadow-[inset_0_0_0_1px_var(--hairline),var(--shadow-sheet)] transition-[opacity,scale] duration-150 data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0">
             {sources.map((s) => (
               <Menu.LinkItem key={s.url} className={item} render={<a href={s.url} target="_blank" rel="noopener noreferrer" />}>
                 <ArrowUpRight aria-hidden strokeWidth={1.75} />

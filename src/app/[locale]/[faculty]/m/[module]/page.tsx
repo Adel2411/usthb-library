@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EmptyState } from "@/components/layout/empty-state";
@@ -14,7 +15,7 @@ import { ResourceList } from "@/features/catalog/resource-list";
 import { FavoriteButton } from "@/features/personal/favorite-button";
 import { moduleContribute } from "@/features/contribute/contribute-action";
 import { routes } from "@/features/catalog/routes";
-import { format, pick } from "@/i18n/format";
+import { format, pick, plural } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { getFaculty, getModule, getModuleResources, getTrack, getTrackYear, staticParams } from "@/lib/content/queries";
@@ -60,18 +61,20 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
   const addButton = (
     <ButtonLink href={contribute.href} variant="primary" size="sm">{t.cta.action}</ButtonLink>
   );
+  const newest = resources.reduce((max, r) => (r.addedAt > max ? r.addedAt : max), "");
+  const latest = newest ? new Intl.DateTimeFormat(locale, { month: "short", year: "numeric" }).format(new Date(newest)) : null;
   const yearDrives = primary ? (getTrackYear(faculty, primary.track.id, primary.slot.yearId)?.collections ?? []) : [];
 
   return (
     <>
       <PageHeader
         title={
-          <span className="flex flex-col gap-1">
-            <span className="flex items-center gap-2">
-              <span className="font-mono text-3xl text-fg">{mod.code}</span>
-              <FavoriteButton kind="modules" id={mod.id} label={mod.code} />
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className="tile-face grid min-h-20 min-w-28 place-items-center rounded-2xl px-5 font-mono text-[2.5rem] tracking-[-0.04em] text-fg">{mod.code}</span>
+            <span className="flex min-w-0 flex-col gap-1">
+              <span className="text-[1.75rem] leading-tight">{name}</span>
+              <span className="font-sans text-sm font-normal tracking-normal text-fg-muted">{[primary?.label, plural(locale, t.catalog.drives, resources.length), latest ? format(t.catalog.added, { date: latest }) : null].filter(Boolean).join(" · ")}</span>
             </span>
-            <span className="text-lg text-fg-muted">{name}</span>
           </span>
         }
         breadcrumbLabel={t.nav.breadcrumb}
@@ -87,8 +90,14 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
         ]}
         action={{ ...contribute, label: t.cta.action }}
       >
+        <div className="flex flex-wrap gap-2">
+          <FavoriteButton kind="modules" id={mod.id} label={mod.code} withLabel />
+          <ButtonLink href={contribute.href} variant="secondary" size="sm">
+            <Plus aria-hidden />
+            {t.cta.addDrive}
+          </ButtonLink>
+        </div>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-muted">
-          {primary && <span>{primary.label}</span>}
           {slots.length > 1 && (
             <span>
               {t.catalog.alsoIn}{" "}
@@ -115,6 +124,7 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
         </p>
       </PageHeader>
 
+      <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
       {resources.length === 0 ? (
         <EmptyState
           title={t.empty.moduleTitle}
@@ -135,6 +145,7 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
           t={t}
         />
       )}
+      </div>
 
       <ReportLine href={routes.report(locale, { module: mod.id })} label={t.report.fixLink} note={t.catalog.communityNote} />
     </>

@@ -58,7 +58,7 @@ export function PwaClient() {
         </p>
       )}
       {update && (
-        <div role="status" className="pointer-events-auto flex items-center gap-3 rounded-lg border border-line bg-surface-2 py-2 ps-4 pe-2 text-sm text-fg shadow-overlay">
+        <div role="status" className="pointer-events-auto flex items-center gap-3 glass rounded-2xl py-2 ps-4 pe-2 text-sm text-fg">
           {t.updateAvailable}
           <Button size="sm" variant="primary" onClick={update}>
             <RefreshCw aria-hidden />
