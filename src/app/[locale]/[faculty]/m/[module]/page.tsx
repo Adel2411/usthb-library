@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+import { site } from "@/config/site";
 import type { Metadata } from "next";
 import { Plus } from "lucide-react";
 import Link from "next/link";
@@ -67,6 +69,19 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: `${mod.code}: ${name}`,
+          url: `${site.url}/${locale}/${faculty}/m/${moduleId}/`,
+          inLanguage: locale,
+          ...(newest ? { dateModified: newest } : {}),
+          numberOfItems: resources.length,
+          isPartOf: { "@type": "WebSite", name: site.name, url: site.url },
+          about: { "@type": "Course", name, courseCode: mod.code, provider: { "@type": "CollegeOrUniversity", name: "USTHB", url: "https://www.usthb.dz" } },
+        }}
+      />
       <PageHeader
         title={
           <span className="flex flex-wrap items-center gap-x-5 gap-y-3">

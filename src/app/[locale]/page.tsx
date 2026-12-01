@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/catalog/hero";
+import { JsonLd } from "@/components/json-ld";
+import { site } from "@/config/site";
 import { YearShortcuts } from "@/features/catalog/browse-years";
 import { NewThisWeek, ProofLine } from "@/features/catalog/home-proof";
 import { pageMetadata } from "@/features/catalog/metadata";
@@ -26,8 +28,29 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getDictionary(locale);
+  const url = `${site.url}/${locale}/`;
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "WebSite", name: site.name, alternateName: t.meta.tagline, url, inLanguage: locale },
+            {
+              "@type": "WebApplication",
+              name: site.name,
+              url,
+              description: t.meta.description,
+              applicationCategory: "EducationalApplication",
+              operatingSystem: "Any",
+              isAccessibleForFree: true,
+              offers: { "@type": "Offer", price: "0", priceCurrency: "DZD" },
+              author: { "@type": "Person", ...site.author },
+              about: { "@type": "CollegeOrUniversity", name: "USTHB", url: "https://www.usthb.dz" },
+            },
+          ],
+        }}
+      />
       <Hero
         eyebrow={<HomeEyebrow fallback={t.home.eyebrow} />}
         title={
