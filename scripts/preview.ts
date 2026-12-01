@@ -3,6 +3,7 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve } from "node:path";
+import { gzipSync } from "node:zlib";
 
 const root = resolve("out");
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "/usthb-library";
@@ -46,7 +47,13 @@ createServer(async (req, res) => {
   const file = await resolveFile(pathname.slice(base.length) || "/");
   try {
     const body = await readFile(file ?? "");
-    res.writeHead(200, { "content-type": types[extname(file ?? "")] ?? "application/octet-stream" }).end(body);
+    const type = types[extname(file ?? "")] ?? "application/octet-stream";
+    // GitHub Pages gzips text responses; do the same so Lighthouse runs against preview match production.
+    if (/text|json|javascript|svg|manifest/.test(type) && /\bgzip\b/.test(req.headers["accept-encoding"] ?? "")) {
+      res.writeHead(200, { "content-type": type, "content-encoding": "gzip", vary: "Accept-Encoding" }).end(gzipSync(body));
+      return;
+    }
+    res.writeHead(200, { "content-type": type }).end(body);
   } catch {
     const notFound = await readFile(join(root, "404.html")).catch(() => "Not found");
     res.writeHead(404, { "content-type": types[".html"] }).end(notFound);
