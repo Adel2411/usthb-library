@@ -18,13 +18,13 @@ export function MyTrackSetting() {
   return (
     <section aria-labelledby="my-track-setting" className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <h2 id="my-track-setting" className="text-lg text-fg">{t.settingTitle}</h2>
+        <h2 id="my-track-setting" className="section-title">{t.settingTitle}</h2>
         <p className="text-sm text-fg-muted">{t.body}</p>
       </div>
       {failed ? (
         <p className="text-sm text-danger">{t.error}</p>
       ) : !catalog ? (
-        <p aria-busy="true" className="min-h-28 text-sm text-fg-subtle">{t.loading}</p>
+        <p aria-busy="true" className="min-h-28 text-sm text-fg-muted">{t.loading}</p>
       ) : (
         <TrackPicker key={saved?.track ?? "none"} catalog={catalog} initial={saved} onDone={() => setDone(true)} onRemove={saved ? () => { myTrack.write(null); setDone(false); } : undefined} />
       )}

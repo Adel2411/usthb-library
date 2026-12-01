@@ -12,22 +12,23 @@ import { myTrack, type MyTrack } from "./stores";
 
 const programs = ["licence", "ingenieur", "master"] as const;
 
-/** Program → specialty → year, saved on the device. */
-export function TrackPicker({ catalog, initial, onDone, onRemove }: { catalog: Catalog; initial: MyTrack | null; onDone: () => void; onRemove?: () => void }) {
+/** Program → specialty → year, saved on the device. With no catalog yet it renders the same form, disabled, so nothing shifts once it loads. */
+export function TrackPicker({ catalog, initial, onDone, onRemove }: { catalog: Catalog | null; initial: MyTrack | null; onDone: () => void; onRemove?: () => void }) {
   // Saving is the only action: the picker lives on the Settings page.
   const { locale, messages } = useI18n();
   const t = messages.myTrack;
-  const initialTrack = initial ? catalog.tracks.find((tr) => tr.id === initial.track) : undefined;
+  const initialTrack = initial ? catalog?.tracks.find((tr) => tr.id === initial.track) : undefined;
   const [program, setProgram] = useState<string>(initialTrack?.p ?? "licence");
   const [trackId, setTrackId] = useState(initial?.track ?? "");
   const [year, setYear] = useState<string>(initial?.year ?? "");
 
-  const tracks = catalog.tracks.filter((tr) => tr.p === program && !tr.st);
+  const tracks = (catalog?.tracks ?? []).filter((tr) => tr.p === program && !tr.st);
   const track = tracks.find((tr) => tr.id === trackId);
   const years = track?.y ?? [];
 
   return (
     <form
+      aria-busy={!catalog}
       className="flex flex-col gap-4"
       onSubmit={(e) => {
         e.preventDefault();
@@ -47,7 +48,7 @@ export function TrackPicker({ catalog, initial, onDone, onRemove }: { catalog: C
         </label>
         <label className="flex flex-col gap-1.5 text-xs text-fg-muted">
           {t.track}
-          <Select value={trackId} required onChange={(e) => (setTrackId(e.target.value), setYear(""))}>
+          <Select value={trackId} required disabled={!catalog} onChange={(e) => (setTrackId(e.target.value), setYear(""))}>
             <option value="" disabled>{t.choose}</option>
             {tracks.map((tr) => (
               <option key={tr.id} value={tr.id}>{`${tr.c}: ${pick(tr.n, locale)}`}</option>
@@ -65,7 +66,7 @@ export function TrackPicker({ catalog, initial, onDone, onRemove }: { catalog: C
         </label>
       </div>
       <div className="flex gap-2">
-        <Button type="submit" variant="primary">{t.save}</Button>
+        <Button type="submit" variant="primary" disabled={!catalog}>{t.save}</Button>
         {onRemove && (
           <Button variant="danger" onClick={onRemove}>
             <Trash2 aria-hidden />

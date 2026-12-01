@@ -1,4 +1,4 @@
-// Where "Add a resource" leads: the site's own form, with the module or year already picked.
+// Where "Add a drive" leads: the site's own form, with the module or year already picked.
 import { routes } from "@/features/catalog/routes";
 import type { Locale } from "@/i18n/config";
 import type { Module, ResolvedTrack } from "@/lib/content/model";

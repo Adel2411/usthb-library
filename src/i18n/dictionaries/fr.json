@@ -1,6 +1,8 @@
 {
   "meta": {
     "description": "Cours, TD, TP et examens de l'Informatique à l'USTHB. Gratuit, sans compte, hors ligne.",
+    "tagline": "Cours et examens d'informatique de l'USTHB",
+    "ogImageAlt": "Logo USTHB Library",
     "pages": {
       "home": {
         "title": "USTHB Library : cours, TD et examens d'informatique",
@@ -29,7 +31,14 @@
     "about": "À propos",
     "browse": "Parcourir",
     "breadcrumb": "Fil d'Ariane",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "saved": "Enregistrés",
+    "share": "Partager",
+    "yourTrack": "Ton parcours",
+    "programs": "Cursus",
+    "pickTrack": "Choisis ton parcours",
+    "shareTitle": "Un drive utile ? Partage-le en une minute.",
+    "shareCta": "Partager un drive"
   },
   "programs": {
     "licence": "Licence",
@@ -37,7 +46,8 @@
     "master": "Master"
   },
   "cta": {
-    "action": "Ajouter une ressource"
+    "action": "Ajouter un drive",
+    "addDrive": "Ajouter un drive"
   },
   "footer": {
     "disclaimer": "Projet étudiant indépendant. Non affilié à l'USTHB.",
@@ -50,15 +60,19 @@
     "subtitle": "Informatique USTHB, partagé par les étudiants. Gratuit et hors ligne.",
     "browseBody": "Choisis ton année, puis ta spécialité.",
     "titleLine2": "Réussis tes examens.",
-    "yearsLabel": "Ou choisis ton année"
+    "yearsLabel": "Ou choisis ton année",
+    "proof": "{drives} drives · {modules} modules · mis à jour toutes les 6 h",
+    "newThisWeek": "Nouveau cette semaine",
+    "eyebrow": "Informatique USTHB",
+    "trackTitle": "Ton semestre, à une recherche."
   },
   "resource": {
     "open": "Ouvrir",
     "opensInNewTab": "s'ouvre dans un nouvel onglet",
     "count": {
-      "zero": "Aucune ressource",
-      "one": "{count} ressource",
-      "other": "{count} ressources"
+      "zero": "Aucun drive",
+      "one": "{count} drive",
+      "other": "{count} drives"
     },
     "more": "Plus d'actions",
     "types": {
@@ -75,7 +89,21 @@
     },
     "report": "Signaler un problème",
     "copyLink": "Copier le lien",
-    "copied": "Lien copié"
+    "copied": "Lien copié",
+    "fullDrive": "Drive complet du module",
+    "examsSolutions": "Examens + corrigés",
+    "yearUnknown": "Année inconnue",
+    "openSource": "Ouvrir la source {n}",
+    "sources": {
+      "one": "{count} source",
+      "other": "{count} sources"
+    },
+    "kinds": {
+      "folder": "Dossier",
+      "file": "Fichier",
+      "doc": "Document",
+      "unknown": "Lien Drive"
+    }
   },
   "collection": {
     "wholeYear": "Toute la {year}",
@@ -90,7 +118,7 @@
     "reported": "Signalé, peut être indisponible"
   },
   "empty": {
-    "moduleTitle": "Pas encore de ressources",
+    "moduleTitle": "Pas encore de drive",
     "moduleBody": "Tu en as une ? Partage la première."
   },
   "notFound": {
@@ -117,9 +145,9 @@
     "filters": "Filtrer les ressources",
     "allYears": "Toutes les années",
     "academicYear": "Année universitaire",
-    "noMatch": "Aucune ressource ne correspond à ces filtres.",
+    "noMatch": "Aucun drive ne correspond à ces filtres.",
     "clearFilters": "Effacer les filtres",
-    "trackNeedsHelp": "Pas encore de ressources pour cette année.",
+    "trackNeedsHelp": "Pas encore de drive pour cette année.",
     "moduleDescription": "Cours, TD, TP et examens de {name} ({context}, USTHB), partagés par les étudiants.",
     "trackDescription": "Modules et ressources de {name} à l'USTHB : cours, TD, TP et examens.",
     "facultyDescription": "Toutes les ressources de la {name} de l'USTHB, par cycle, spécialité et année.",
@@ -129,7 +157,19 @@
     "taughtUntil": "Dernière année : {until}",
     "taughtBetween": "Enseigné de {from} à {until}",
     "replacedBy": "Remplacé par",
-    "formerly": "Anciennement {name}, jusqu'en {until}"
+    "formerly": "Anciennement {name}, jusqu'en {until}",
+    "filterAll": "Tout",
+    "filterExams": "Examens seulement",
+    "filterSolutions": "Corrigés",
+    "fullYearDrives": "Drives de l'année",
+    "seeAllDrives": "Voir les {count} drives",
+    "semesters": "Semestre",
+    "drives": {
+      "zero": "Aucun drive",
+      "one": "{count} drive",
+      "other": "{count} drives"
+    },
+    "added": "ajouté {date}"
   },
   "search": {
     "label": "Rechercher un module, un parcours ou une ressource",
@@ -147,7 +187,7 @@
     "shortcut": "⌘K",
     "close": "Fermer la recherche",
     "goFavorites": "Mes favoris",
-    "goContribute": "Ajouter une ressource",
+    "goContribute": "Ajouter un drive",
     "switchLocale": "English"
   },
   "myTrack": {
@@ -157,7 +197,7 @@
     "year": "Année",
     "choose": "Choisir…",
     "save": "Enregistrer",
-    "yours": "Tes modules ({track})",
+    "yours": "Tes modules",
     "change": "Changer",
     "setAsMine": "Définir comme mon parcours",
     "isMine": "C'est mon parcours",
@@ -165,7 +205,8 @@
     "error": "Impossible de charger le catalogue.",
     "settingTitle": "Mon parcours",
     "saved": "Enregistré. L'accueil s'ouvre maintenant sur tes modules.",
-    "remove": "Retirer mon parcours"
+    "remove": "Retirer mon parcours",
+    "pickTitle": "Choisis ton parcours"
   },
   "favorites": {
     "title": "Favoris",
@@ -174,7 +215,9 @@
     "resources": "Ressources",
     "add": "Ajouter aux favoris",
     "remove": "Retirer des favoris",
-    "seeAll": "Tout voir"
+    "seeAll": "Tout voir",
+    "save": "Enregistrer",
+    "saved": "Enregistré"
   },
   "recents": {
     "title": "Récemment ouverts"
@@ -206,7 +249,7 @@
     "moderationTitle": "Modération",
     "moderation": "Une personne vérifie chaque lien. Le site se met à jour plusieurs fois par jour.",
     "form": {
-      "title": "Ajouter une ressource",
+      "title": "Ajouter un drive",
       "link": "Lien Google Drive",
       "linkHint": "Partagé en « Tous les utilisateurs disposant du lien », Lecteur.",
       "linkError": "Colle un lien Google Drive ou Google Docs.",
@@ -249,7 +292,8 @@
       "loadFailed": "Impossible de charger les modules. Recharge la page.",
       "older": "ancien programme",
       "alsoTitle": "Même module dans d'autres parcours",
-      "alsoHint": "Coche ceux où ce Drive sert aussi : il apparaîtra sur chacun."
+      "alsoHint": "Coche ceux où ce Drive sert aussi : il apparaîtra sur chacun.",
+      "yearNudge": "Ajoute l'année universitaire si tu la connais : les drives sans année sont listés en dernier."
     },
     "catalogReport": "Un module ou une spécialité pose problème (manquant, mal nommé, plus enseigné) ?"
   },
@@ -342,7 +386,9 @@
     "theme": "Thème",
     "dark": "Sombre",
     "light": "Clair",
-    "language": "Langue"
+    "language": "Langue",
+    "display": "Affichage et langue",
+    "close": "Fermer"
   },
   "browse": {
     "title": "Parcourir",

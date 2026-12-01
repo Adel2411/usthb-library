@@ -10,7 +10,7 @@ test("resource menu offers report and copy link", async ({ page }) => {
 
 test("module page opens the contribution form with the module picked", async ({ page }) => {
   await page.goto("en/informatique/m/acad-thl/");
-  await page.getByRole("link", { name: "Add a resource" }).first().click();
+  await page.getByRole("link", { name: "Add a drive" }).first().click();
   await expect(page).toHaveURL(/\/en\/contribute\/\?module=acad-thl$/);
   await expect(page.getByLabel("Module", { exact: true })).toHaveValue("acad-thl");
   await page.getByRole("button", { name: "Send" }).click();

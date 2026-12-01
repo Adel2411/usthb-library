@@ -51,10 +51,10 @@ export default async function ContributePage({ params }: PageProps<"/[locale]/co
       <section className={section}>
         <h2 className={h2}>{c.rulesTitle}</h2>
         <div className="grid gap-3 md:grid-cols-2">
-          <ul className="flex flex-col gap-1.5 rounded-lg border border-line p-4 text-sm text-fg-muted">
+          <ul className="flex flex-col gap-1.5 row-surface rounded-2xl p-4 text-sm text-fg-muted">
             {c.do.map((s) => <li key={s} className="before:me-2 before:text-success before:content-['✓']">{s}</li>)}
           </ul>
-          <ul className="flex flex-col gap-1.5 rounded-lg border border-line p-4 text-sm text-fg-muted">
+          <ul className="flex flex-col gap-1.5 row-surface rounded-2xl p-4 text-sm text-fg-muted">
             {c.dont.map((s) => <li key={s} className="before:me-2 before:text-danger before:content-['✕']">{s}</li>)}
           </ul>
         </div>

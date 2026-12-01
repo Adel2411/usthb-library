@@ -34,8 +34,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: withBase("/"),
     display: "standalone",
     orientation: "portrait",
-    background_color: "#0B0B0C",
-    theme_color: "#0B0B0C",
+    background_color: "#05080F",
+    theme_color: "#05080F",
     lang: "fr",
     categories: ["education", "books"],
     icons: [
@@ -53,15 +53,15 @@ export default function manifest(): MetadataRoute.Manifest {
 
 Plus, in the root layout metadata: `appleWebApp: { capable: true, title: "USTHB Library", statusBarStyle: "black-translucent" }`, an `apple-touch-icon` (180 × 180), and a `themeColor` viewport export for both color schemes.
 
-**Icons:** the app uses its own mark, the *colonnade shelf* ([08-design-system.md](08-design-system.md) §2). The official USTHB emblem is not used as the app icon, because the app is a student project, not an official university app. The official logo appears only as a reference ("for USTHB students") on the About page and in the footer disclaimer.
+**Icons:** the app uses its own mark, the U lettermark, white on Action blue `#0070C0` ([08-design-system.md](08-design-system.md) §2). The official USTHB emblem is never used: the app is a student project, not an official university app.
 
 | File | Size | Use |
 |---|---|---|
 | `src/app/icon.svg` | vector | favicon (`<link rel="icon">`, emitted by Next.js) |
 | `src/app/favicon.ico` | 16, 32, 48 | legacy favicon |
-| `src/app/apple-icon.png` | 180 × 180, full-bleed square | iOS home screen (iOS rounds the corners) |
+| `src/app/apple-icon.png` | 180 × 180, full-bleed square, glyph at 62 % | iOS home screen (iOS rounds the corners) |
 | `public/icons/icon-192.png`, `icon-512.png` | rounded tile | manifest `purpose: "any"` |
-| `public/icons/icon-maskable-512.png` | full-bleed square, glyph at 72 % | manifest `purpose: "maskable"` (Android adaptive icons) |
+| `public/icons/icon-maskable-512.png` | full-bleed square, glyph at 56 % (inside the safe zone) | manifest `purpose: "maskable"` (Android adaptive icons) |
 
 ## 3. Service worker
 

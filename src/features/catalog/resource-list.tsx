@@ -3,60 +3,49 @@
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { useState } from "react";
-import { ResourceRow } from "@/components/catalog/resource-row";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
-import { ResourceActions } from "@/features/contribute/resource-actions";
-import { FavoriteButton } from "@/features/personal/favorite-button";
 import { useI18n } from "@/i18n/i18n-provider";
-import { resourceTypes, type ResourceType } from "@/lib/content/schemas";
-
-export type ListedResource = {
-  id: string;
-  title: string;
-  url: string;
-  types: ResourceType[];
-  academicYear?: string;
-  contributor?: string;
-  reported: boolean;
-};
+import { ResourceGroupRow } from "./resource-item";
+import { groupDuplicates, matchesFilter, resourceFilters, typesDistinguish, yearUnknownLast, type ListedResource, type ResourceFilter } from "./resource-groups";
 
 /**
- * Module resources with client-side filters (content type, academic year).
- * The full list is server-rendered; filtering only hides rows, so it works without JS too.
+ * Module drives with two filters: All / Exams only / Solutions, and academic year.
+ * True duplicates merge into one row with several sources. The full list is server-rendered.
  */
-export function ResourceList({ resources, reportedLabel }: { resources: ListedResource[]; reportedLabel: string }) {
-  const { messages } = useI18n();
-  const [types, setTypes] = useState<string[]>([]);
+export function ResourceList({ resources }: { resources: ListedResource[] }) {
+  const { locale, messages } = useI18n();
+  const t = messages.catalog;
+  const [filter, setFilter] = useState<ResourceFilter>("all");
   const [year, setYear] = useState("");
 
-  const presentTypes = resourceTypes.filter((type) => resources.some((r) => r.types.includes(type)));
-  const years = [...new Set(resources.flatMap((r) => (r.academicYear ? [r.academicYear] : [])))].sort().reverse();
-  const visible = resources.filter((r) => (types.length === 0 || r.types.some((x) => types.includes(x))) && (!year || r.academicYear === year));
-  const filtered = types.length > 0 || year !== "";
+  const groups = yearUnknownLast(groupDuplicates(resources));
+  const showTypes = typesDistinguish(groups);
+  const counts = Object.fromEntries(resourceFilters.map((f) => [f, groups.filter((g) => matchesFilter(g.types, f)).length])) as Record<ResourceFilter, number>;
+  const years = [...new Set(groups.flatMap((g) => (g.academicYear ? [g.academicYear] : [])))].sort().reverse();
+  const visible = groups.filter((g) => matchesFilter(g.types, filter) && (!year || g.academicYear === year));
+  const labels: Record<ResourceFilter, string> = { all: t.filterAll, exams: t.filterExams, solutions: t.filterSolutions };
 
   return (
-    <section aria-label={messages.catalog.filters} className="flex flex-col gap-3">
-      <h2 className="sr-only">{messages.catalog.resources}</h2>
-      {resources.length > 1 && (
-        <div className="sticky top-14 z-20 -mx-4 flex flex-wrap items-center gap-2 border-b border-line bg-overlay px-4 py-2 backdrop-blur-md md:top-0 md:mx-0 md:rounded-lg md:border md:px-3">
-          <ToggleGroup multiple value={types} onValueChange={setTypes} aria-label={messages.catalog.filters} className="flex flex-wrap gap-1.5">
-            {presentTypes.map((type) => (
-              <Toggle
-                key={type}
-                value={type}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-2.5 text-xs text-fg-muted transition-colors duration-150 hover:text-fg data-pressed:border-brand-500 data-pressed:bg-surface-3 data-pressed:text-fg"
-              >
-                {messages.resource.types[type]}
-                <span className="font-mono text-fg-subtle">{resources.filter((r) => r.types.includes(type)).length}</span>
-              </Toggle>
-            ))}
+    <section aria-label={t.filters} className="flex flex-col gap-3">
+      <h2 className="sr-only">{t.resources}</h2>
+      {groups.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <ToggleGroup value={[filter]} onValueChange={(v) => setFilter((v[0] as ResourceFilter | undefined) ?? "all")} aria-label={t.filters} className="flex flex-wrap gap-1.5">
+            {resourceFilters
+              .filter((f) => f === "all" || counts[f] > 0)
+              .map((f) => (
+                <Toggle key={f} value={f} className="chip">
+                  {labels[f]}
+                  <span className="font-mono text-xs opacity-80">{counts[f]}</span>
+                </Toggle>
+              ))}
           </ToggleGroup>
           {years.length > 1 && (
-            <label className="ms-auto flex items-center gap-2 text-xs text-fg-subtle">
-              <span className="sr-only">{messages.catalog.academicYear}</span>
+            <label className="ms-auto flex items-center gap-2">
+              <span className="sr-only">{t.academicYear}</span>
               <Select size="sm" value={year} onChange={(e) => setYear(e.target.value)}>
-                <option value="">{messages.catalog.allYears}</option>
+                <option value="">{t.allYears}</option>
                 {years.map((y) => (
                   <option key={y} value={y}>{y}</option>
                 ))}
@@ -68,25 +57,14 @@ export function ResourceList({ resources, reportedLabel }: { resources: ListedRe
 
       {visible.length === 0 ? (
         <div className="flex flex-col items-start gap-2 py-4">
-          <p className="text-sm text-fg-muted">{messages.catalog.noMatch}</p>
-          <Button size="sm" onClick={() => { setTypes([]); setYear(""); }}>{messages.catalog.clearFilters}</Button>
+          <p className="text-sm text-fg-muted">{t.noMatch}</p>
+          <Button size="sm" onClick={() => { setFilter("all"); setYear(""); }}>{t.clearFilters}</Button>
         </div>
       ) : (
-        <ul aria-live={filtered ? "polite" : undefined}>
-          {visible.map((r) => (
-            <li key={r.id}>
-              <ResourceRow
-                resourceId={r.id}
-                title={r.title}
-                url={r.url}
-                types={r.types.map((id) => ({ id, label: messages.resource.types[id] }))}
-                academicYear={r.academicYear}
-                contributor={r.contributor}
-                reportedLabel={r.reported ? reportedLabel : undefined}
-                openLabel={messages.resource.open}
-                newTabLabel={messages.resource.opensInNewTab}
-                actions={<><FavoriteButton kind="resources" id={r.id} label={r.title} /><ResourceActions resourceId={r.id} url={r.url} title={r.title} /></>}
-              />
+        <ul aria-live={filter !== "all" || year ? "polite" : undefined} className="flex flex-col gap-2">
+          {visible.map((g) => (
+            <li key={g.id}>
+              <ResourceGroupRow group={g} showTypes={showTypes} locale={locale} t={messages} />
             </li>
           ))}
         </ul>

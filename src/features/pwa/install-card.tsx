@@ -53,12 +53,12 @@ export function InstallCard() {
   if (standalone || (dismissed !== null && now - dismissed < THIRTY_DAYS) || (!prompt && !ios)) return null;
 
   return (
-    <section className="flex flex-col gap-2 rounded-lg border border-line bg-surface p-3">
+    <section className="flex flex-col gap-2 row-surface rounded-2xl p-4">
       <h2 className="flex items-center gap-2 text-sm text-fg">
         {prompt ? <Download aria-hidden className="size-4 text-accent-text" strokeWidth={1.75} /> : <Share aria-hidden className="size-4 text-accent-text" strokeWidth={1.75} />}
         {prompt ? t.install : t.iosTitle}
       </h2>
-      <p className="text-xs text-fg-subtle">{prompt ? t.installBody : t.iosBody}</p>
+      <p className="text-xs text-fg-muted">{prompt ? t.installBody : t.iosBody}</p>
       <div className="flex gap-2">
         {prompt && (
           <Button size="sm" variant="secondary" onClick={() => void prompt.prompt().then(() => setPrompt(null))}>

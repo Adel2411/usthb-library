@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/layout/page-header";
@@ -8,6 +7,9 @@ import { FromTrackNote } from "@/features/catalog/from-track-note";
 import { taughtLabel, trackLabel, trackYearLabel } from "@/features/catalog/labels";
 import { pageMetadata } from "@/features/catalog/metadata";
 import { ModuleGrid } from "@/features/catalog/module-grid";
+import { ReportLine } from "@/features/catalog/report-line";
+import { SemesterSwitch } from "@/features/catalog/semester-switch";
+import { semesterNumber } from "@/features/catalog/labels";
 import { routes } from "@/features/catalog/routes";
 import { SetMyTrackButton } from "@/features/personal/set-my-track-button";
 import { trackYearContribute } from "@/features/contribute/contribute-action";
@@ -64,10 +66,7 @@ export default async function TrackYearPage({ params }: PageProps<"/[locale]/[fa
           { label: view.year.id.toUpperCase() },
         ]}
       >
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-subtle">
-          {taught && <span>{taught}</span>}
-          <Link href={routes.report(locale, { track: track.id, year: view.year.id })} className="text-accent-text underline underline-offset-4 hover:no-underline">{t.report.missingLink}</Link>
-        </p>
+        {taught && <p className="text-sm text-fg-muted">{taught}</p>}
         <div><SetMyTrackButton faculty={faculty} track={track.id} year={view.year.id} /></div>
         {inheritors.length > 0 && (
           <Suspense>
@@ -77,15 +76,23 @@ export default async function TrackYearPage({ params }: PageProps<"/[locale]/[fa
         {total === 0 && view.collections.length === 0 && <p className="text-sm text-fg-muted">{t.catalog.trackNeedsHelp}</p>}
       </PageHeader>
 
-      <Collections id="year-drives" title={t.catalog.wholeDrives} scope={format(t.collection.wholeYear, { year: label })} resources={view.collections} t={t} />
+      <SemesterSwitch
+        semesters={active
+          .filter((sem) => sem.modules.length > 0)
+          .map((sem) => ({
+            id: sem.id,
+            label: format(t.semester.label, { n: semesterNumber(sem.id) }),
+            panel: <ModuleGrid locale={locale} facultyId={faculty} semester={sem.id} context={label} modules={sem.modules} t={t} />,
+          }))}
+      />
 
-      {active.map((s) => (
-        <ModuleGrid key={s.id} locale={locale} facultyId={faculty} semester={s.id} context={label} modules={s.modules} t={t} />
-      ))}
+      <Collections id="year-drives" title={t.catalog.fullYearDrives} scope={format(t.collection.wholeYear, { year: label })} resources={view.collections} locale={locale} t={t} />
 
       {archived.length > 0 && archived[0] && (
         <ModuleGrid locale={locale} facultyId={faculty} semester={archived[0].s} title={t.catalog.archivedSection} context={label} modules={archived.map((a) => a.m)} t={t} />
       )}
+
+      <ReportLine href={routes.report(locale, { track: track.id, year: view.year.id })} label={t.report.missingLink} />
     </>
   );
 }

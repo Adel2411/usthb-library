@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export const inputClass =
-  "w-full rounded-md border border-line-strong bg-surface-2 px-4 text-md text-fg transition-colors duration-150 placeholder:text-fg-subtle hover:border-fg-subtle focus-visible:border-brand-500 aria-invalid:border-danger";
+  "w-full rounded-xl bg-[var(--glass)] px-4 text-md text-fg shadow-[inset_0_0_0_1px_var(--hairline)] transition-shadow duration-150 placeholder:text-fg-muted hover:shadow-[inset_0_0_0_1px_var(--line-strong)] aria-invalid:shadow-[inset_0_0_0_2px_var(--danger)]";
 
 /** Label, control, hint and error, wired with ids for screen readers. */
 export function Field({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string | false; children: ReactNode }) {
@@ -10,7 +10,7 @@ export function Field({ id, label, hint, error, children }: { id: string; label:
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm font-medium text-fg">{label}</label>
       {children}
-      {hint && <p id={`${id}-hint`} className="text-xs text-fg-subtle">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="text-xs text-fg-muted">{hint}</p>}
       {error && <p id={`${id}-error`} role="alert" className="text-xs text-danger">{error}</p>}
     </div>
   );
@@ -23,7 +23,7 @@ export const describedBy = (id: string, hint?: string, error?: string | false) =
 /** Checkbox or radio styled as a selectable chip (44 px tall). */
 export function Chip({ children, className, ...props }: ComponentProps<"input"> & { children: ReactNode }) {
   return (
-    <label className={cn("relative flex min-h-11 cursor-pointer items-center rounded-md border border-line bg-surface px-3.5 text-sm text-fg-muted transition-colors duration-150 hover:border-line-strong has-checked:border-brand-500 has-checked:bg-surface-2 has-checked:text-fg has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus", className)}>
+    <label className={cn("relative flex min-h-11 cursor-pointer items-center rounded-full bg-[var(--glass)] px-4 text-sm text-fg-muted shadow-[inset_0_0_0_1px_var(--hairline)] transition-colors duration-150 has-checked:bg-action has-checked:text-on-action has-checked:shadow-none has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus", className)}>
       <input className="absolute inset-0 cursor-pointer opacity-0" {...props} />
       {children}
     </label>

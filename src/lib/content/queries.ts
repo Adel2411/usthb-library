@@ -87,3 +87,28 @@ export const staticParams = {
     getFaculties().flatMap((f) => getTracks(f.id).flatMap((t) => t.years.filter((y) => !y.inheritedFrom).map((y) => ({ faculty: f.id, track: t.id, year: y.id })))),
   modules: () => getFaculties().flatMap((f) => [...faculty(f.id).modules.keys()].map((module) => ({ faculty: f.id, module }))),
 };
+
+// ---------- Home proof (UX audit: first visit shows size and freshness) ----------
+
+const DAY = 86_400_000;
+
+export type CatalogStats = {
+  resources: number;
+  /** Modules with at least one drive. */
+  modules: number;
+  /** Modules that received drives in the 7 days before the newest addition, most new drives first. */
+  newThisWeek: { moduleId: string; count: number }[];
+};
+
+export function getCatalogStats(facultyId: string, limit = 6): CatalogStats {
+  const f = faculty(facultyId);
+  const newest = Math.max(0, ...f.resources.map((r) => Date.parse(r.addedAt)));
+  const recent = new Map<string, number>();
+  for (const r of f.resources)
+    if (r.target.kind === "module" && newest - Date.parse(r.addedAt) < 7 * DAY) recent.set(r.target.moduleId, (recent.get(r.target.moduleId) ?? 0) + 1);
+  return {
+    resources: f.resources.length,
+    modules: [...f.resourcesByModule.values()].filter((list) => list.length > 0).length,
+    newThisWeek: [...recent].map(([moduleId, count]) => ({ moduleId, count })).sort((a, b) => b.count - a.count || a.moduleId.localeCompare(b.moduleId)).slice(0, limit),
+  };
+}

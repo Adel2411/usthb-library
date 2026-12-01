@@ -65,4 +65,11 @@ describe("page coverage", () => {
     expect(types[0]).toBe("cours"); // 2025-2026 comes before 2024-2025 exams
     expect(q.getModuleResources("informatique", "l1-algo1")[1]?.types).toContain("examens");
   });
+
+  it("counts drives and modules for the home proof line", () => {
+    const stats = q.getCatalogStats("informatique");
+    expect(stats.resources).toBeGreaterThan(0);
+    expect(stats.modules).toBeGreaterThan(0);
+    expect(stats.newThisWeek.length).toBeLessThanOrEqual(6);
+  });
 });

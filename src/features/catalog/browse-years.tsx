@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CycleYears } from "./cycle-years";
 import { pick, plural } from "@/i18n/format";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -28,8 +29,8 @@ export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyI
       {faculty.programs.map((p) => (
         <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="flex scroll-mt-32 flex-col gap-6">
           <div className="flex flex-col gap-1">
-            <h2 id={`${p.id}-title`} className="text-xl text-fg">{pick(p.name, locale)}</h2>
-            {p.description && <p className="text-sm text-fg-subtle">{pick(p.description, locale)}</p>}
+            <h2 id={`${p.id}-title`} className="text-[1.75rem] text-fg">{pick(p.name, locale)}</h2>
+            {p.description && <p className="text-sm text-fg-muted">{pick(p.description, locale)}</p>}
           </div>
           {programYears[p.id].map((year) => {
             const owners = tracks.filter((track) => track.program === p.id && track.years.some((y) => y.id === year && !y.inheritedFrom));
@@ -45,12 +46,12 @@ export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyI
                       <li key={track.id}>
                         <Link
                           href={routes.trackYear(locale, facultyId, track.id, year)}
-                          className="flex min-h-16 items-center gap-4 rounded-lg border border-line bg-surface px-4 py-3 shadow-inset transition-colors duration-150 hover:border-line-strong hover:bg-surface-2"
+                          className="flex min-h-16 items-center gap-4 row-surface rounded-2xl px-4 py-3 transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none"
                         >
                           <span className="w-16 shrink-0 font-mono text-lg text-fg">{track.code}</span>
                           <span className="flex min-w-0 flex-col">
                             <span className="text-sm text-fg">{pick(track.name, locale)}</span>
-                            <span className="text-xs text-fg-subtle">{plural(locale, t.catalog.modules, modules)}</span>
+                            <span className="text-xs text-fg-muted">{plural(locale, t.catalog.modules, modules)}</span>
                           </span>
                         </Link>
                       </li>
@@ -66,30 +67,15 @@ export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyI
   );
 }
 
-/** Year shortcuts for the home page, grouped by cycle: one tap to your year's specialties. */
+/** Year shortcuts for the home page, one cycle at a time. */
 export function YearShortcuts({ locale, facultyId, label }: { locale: Locale; facultyId: string; label: string }) {
   const tracks = getTracks(facultyId, { includeArchived: false });
   const groups = getFaculty(facultyId).programs.map((p) => ({
     id: p.id,
     name: pick(p.name, locale),
-    years: programYears[p.id].filter((year) => tracks.some((tr) => tr.program === p.id && tr.years.some((y) => y.id === year && !y.inheritedFrom))),
+    years: programYears[p.id]
+      .filter((year) => tracks.some((tr) => tr.program === p.id && tr.years.some((y) => y.id === year && !y.inheritedFrom)))
+      .map((year) => ({ id: year, label: yearLabel(year), href: routes.browse(locale, year) })),
   }));
-  return (
-    <nav aria-label={label} className="flex flex-col items-center gap-3">
-      <p className="text-xs text-fg-subtle">{label}</p>
-      <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-        {groups.map((g) => (
-          <ul key={g.id} aria-label={g.name} className="flex gap-1.5">
-            {g.years.map((year) => (
-              <li key={year}>
-                <Link href={routes.browse(locale, year)} className="flex h-10 min-w-11 items-center justify-center rounded-md border border-line bg-surface px-2.5 font-mono text-sm text-fg-muted hover:border-line-strong hover:text-fg">
-                  {yearLabel(year)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </nav>
-  );
+  return <CycleYears label={label} groups={groups} />;
 }

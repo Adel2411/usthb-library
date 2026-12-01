@@ -99,8 +99,8 @@ Priority: **P0** = MVP blocker, **P1** = MVP, **P2** = after MVP.
 | F8 | **My track**: first-visit picker (Program → Specialty → Year). Stored in `localStorage`. The home page then shows "Your modules — L2 ACAD · S3" first. Changeable anytime. | P1 |
 | F9 | **Favorites**: star modules and resources; a Favorites page; works offline. | P1 |
 | F10 | **Recently opened**: the last 10 resources opened, shown on home. | P1 |
-| F11 | **Theme**: dark by default, light available, follows system on first visit. | P0 |
-| F12 | **Language**: FR (default) / EN switch; choice remembered. | P0 |
+| F11 | **Theme**: dark by default; a Light mode toggle in the top-bar display sheet and in Settings; choice remembered. | P0 |
+| F12 | **Language**: English by default; a French switch in the top-bar display sheet and in Settings; choice remembered. | P0 |
 
 ### 6.3 Contribution and quality
 
@@ -223,13 +223,13 @@ Architecture deep dive: [docs/03-architecture.md](docs/03-architecture.md).
 
 ## 12. Design direction (summary)
 
-Inspired by the *Mass* Framer template (dark, calm, sidebar navigation, glass hero card, generous image tiles) and the USTHB identity.
+**Halo** (approved proposal: [docs/design/halo-redesign.html](docs/design/halo-redesign.html)): a calm navy night, one glow of USTHB blue, frosted glass only where it guides the eye.
 
-- Logo: the *colonnade shelf* mark (USTHB pillars that become books on a shelf) with the **USTHB Library** wordmark. Files in `public/brand/`.
-- Dark-first near-black canvas; **USTHB Blue `#00A1E3`** as the single accent; light theme available.
-- Desktop (≥ 1200 px): fixed left sidebar with logo, primary links, browse links and a "Contribute" card at the bottom, as in Mass's "Endorsed by" slot. Tablet (810–1199 px): the same sidebar, narrower, with a 3-column grid. Phone (< 810 px): top bar with logo and menu, 2-column grid.
-- Module cards replace Mass's image tiles: a large monospaced module code on a soft gradient tile, with the name, semester and resource count below.
-- Geist Sans for UI, Geist Mono for module codes.
+- Logo: the **U lettermark** (Edtly's E turned a quarter turn, with a USTHB-blue pill as the book), set as the U of **[U]STHB Library**. Brand object: **Glow**, the U in frosted glass, once per hero. Files in `public/brand/`.
+- Dark navy canvas by default (`#05080F`), **USTHB Blue `#00A1E3`** for brand and glow, Action blue `#0070C0` for buttons; light theme available.
+- Desktop (≥ 1024 px): glass sidebar with logo, primary links, "Your track", programs and a "Share a drive" card; hero with the Glow object. Phones: glass top bar and a floating glass tab bar (Home, Browse, Saved, Share).
+- Module tiles: a large DM Mono module code over a soft blue corner glow, with the name, semester and drive count.
+- Host Grotesk for headings, DM Sans for text, DM Mono for codes and data.
 - WCAG 2.2 AA contrast, full keyboard support, visible focus, reduced-motion support.
 
 Full design system: [docs/08-design-system.md](docs/08-design-system.md).
@@ -277,7 +277,7 @@ An optional privacy-friendly, cookie-less counter (GoatCounter, for example) can
 
 1. Who are the moderators (a club, class representatives, the maintainer)? Is a shared Google account for the Form and Sheet needed?
 2. Will a custom domain be used (for example `library.<club>.dz`)? This removes the `/usthb-library` base path.
-3. Do we want a faculty or club endorsement banner (Mass's "Endorsed by" slot)?
+3. Do we want a faculty endorsement banner in the sidebar card (today it asks for contributions)?
 4. Confirmation of the uncertain module abbreviations listed in the taxonomy doc (section "To confirm").
 
 ## 17. Delivery

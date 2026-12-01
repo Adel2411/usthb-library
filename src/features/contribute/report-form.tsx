@@ -14,7 +14,7 @@ import { sendForm } from "@/lib/forms";
 import { CatalogReport } from "./catalog-report-form";
 import { Chip, ChipGroup, Field, Honeypot, inputClass } from "./fields";
 
-const box = "flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-5 shadow-inset";
+const box = "flex flex-col items-start gap-3 row-surface rounded-2xl p-5";
 
 /**
  * /report/: a resource (?id=res_…&url=…&title=…, from its ⋯ menu) or the catalog itself
@@ -61,14 +61,14 @@ function ResourceReport({ t }: { t: Dictionary["report"] }) {
     return (
       <div role="status" className={box}>
         <CheckCircle2 aria-hidden className="size-6 text-success" strokeWidth={1.75} />
-        <p className="text-lg text-fg">{t.sentTitle}</p>
+        <p className="section-title">{t.sentTitle}</p>
         <p className="text-sm text-fg-muted">{t.sent}</p>
         <Button onClick={() => router.back()}>{t.back}</Button>
       </div>
     );
 
   return (
-    <form noValidate onSubmit={submit} className="relative flex flex-col gap-6 rounded-xl border border-line bg-surface p-5 shadow-inset sm:p-6">
+    <form noValidate onSubmit={submit} className="relative flex flex-col gap-6 row-surface rounded-2xl p-5 sm:p-6">
       <div className="flex min-w-0 flex-col gap-1">
         <p className="text-sm font-medium text-fg">{t.resource}</p>
         {title && <p className="text-md text-fg">{title}</p>}

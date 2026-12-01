@@ -22,10 +22,10 @@ describe("format helpers", () => {
     expect(format("Semestre {n} · {x}", { n: 3 })).toBe("Semestre 3 · {x}");
   });
   it("pluralizes per locale, with a zero form", () => {
-    expect(plural("fr", fr.resource.count, 0)).toBe("Aucune ressource");
-    expect(plural("fr", fr.resource.count, 1)).toBe("1 ressource");
-    expect(plural("fr", fr.resource.count, 6)).toBe("6 ressources");
-    expect(plural("en", en.resource.count, 1)).toBe("1 resource");
+    expect(plural("fr", fr.resource.count, 0)).toBe("Aucun drive");
+    expect(plural("fr", fr.resource.count, 1)).toBe("1 drive");
+    expect(plural("fr", fr.resource.count, 6)).toBe("6 drives");
+    expect(plural("en", en.resource.count, 1)).toBe("1 drive");
   });
   it("picks localized text with French fallback", () => {
     expect(pick({ fr: "Bases de données", en: "Databases" }, "en")).toBe("Databases");

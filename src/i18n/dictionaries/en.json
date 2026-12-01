@@ -1,6 +1,8 @@
 {
   "meta": {
     "description": "Courses, tutorials and past exams for USTHB Computer Science. Free, no account, works offline.",
+    "tagline": "USTHB Computer Science courses and exams",
+    "ogImageAlt": "USTHB Library logo",
     "pages": {
       "home": {
         "title": "USTHB Library: Computer Science courses, TD and exams",
@@ -29,7 +31,14 @@
     "about": "About",
     "browse": "Browse",
     "breadcrumb": "Breadcrumb",
-    "settings": "Settings"
+    "settings": "Settings",
+    "saved": "Saved",
+    "share": "Share",
+    "yourTrack": "Your track",
+    "programs": "Programs",
+    "pickTrack": "Pick your track",
+    "shareTitle": "Got a useful drive? Share it in one minute.",
+    "shareCta": "Share a drive"
   },
   "programs": {
     "licence": "Licence",
@@ -37,7 +46,8 @@
     "master": "Master"
   },
   "cta": {
-    "action": "Add a resource"
+    "action": "Add a drive",
+    "addDrive": "Add a drive"
   },
   "footer": {
     "disclaimer": "Independent student project. Not affiliated with USTHB.",
@@ -50,15 +60,19 @@
     "subtitle": "USTHB Computer Science, shared by students. Free and offline.",
     "browseBody": "Pick your year, then your specialty.",
     "titleLine2": "Ace your exams.",
-    "yearsLabel": "Or pick your year"
+    "yearsLabel": "Or pick your year",
+    "proof": "{drives} drives · {modules} modules · synced every 6 h",
+    "newThisWeek": "New this week",
+    "eyebrow": "USTHB Computer Science",
+    "trackTitle": "Your semester, one search away."
   },
   "resource": {
     "open": "Open",
     "opensInNewTab": "opens in a new tab",
     "count": {
-      "zero": "No resources",
-      "one": "{count} resource",
-      "other": "{count} resources"
+      "zero": "No drives",
+      "one": "{count} drive",
+      "other": "{count} drives"
     },
     "more": "More actions",
     "types": {
@@ -75,7 +89,21 @@
     },
     "report": "Report a problem",
     "copyLink": "Copy link",
-    "copied": "Link copied"
+    "copied": "Link copied",
+    "fullDrive": "Full module drive",
+    "examsSolutions": "Exams + solutions",
+    "yearUnknown": "Year unknown",
+    "openSource": "Open source {n}",
+    "sources": {
+      "one": "{count} source",
+      "other": "{count} sources"
+    },
+    "kinds": {
+      "folder": "Folder",
+      "file": "File",
+      "doc": "Document",
+      "unknown": "Drive link"
+    }
   },
   "collection": {
     "wholeYear": "All of {year}",
@@ -90,7 +118,7 @@
     "reported": "Reported, may be unavailable"
   },
   "empty": {
-    "moduleTitle": "No resources yet",
+    "moduleTitle": "No drives yet",
     "moduleBody": "Got one? Share the first."
   },
   "notFound": {
@@ -117,9 +145,9 @@
     "filters": "Filter resources",
     "allYears": "All years",
     "academicYear": "Academic year",
-    "noMatch": "No resources match these filters.",
+    "noMatch": "No drives match these filters.",
     "clearFilters": "Clear filters",
-    "trackNeedsHelp": "No resources yet for this year.",
+    "trackNeedsHelp": "No drives yet for this year.",
     "moduleDescription": "Lectures, tutorials, labs and exams for {name} ({context}, USTHB), shared by students.",
     "trackDescription": "Modules and resources for {name} at USTHB: lectures, tutorials, labs and exams.",
     "facultyDescription": "All resources of the USTHB {name}, by program, specialty and year.",
@@ -129,7 +157,19 @@
     "taughtUntil": "Last taught in {until}",
     "taughtBetween": "Taught {from} to {until}",
     "replacedBy": "Replaced by",
-    "formerly": "Formerly {name}, until {until}"
+    "formerly": "Formerly {name}, until {until}",
+    "filterAll": "All",
+    "filterExams": "Exams only",
+    "filterSolutions": "Solutions",
+    "fullYearDrives": "Full-year drives",
+    "seeAllDrives": "All {count} drives",
+    "semesters": "Semester",
+    "drives": {
+      "zero": "No drives",
+      "one": "{count} drive",
+      "other": "{count} drives"
+    },
+    "added": "added {date}"
   },
   "search": {
     "label": "Search a module, track or resource",
@@ -147,7 +187,7 @@
     "shortcut": "⌘K",
     "close": "Close search",
     "goFavorites": "My favorites",
-    "goContribute": "Add a resource",
+    "goContribute": "Add a drive",
     "switchLocale": "Français"
   },
   "myTrack": {
@@ -157,7 +197,7 @@
     "year": "Year",
     "choose": "Choose…",
     "save": "Save",
-    "yours": "Your modules ({track})",
+    "yours": "Your modules",
     "change": "Change",
     "setAsMine": "Set as my track",
     "isMine": "This is my track",
@@ -165,7 +205,8 @@
     "error": "Couldn't load the catalog.",
     "settingTitle": "My track",
     "saved": "Saved. Home now opens on your modules.",
-    "remove": "Remove my track"
+    "remove": "Remove my track",
+    "pickTitle": "Pick your track"
   },
   "favorites": {
     "title": "Favorites",
@@ -174,7 +215,9 @@
     "resources": "Resources",
     "add": "Add to favorites",
     "remove": "Remove from favorites",
-    "seeAll": "See all"
+    "seeAll": "See all",
+    "save": "Save",
+    "saved": "Saved"
   },
   "recents": {
     "title": "Recently opened"
@@ -206,7 +249,7 @@
     "moderationTitle": "Moderation",
     "moderation": "A person checks every link. The site updates several times a day.",
     "form": {
-      "title": "Add a resource",
+      "title": "Add a drive",
       "link": "Google Drive link",
       "linkHint": "Shared as “Anyone with the link”, Viewer.",
       "linkError": "Paste a Google Drive or Google Docs link.",
@@ -249,7 +292,8 @@
       "loadFailed": "Couldn't load the modules. Reload the page.",
       "older": "older curriculum",
       "alsoTitle": "Same course in other tracks",
-      "alsoHint": "Tick the ones this Drive also fits: it will show on each of them."
+      "alsoHint": "Tick the ones this Drive also fits: it will show on each of them.",
+      "yearNudge": "Add the academic year if you know it: drives without one are listed last."
     },
     "catalogReport": "Something wrong with a module or a specialty (missing, misnamed, no longer taught)?"
   },
@@ -342,7 +386,9 @@
     "theme": "Theme",
     "dark": "Dark",
     "light": "Light",
-    "language": "Language"
+    "language": "Language",
+    "display": "Display and language",
+    "close": "Close"
   },
   "browse": {
     "title": "Browse",

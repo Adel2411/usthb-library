@@ -1,128 +1,111 @@
 @import "tailwindcss";
 
-/* Design tokens — docs/08-design-system.md §4. Dark is the default; light via [data-theme="light"]. */
+/*
+ * Halo design tokens: docs/08-design-system.md and docs/design/halo-redesign.html §4.
+ * Dark first (default on first visit); light via [data-theme="light"].
+ */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 :root {
   color-scheme: dark;
 
-  --brand-50: #e6f7fd;
-  --brand-100: #c2ecfa;
-  --brand-200: #8fdbf5;
-  --brand-300: #52c6ee;
-  --brand-400: #1fb2e8;
-  --brand-500: #00a1e3;
-  --brand-600: #0083ba;
-  --brand-700: #006794;
-  --brand-800: #004e70;
-  --brand-900: #00364f;
-  --on-brand: #00131c;
+  /* Brand */
+  --brand: #00a1e3; /* USTHB blue: logo book, glow, focus */
+  --action: #0070c0; /* primary buttons, white text */
+  --action-hover: #0a7fd0;
+  --on-action: #ffffff;
+  --glow: #7fd3f5; /* links and active labels on dark */
+  --chrome: #c9d6ea; /* glass object edges */
+  --brand-tint: rgb(0 161 227 / 0.16);
+  --halo: rgb(0 161 227 / 0.36);
+  --obj-tint: 0; /* Glow object: brand tint under the glass (0.5 in light) */
 
-  --bg: #0b0b0c;
-  --bg-subtle: #0f0f11;
-  --surface: #141416;
-  --surface-2: #1a1a1d;
-  --surface-3: #222226;
-  --line: rgb(255 255 255 / 0.07);
-  --line-strong: rgb(255 255 255 / 0.13);
-  --fg: #ededef;
-  --fg-muted: #a1a1aa;
-  --fg-subtle: #8b8b95;
-  --accent-text: var(--brand-300);
-  --focus: var(--brand-300);
-  --success: #22c55e;
-  --warning: #f59e0b;
-  --danger: #f87171;
-  --highlight: rgb(255 255 255 / 0.04);
-  --overlay: rgb(20 20 22 / 0.72);
-  --tile-alpha-a: 0.22;
-  --tile-alpha-b: 0.18;
-
-  --type-cours: #7cc4fa;
-  --type-td: #b4a1ff;
-  --type-tp: #5eead4;
-  --type-examens: #fcd34d;
-  --type-corriges: #86efac;
-  --type-beskri: #67e8f9;
-  --type-resumes: #f9a8d4;
-  --type-projets: #fdba74;
-  --type-livres: #cbd5e1;
-  --type-autre: #a1a1aa;
+  /* Surfaces and text */
+  --bg: #05080f; /* Abyss */
+  --surface: #0c1320; /* Deep navy: cards, hero, sidebar */
+  --surface-2: #131c2e;
+  --surface-3: #1a2539;
+  --glass: rgb(130 190 240 / 0.06);
+  --glass-fill: color-mix(in srgb, var(--surface) 72%, transparent);
+  --hairline: rgb(190 220 250 / 0.12);
+  --line-strong: rgb(190 220 250 / 0.22);
+  --highlight: rgb(255 255 255 / 0.08);
+  --row-fill: linear-gradient(160deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.01));
+  --hero-fill: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015) 60%);
+  --fg: #eef3fa; /* Starlight */
+  --fg-muted: #9aa6bd; /* Mist */
+  --accent-text: var(--glow);
+  --focus: var(--brand);
+  --success: #4cc38a;
+  --warning: #f5b544;
+  --danger: #ff6369;
+  --shadow-sheet: 0 24px 60px -20px rgb(0 0 0 / 0.7);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #fafafa;
-  --bg-subtle: #f4f4f5;
-  --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --surface-3: #e9e9ec;
-  --line: rgb(0 0 0 / 0.08);
-  --line-strong: rgb(0 0 0 / 0.14);
-  --fg: #0b0b0c;
-  --fg-muted: #52525b;
-  --fg-subtle: #5f5f68;
-  --accent-text: var(--brand-700);
-  --focus: var(--brand-600);
-  --success: #15803d;
-  --warning: #b45309;
-  --danger: #b91c1c;
-  --highlight: rgb(255 255 255 / 0.6);
-  --overlay: rgb(255 255 255 / 0.8);
-  --tile-alpha-a: 0.16;
-  --tile-alpha-b: 0.12;
+  --action: #006ca8; /* Blue 700: USTHB blue is 2.7:1 on white, fill only */
+  --action-hover: #005c90;
+  --brand-tint: rgb(0 161 227 / 0.12);
+  --halo: rgb(0 161 227 / 0.16);
+  --obj-tint: 0.5;
+  --chrome: #8ea0bc;
 
-  --type-cours: #0369a1;
-  --type-td: #6d28d9;
-  --type-tp: #0f766e;
-  --type-examens: #854d0e;
-  --type-corriges: #166534;
-  --type-beskri: #155e75;
-  --type-resumes: #be185d;
-  --type-projets: #9a3412;
-  --type-livres: #475569;
-  --type-autre: #52525b;
+  --bg: #f4f7fb; /* Daylight */
+  --surface: #ffffff;
+  --surface-2: #e8eef6;
+  --surface-3: #dde6f1;
+  --glass: rgb(255 255 255 / 0.75);
+  --glass-fill: rgb(255 255 255 / 0.72);
+  --hairline: rgb(10 18 32 / 0.1);
+  --line-strong: rgb(10 18 32 / 0.18);
+  --highlight: rgb(255 255 255 / 0.9);
+  --row-fill: linear-gradient(160deg, #ffffff, #ffffff);
+  --hero-fill: linear-gradient(160deg, #ffffff, #eaf4fb);
+  --fg: #0a1220; /* Ink navy */
+  --fg-muted: #4a5670; /* Slate */
+  --accent-text: #006ca8;
+  --focus: #006ca8;
+  --success: #1c7a4e;
+  --warning: #9a5800;
+  --danger: #c62a2f;
+  --shadow-sheet: 0 24px 60px -24px rgb(10 18 32 / 0.25);
 }
 
 @theme inline {
-  --color-brand-50: var(--brand-50);
-  --color-brand-100: var(--brand-100);
-  --color-brand-200: var(--brand-200);
-  --color-brand-300: var(--brand-300);
-  --color-brand-400: var(--brand-400);
-  --color-brand-500: var(--brand-500);
-  --color-brand-600: var(--brand-600);
-  --color-brand-700: var(--brand-700);
-  --color-brand-800: var(--brand-800);
-  --color-brand-900: var(--brand-900);
-  --color-on-brand: var(--on-brand);
+  --color-brand: var(--brand);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-glow: var(--glow);
+  --color-chrome: var(--chrome);
+  --color-brand-tint: var(--brand-tint);
 
   --color-bg: var(--bg);
-  --color-bg-subtle: var(--bg-subtle);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
-  --color-line: var(--line);
+  --color-line: var(--hairline);
   --color-line-strong: var(--line-strong);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
-  --color-fg-subtle: var(--fg-subtle);
   --color-accent-text: var(--accent-text);
   --color-focus: var(--focus);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --color-overlay: var(--overlay);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-head: var(--font-host-grotesk), var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 
-  --text-xs: 0.75rem;
-  --text-xs--line-height: 1rem;
-  --text-sm: 0.8125rem;
-  --text-sm--line-height: 1.125rem;
-  --text-base: 0.875rem;
-  --text-base--line-height: 1.25rem;
+  /* Type scale (rem, so it grows with the fluid root): 13/18 meta, 16/24 body, 22/28 section, 32/36 page, 52/52 hero. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
   --text-md: 1rem;
   --text-md--line-height: 1.5rem;
   --text-lg: 1.125rem;
@@ -131,20 +114,30 @@
   --text-xl--line-height: 1.75rem;
   --text-2xl: 1.75rem;
   --text-2xl--line-height: 2.125rem;
-  --text-3xl: 2.25rem;
-  --text-3xl--line-height: 2.625rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-hero: 3.25rem;
+  --text-hero--line-height: 1;
 
+  /* Shape: 10–12 px buttons, 16–20 px panels, 999 px filters. */
   --radius-sm: 6px;
-  --radius-md: 8px;
+  --radius-md: 10px;
   --radius-lg: 12px;
   --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
 
-  --shadow-overlay: 0 16px 48px -12px rgb(0 0 0 / 0.6);
-  --shadow-inset: inset 0 1px 0 var(--highlight);
+  --shadow-overlay: var(--shadow-sheet);
+  --shadow-inset: inset 0 0 0 1px var(--hairline), inset 0 1px 0 var(--highlight);
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --breakpoint-md: 50.625rem; /* 810px tablet */
-  --breakpoint-lg: 75rem; /* 1200px desktop */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px: sidebar */
+}
+
+/* Semester switch: inactive panels hide only when JavaScript runs (the switch needs it). */
+[data-js] [data-semester-panel][data-inactive] {
+  display: none;
 }
 
 /* Home: with a saved track, the student's modules replace the search hero (keep one h1 for screen readers). */
@@ -155,8 +148,8 @@
 
 @layer base {
   html {
-    /* Fluid scale: 15px on phones, about 17px at 1280px, 20px from 2560px. Everything sized in rem grows with it. */
-    font-size: clamp(15px, 13.75px + 0.244vw, 20px);
+    /* Fluid root: 16 px up to 1280 px wide, growing to 22 px at 2560 px. Everything in rem scales with it. */
+    font-size: clamp(16px, 10px + 0.46875vw, 22px);
     background: var(--bg);
     color: var(--fg);
     -webkit-tap-highlight-color: transparent;
@@ -165,24 +158,146 @@
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
+    /* One halo of USTHB blue above the content per screen. */
+    background: radial-gradient(70rem 32rem at 70% -8rem, var(--halo), transparent 70%) no-repeat, var(--bg);
+    min-height: 100dvh;
   }
   h1,
   h2,
   h3 {
+    font-family: var(--font-head);
     font-weight: 500;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    letter-spacing: -0.04em;
   }
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
   ::selection {
-    background: color-mix(in srgb, var(--brand-500) 35%, transparent);
+    background: color-mix(in srgb, var(--brand) 35%, transparent);
   }
   input,
   select,
   textarea {
     font-size: var(--text-md);
+  }
+}
+
+@layer components {
+  /* Real blur: top bar, tab bar, sheets, hero and sidebar only. */
+  .glass {
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 var(--highlight), var(--shadow-sheet);
+  }
+  /* Cards and rows: solid, pre-mixed fill (no blur). */
+  .row-surface {
+    background: var(--row-fill), var(--surface);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .hero-surface {
+    background: var(--hero-fill), var(--surface);
+    box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 var(--highlight);
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    padding-inline: 0.5rem;
+    border-radius: 999px;
+    background: var(--brand-tint);
+    color: var(--accent-text);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    background: var(--glass);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+    transition: color 150ms, background-color 150ms;
+  }
+  .chip:hover {
+    color: var(--fg);
+  }
+  .chip[data-pressed],
+  .chip[aria-current="page"] {
+    background: var(--action);
+    color: var(--on-action);
+    box-shadow: none;
+  }
+  .segmented {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--glass);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .segmented > button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding-inline: 0.9rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+  }
+  .segmented > button[data-pressed] {
+    background: var(--surface-3);
+    color: var(--fg);
+  }
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-lg);
+    color: var(--fg-muted);
+    transition: color 150ms, background-color 150ms;
+  }
+  .icon-button:hover {
+    color: var(--fg);
+    background: var(--glass);
+  }
+  /* Module tiles: mono code over a soft blue corner glow. */
+  .tile-face {
+    background:
+      radial-gradient(110% 90% at 0% 0%, rgb(0 161 227 / 0.26), transparent 60%),
+      radial-gradient(90% 80% at 100% 100%, rgb(127 211 245 / 0.12), transparent 60%),
+      var(--surface);
+    box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  }
+  [data-theme="light"] .tile-face {
+    background: radial-gradient(110% 90% at 0% 0%, rgb(0 161 227 / 0.16), transparent 60%), #ffffff;
+    box-shadow: inset 0 0 0 1px var(--hairline);
   }
 }
 

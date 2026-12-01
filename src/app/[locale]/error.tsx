@@ -15,9 +15,9 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
   issue.searchParams.set("title", `Erreur : ${message}`.slice(0, 120));
   issue.searchParams.set("body", `Page: ${typeof window === "undefined" ? "" : window.location.href}\nMessage: ${message}\nDigest: ${digest}`);
   return (
-    <section role="alert" className="flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-6">
+    <section role="alert" className="flex flex-col items-start gap-3 row-surface rounded-2xl p-6">
       <AlertTriangle aria-hidden className="size-5 text-warning" strokeWidth={1.75} />
-      <h1 className="text-xl text-fg">{t.title}</h1>
+      <h1 className="text-[1.75rem] text-fg">{t.title}</h1>
       <p className="text-sm text-fg-muted">{t.body}</p>
       <div className="flex gap-2">
         <Button variant="primary" onClick={retry}>{t.retry}</Button>

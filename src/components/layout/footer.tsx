@@ -4,9 +4,9 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import Link from "next/link";
 
 export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
-  const link = "uppercase tracking-wide hover:text-fg";
+  const link = "inline-flex min-h-11 items-center hover:text-fg";
   return (
-    <footer className="mt-auto flex flex-col gap-3 border-t border-line pt-6 pb-8 text-xs text-fg-subtle">
+    <footer className="mt-auto flex flex-col gap-3 border-t border-line pt-4 pb-8 text-sm text-fg-muted">
       <ul className="flex flex-wrap gap-x-4 gap-y-2">
         <li><a className={link} href={site.repository} target="_blank" rel="noopener noreferrer">{t.footer.github}</a></li>
         <li><Link className={link} href={`/${locale}/contribute/`}>{t.footer.contribute}</Link></li>

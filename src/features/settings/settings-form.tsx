@@ -9,10 +9,10 @@ import { useI18n } from "@/i18n/i18n-provider";
 import { useStoredValue } from "@/lib/storage";
 
 const option =
-  "relative flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-line bg-surface px-4 text-base text-fg-muted transition-colors duration-150 hover:border-line-strong has-checked:border-brand-500 has-checked:text-fg has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus";
+  "relative flex min-h-12 cursor-pointer items-center gap-3 rounded-xl bg-[var(--glass)] px-4 text-base text-fg-muted shadow-[inset_0_0_0_1px_var(--hairline)] transition-colors duration-150 has-checked:shadow-[inset_0_0_0_2px_var(--brand)] has-checked:text-fg has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus";
 
 /** Theme and language, set once. Radio buttons: native semantics and keyboard support. */
-export function SettingsForm() {
+export function SettingsForm({ compact = false }: { compact?: boolean }) {
   const { locale, messages } = useI18n();
   const t = messages.settings;
   const theme = useStoredValue(themePreference);
@@ -20,10 +20,10 @@ export function SettingsForm() {
   const pathname = usePathname();
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className={compact ? "flex flex-col gap-5" : "flex flex-col gap-8"}>
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-3 text-lg text-fg">{t.theme}</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <legend className="mb-2 text-sm font-medium text-fg-muted">{t.theme}</legend>
+        <div className="grid grid-cols-2 gap-2">
           {Theme.options.map((value) => (
             <label key={value} className={option}>
               <input
@@ -46,8 +46,8 @@ export function SettingsForm() {
       </fieldset>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-3 text-lg text-fg">{t.language}</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <legend className="mb-2 text-sm font-medium text-fg-muted">{t.language}</legend>
+        <div className="grid grid-cols-2 gap-2">
           {locales.map((value) => (
             <label key={value} className={option} lang={value}>
               <input
