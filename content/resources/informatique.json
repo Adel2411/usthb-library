@@ -1,8 +1,8 @@
 {
   "generated": true,
   "faculty": "informatique",
-  "syncedAt": "2026-11-29T20:30:33.444Z",
-  "count": 1340,
+  "syncedAt": "2026-12-01T02:01:22.755Z",
+  "count": 1391,
   "resources": [
     {
       "id": "res_cahxtxt63r",
@@ -3649,29 +3649,6 @@
       "title": "Algorithmique et structures de données (ACAD B): cours, TD et examens",
       "url": "https://drive.google.com/drive/folders/1I8Ielo1NiBCGtSfmGRGHwKlWKwW95B4D",
       "driveId": "1I8Ielo1NiBCGtSfmGRGHwKlWKwW95B4D",
-      "driveType": "folder",
-      "academicYear": "2024-2025",
-      "types": [
-        "cours",
-        "td",
-        "examens"
-      ],
-      "languages": [
-        "fr"
-      ],
-      "addedAt": "2026-11-29",
-      "status": "active"
-    },
-    {
-      "id": "res_zuntgyiduk",
-      "faculty": "informatique",
-      "target": {
-        "kind": "module",
-        "moduleId": "acad-asd"
-      },
-      "title": "Algorithmique et structures de données (ACAD C): cours, TD et examens",
-      "url": "https://drive.google.com/drive/folders/112aXSYK2BhX1g5x9G2og01hUxeks1jCv",
-      "driveId": "112aXSYK2BhX1g5x9G2og01hUxeks1jCv",
       "driveType": "folder",
       "academicYear": "2024-2025",
       "types": [
@@ -13917,6 +13894,479 @@
       "status": "active"
     },
     {
+      "id": "res_zxccvbpqna",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-admin-bd"
+      },
+      "title": "Architecture et administration des BDD (ING3 IA 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/1mpFCxIjd1vKXBNqY-cIdcwUao8scsccZ",
+      "driveId": "1mpFCxIjd1vKXBNqY-cIdcwUao8scsccZ",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_ypye7o5rvc",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-admin-bd"
+      },
+      "title": "Architecture et administration des BDD (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1Xej0FFeCntVJhhLcXlSeUKOyMy4RdvPY",
+      "driveId": "1Xej0FFeCntVJhhLcXlSeUKOyMy4RdvPY",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_xuoi3gsnst",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-analyse-num"
+      },
+      "title": "Analyse numérique (ING3 IA 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/1Prf4JU2E8lJg1VsvIYnc6DAlrwu9aRhN",
+      "driveId": "1Prf4JU2E8lJg1VsvIYnc6DAlrwu9aRhN",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_un7qcmydyj",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-analyse-num"
+      },
+      "title": "Analyse numérique 1 (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1-EAn05QkaSb-hrd7WzIg1n1Xj7brPJJ3",
+      "driveId": "1-EAn05QkaSb-hrd7WzIg1n1Xj7brPJJ3",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_jikd66ouxi",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-analyse-num2"
+      },
+      "title": "Analyse numérique 2 (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1DI6LdrLgQxGXzWgjejYa9xrjBHyEDLD7",
+      "driveId": "1DI6LdrLgQxGXzWgjejYa9xrjBHyEDLD7",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_zlwobq2hx2",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-bd-reparties"
+      },
+      "title": "Gestion des BD réparties (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1tWHqz_fa2vvUnep9uTij1RZxy3GjysOg",
+      "driveId": "1tWHqz_fa2vvUnep9uTij1RZxy3GjysOg",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_itekkzg5bj",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-compil"
+      },
+      "title": "Compilation (ING3 IA 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/1Sv-3DsEjWcvrHuxy5IYqFM8zFtARx_NS",
+      "driveId": "1Sv-3DsEjWcvrHuxy5IYqFM8zFtARx_NS",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "td",
+        "tp"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_ultlh5uj72",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-compil"
+      },
+      "title": "Compilation (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/10mlWh6uCnT_cnry8VsmEbL0NAdraa9Ll",
+      "driveId": "10mlWh6uCnT_cnry8VsmEbL0NAdraa9Ll",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "projets"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_tmcia4f72m",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-ethique"
+      },
+      "title": "Éthique de l'IA (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/12wnRk1SojZA5sbdkyqxNToM--gRlITga",
+      "driveId": "12wnRk1SojZA5sbdkyqxNToM--gRlITga",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "projets"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_ymuedzjeic",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-fondements"
+      },
+      "title": "Fondements de l'IA (ING3 IA 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/1G7QUuXKGT7aIDAmHsH6eUOSl8gjm49LZ",
+      "driveId": "1G7QUuXKGT7aIDAmHsH6eUOSl8gjm49LZ",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "tp",
+        "corriges",
+        "projets"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_s6bqrpvgqh",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-fondements"
+      },
+      "title": "Fondements de l'IA (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/16o7GpuAo-igbmDI_qVabBM7MbAQKZh9k",
+      "driveId": "16o7GpuAo-igbmDI_qVabBM7MbAQKZh9k",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens",
+        "corriges",
+        "projets"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_raszcz4nq4",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-gl"
+      },
+      "title": "Génie logiciel (ING3 IA 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/14IpQsvLz_wKk9OF8u05Ts2ta_jw7MqOd",
+      "driveId": "14IpQsvLz_wKk9OF8u05Ts2ta_jw7MqOd",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_xnpkv4qyg3",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-gl"
+      },
+      "title": "Génie logiciel (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1dn8Eq9Kg0SWYJfrIluVJwA9fzOdv4a_g",
+      "driveId": "1dn8Eq9Kg0SWYJfrIluVJwA9fzOdv4a_g",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_nenhpn45el",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-gp"
+      },
+      "title": "Gestion de projet (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1ppOx5Ehll7Fq-Je1Sz4ejUdzq5zSrCjm",
+      "driveId": "1ppOx5Ehll7Fq-Je1Sz4ejUdzq5zSrCjm",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "corriges",
+        "projets"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_bp2d67m6xs",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-jeux-video"
+      },
+      "title": "Conception de jeux vidéo (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1jRzO6zJonvJmZx7LhY3odvMwPM3nF7Zp",
+      "driveId": "1jRzO6zJonvJmZx7LhY3odvMwPM3nF7Zp",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_xhkj6oa2uv",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-prog-dyn"
+      },
+      "title": "Programmation linéaire et dynamique (ING3 IA 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/1gnEjltQqP38qHzJipe05F4wOp3LT-t96",
+      "driveId": "1gnEjltQqP38qHzJipe05F4wOp3LT-t96",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_el7yy6i2oe",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-prog-dyn"
+      },
+      "title": "Programmation linéaire et dynamique (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1lltP0hNnlVvUAEwtsEeaZEWt00CTnzla",
+      "driveId": "1lltP0hNnlVvUAEwtsEeaZEWt00CTnzla",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_ch53gluvay",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-se"
+      },
+      "title": "Systèmes d'exploitation (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1qtZF6jMuuwlvm7U0elEA4g7_ra4WJlR_",
+      "driveId": "1qtZF6jMuuwlvm7U0elEA4g7_ra4WJlR_",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_5tydre37j4",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-securite"
+      },
+      "title": "Introduction à la sécurité informatique (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1CxnskXDZeSof7LCW0aNTmOgchHBAIk-6",
+      "driveId": "1CxnskXDZeSof7LCW0aNTmOgchHBAIk-6",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_hv6d3mkxln",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ia-web"
+      },
+      "title": "Programmation web (ING3 IA 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1SQ3xo5rYOluRN6J7736BASK7IBIGbYJL",
+      "driveId": "1SQ3xo5rYOluRN6J7736BASK7IBIGbYJL",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "tp",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_asxkxnqrct",
       "faculty": "informatique",
       "target": {
@@ -14591,6 +15041,52 @@
       "status": "active"
     },
     {
+      "id": "res_cyz7rfbtvw",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-algebre1"
+      },
+      "title": "Algèbre 1 (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1QLAeG7iGH6aMdd7zPVrjA3eroANOGkZe",
+      "driveId": "1QLAeG7iGH6aMdd7zPVrjA3eroANOGkZe",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_jvrj5cwuou",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-algebre1"
+      },
+      "title": "Algèbre 1 (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1qZvHe9UQzl4T_hpozyVLG8FTptvoIgQ2",
+      "driveId": "1qZvHe9UQzl4T_hpozyVLG8FTptvoIgQ2",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "examens"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_omfnejfvod",
       "faculty": "informatique",
       "target": {
@@ -14657,6 +15153,52 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_ayi4y5v3so",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-algebre2"
+      },
+      "title": "Algèbre 2 (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1lmgqcwLYVEylxb-bXGyp0b15uHEa4El6",
+      "driveId": "1lmgqcwLYVEylxb-bXGyp0b15uHEa4El6",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "examens"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_tc44q7gqg4",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-algebre2"
+      },
+      "title": "Algèbre 2 (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1aguN8ZCnflmhXFfZRUxCSyEPMdVbKsMV",
+      "driveId": "1aguN8ZCnflmhXFfZRUxCSyEPMdVbKsMV",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
@@ -14936,6 +15478,56 @@
       "status": "active"
     },
     {
+      "id": "res_qvhjivaikp",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-algo1"
+      },
+      "title": "Algorithmique 1 (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/16kbE3icV5hRRdehtR95ekFpVG0sQH2RE",
+      "driveId": "16kbE3icV5hRRdehtR95ekFpVG0sQH2RE",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_va7bgshn4e",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-algo1"
+      },
+      "title": "Algorithmique et structures de données 1 (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1HNrxU6UKK-f6gJrHUeVxkD6akHfZYqv-",
+      "driveId": "1HNrxU6UKK-f6gJrHUeVxkD6akHfZYqv-",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_tqlc6odspx",
       "faculty": "informatique",
       "target": {
@@ -14982,6 +15574,32 @@
       "status": "active"
     },
     {
+      "id": "res_dor72k5ksk",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-algo2"
+      },
+      "title": "Algorithmique 2 (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1zQrBQi6oairmZdLNYl2a4WDegMfIS65S",
+      "driveId": "1zQrBQi6oairmZdLNYl2a4WDegMfIS65S",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_rsor2tdzhi",
       "faculty": "informatique",
       "target": {
@@ -15002,6 +15620,28 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_xp243nprtn",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-algo2"
+      },
+      "title": "Algorithmique et structures de données 2 (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1JSGEciylt0X-Aj5pxFHzi7JwJp_bN7pl",
+      "driveId": "1JSGEciylt0X-Aj5pxFHzi7JwJp_bN7pl",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
@@ -15048,6 +15688,52 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_74nzwbw4ve",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-analyse1"
+      },
+      "title": "Analyse 1 (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1UyPUnwlJmmJC2G3842HDPrCS8cXeu1ER",
+      "driveId": "1UyPUnwlJmmJC2G3842HDPrCS8cXeu1ER",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "examens"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_h3xsj5ixyw",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-analyse1"
+      },
+      "title": "Analyse 1 (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/16LYi0nmniYgFAOxtJrvhStn5DtGZLs1K",
+      "driveId": "16LYi0nmniYgFAOxtJrvhStn5DtGZLs1K",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
@@ -15120,6 +15806,30 @@
       "status": "active"
     },
     {
+      "id": "res_cduwzxj6bq",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-analyse2"
+      },
+      "title": "Analyse 2 (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1zNYcARTxSetRTjZFZOTps7uKQDg7PVCs",
+      "driveId": "1zNYcARTxSetRTjZFZOTps7uKQDg7PVCs",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "examens"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_dzwio62tez",
       "faculty": "informatique",
       "target": {
@@ -15140,6 +15850,28 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_kop7vhamng",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-analyse2"
+      },
+      "title": "Analyse 2 (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1UH_F9BnSTtO-gZAdWMamUC1cIb-MdhYk",
+      "driveId": "1UH_F9BnSTtO-gZAdWMamUC1cIb-MdhYk",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
@@ -15304,6 +16036,51 @@
       "status": "active"
     },
     {
+      "id": "res_nryqapbnr7",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-archi-s2"
+      },
+      "title": "Architecture (S2) (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1zXHbd0ZiHUaA0j9_UdakQKzRpsNMLsyi",
+      "driveId": "1zXHbd0ZiHUaA0j9_UdakQKzRpsNMLsyi",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_uyglfyr6e7",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-archi-s2"
+      },
+      "title": "Architecture 2 (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1jI05sZc-wICxFU1ocDdkOFbUn3HX1ZYk",
+      "driveId": "1jI05sZc-wICxFU1ocDdkOFbUn3HX1ZYk",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_v44ubflrj2",
       "faculty": "informatique",
       "target": {
@@ -15324,6 +16101,28 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_wcm66v77sh",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-archi1"
+      },
+      "title": "Architecture 1 (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1VydJjRNiz2rCppCAIBnHzXE_G14XryAE",
+      "driveId": "1VydJjRNiz2rCppCAIBnHzXE_G14XryAE",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
@@ -15695,6 +16494,53 @@
       "status": "active"
     },
     {
+      "id": "res_kxv2m2pumz",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-ise1"
+      },
+      "title": "ISE1 (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1iu2IddcyfUp3uP1Ek1cHWFivTxr_CC7L",
+      "driveId": "1iu2IddcyfUp3uP1Ek1cHWFivTxr_CC7L",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_ntcc4ycnfw",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-ise1"
+      },
+      "title": "ISE1 (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/10ngd73eMTtDQbo9Xjd1RLsHWEIqJSzMv",
+      "driveId": "10ngd73eMTtDQbo9Xjd1RLsHWEIqJSzMv",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_w5nct5kbtc",
       "faculty": "informatique",
       "target": {
@@ -15810,6 +16656,31 @@
       "status": "active"
     },
     {
+      "id": "res_4huezxymhh",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-isi"
+      },
+      "title": "Introduction aux systèmes d'information (ING2 Section C 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1RwHhSrZOZhO0K6JMU_hep0jMNMlLgcny",
+      "driveId": "1RwHhSrZOZhO0K6JMU_hep0jMNMlLgcny",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_arhpnrakqn",
       "faculty": "informatique",
       "target": {
@@ -15853,6 +16724,53 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_fpoogxq3m2",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-logique"
+      },
+      "title": "Logique mathématique (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1zMXhuMUXkjkDJn3IBgioMRGld-EVNHUd",
+      "driveId": "1zMXhuMUXkjkDJn3IBgioMRGld-EVNHUd",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_jqm4sk3mvd",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-logique"
+      },
+      "title": "Logique mathématique (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1Y2h4l201iql3UWjMSdGtDk1fSDr_qFzV",
+      "driveId": "1Y2h4l201iql3UWjMSdGtDk1fSDr_qFzV",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
@@ -16106,6 +17024,51 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_uauaqyjzxu",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-proba-stat1"
+      },
+      "title": "Probabilités et statistique 1 (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1zQA8PZ_lGo-m5pDLLnJfdty6SHkEJ6e9",
+      "driveId": "1zQA8PZ_lGo-m5pDLLnJfdty6SHkEJ6e9",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "examens"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_xe3mr4cieq",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-proba-stat1"
+      },
+      "title": "Probabilités et statistique (ING1 Section C 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1pYMsG0xHSBaa7uiM6SKBvJxqp9StUau_",
+      "driveId": "1pYMsG0xHSBaa7uiM6SKBvJxqp9StUau_",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "td"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
@@ -16453,6 +17416,30 @@
       "status": "active"
     },
     {
+      "id": "res_j2tqietalf",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-strm"
+      },
+      "title": "Structure machine (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1_n9teLkjli2otJ1ZO8ihxlTs_HAq0xvz",
+      "driveId": "1_n9teLkjli2otJ1ZO8ihxlTs_HAq0xvz",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_pbfgsjfyeo",
       "faculty": "informatique",
       "target": {
@@ -16473,6 +17460,30 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_bctrqhmxk6",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "ing-tee"
+      },
+      "title": "Technique d'expression écrite (ING1 Section D 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/11mQHnsZzqKROfsCQX-oKcBYaIKYaa7Nh",
+      "driveId": "11mQHnsZzqKROfsCQX-oKcBYaIKYaa7Nh",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
@@ -24961,6 +25972,27 @@
       "status": "active"
     },
     {
+      "id": "res_lmmo5cmgrn",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-bi"
+      },
+      "title": "Business Intelligence (ING3 SEC 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1wPyTGhSvQOqyRe2znq5D89Kmws1fVO6n",
+      "driveId": "1wPyTGhSvQOqyRe2znq5D89Kmws1fVO6n",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_qrivreg6g4",
       "faculty": "informatique",
       "target": {
@@ -24981,6 +26013,28 @@
         "en"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_pbuvhnnkyn",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-compil"
+      },
+      "title": "Compilation (ING3 SEC 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/1zzC8jZldyv3ruf_-bVYSgSRj4GLSiLyA",
+      "driveId": "1zzC8jZldyv3ruf_-bVYSgSRj4GLSiLyA",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
@@ -25385,6 +26439,51 @@
       "status": "active"
     },
     {
+      "id": "res_2zxfsetfq4",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-or"
+      },
+      "title": "Operational Research (ING3 SEC 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/12QhnTZ9jECXxe-ULx9YBLrwR5XrjjSz8",
+      "driveId": "12QhnTZ9jECXxe-ULx9YBLrwR5XrjjSz8",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_sqtmq7bdin",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-or"
+      },
+      "title": "Operational Research (ING3 SEC 2025/2026)",
+      "url": "https://drive.google.com/drive/folders/1PGCoEGjvEXsPRWlNnhstGtZHhJzSi7vQ",
+      "driveId": "1PGCoEGjvEXsPRWlNnhstGtZHhJzSi7vQ",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_dup5bkhfg3",
       "faculty": "informatique",
       "target": {
@@ -25492,6 +26591,29 @@
         "en"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_5a7amx3spq",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-se"
+      },
+      "title": "Software Engineering (ING3 SEC 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/1vTRiqwDwTZz71uotepGa4jQHjc-ZTrqR",
+      "driveId": "1vTRiqwDwTZz71uotepGa4jQHjc-ZTrqR",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "td",
+        "corriges"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
@@ -25609,6 +26731,29 @@
       "status": "active"
     },
     {
+      "id": "res_jitrcmkubi",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-theory"
+      },
+      "title": "Theory of Information and Coding (ING3 SEC 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/1rgt41bsxrSF6wnSNF6A3hKPoWJfrDc3Y",
+      "driveId": "1rgt41bsxrSF6wnSNF6A3hKPoWJfrDc3Y",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "td",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
       "id": "res_5qdtpjj3wm",
       "faculty": "informatique",
       "target": {
@@ -25627,6 +26772,52 @@
         "en"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_ajlngx2edi",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-theory"
+      },
+      "title": "Theory of Information and Coding (ING3 SEC 2024/2025)",
+      "url": "https://drive.google.com/drive/folders/1tjhZt6G2P-Xk5ZqLBO7m2a9_tLVLDNxj",
+      "driveId": "1tjhZt6G2P-Xk5ZqLBO7m2a9_tLVLDNxj",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "examens",
+        "corriges"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "res_kug67jryf7",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "sec-web"
+      },
+      "title": "Web Development (ING3 SEC 2026/2027)",
+      "url": "https://drive.google.com/drive/folders/1ykNcngk3nUTfqP4wgSylj-dljZUG7xg6",
+      "driveId": "1ykNcngk3nUTfqP4wgSylj-dljZUG7xg6",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-11-30",
       "status": "active"
     },
     {
