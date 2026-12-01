@@ -49,4 +49,4 @@ Paste the links any way you like. Text around them is optional context (year, sp
 
 ---
 
-<p align="center"><sub>Independent student project, not affiliated with USTHB.</sub></p>
+<p align="center"><sub>Independent student project, not affiliated with USTHB. Made by <a href="https://github.com/Adel2411">Adel HB</a>.</sub></p>
