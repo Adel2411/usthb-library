@@ -24,9 +24,9 @@ export type ResourceRowProps = {
 /** One drive. Solid surface (no blur): rows repeat, so they stay cheap on mid-range phones. */
 export function ResourceRow({ resourceId, title, url, tag, meta, academicYear, yearUnknownLabel, reportedLabel, openLabel, newTabLabel, actions }: ResourceRowProps) {
   return (
-    <article className="row-surface grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl p-3 md:grid-cols-[9rem_minmax(0,1fr)_6rem_auto] md:gap-x-4 md:px-4">
-      <div className="col-span-2 flex flex-wrap items-center gap-1.5 md:col-span-1">{tag}</div>
-      <div className="flex min-w-0 flex-col gap-0.5">
+    <article className="row-surface grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl p-3 md:grid-cols-[minmax(0,1fr)_5.5rem_auto] md:gap-x-4 md:px-4">
+      <div className="flex min-w-0 flex-col gap-1.5">
+        {tag && <div className="flex flex-wrap items-center gap-1.5">{tag}</div>}
         <h3 className="text-base font-medium text-fg">{title}</h3>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted">
           {meta && <span>{meta}</span>}

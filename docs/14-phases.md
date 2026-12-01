@@ -94,7 +94,7 @@ Track B starts here: **B1** — send the "to confirm" list ([02-academic-taxonom
 Tasks:
 
 - Tokens in `globals.css` (`@theme inline`), dark default + light ([08-design-system.md](08-design-system.md) §4). Contrast check script on the token table.
-- Fonts: Geist Sans + Geist Mono via `next/font`.
+- Fonts: Host Grotesk (headings), DM Sans (text) and DM Mono (codes) via `next/font` (Halo redesign).
 - No-flash theme script; `ThemeToggle` (dark / light / system).
 - i18n: `[locale]` root layout, `(root)` redirect page, dictionaries `fr.json` / `en.json`, `getDictionary`, `I18nProvider`, `pick()`, `LocaleSwitcher`, key-parity test ([10-i18n.md](10-i18n.md)).
 - Base UI + lucide-react installed. Components: `Button`, `IconButton`, `TypeChip`, `YearBadge`, `ModuleTile` (deterministic gradients), `CollectionCard`, `ResourceRow`, `SemesterSection`, `PageHeader`, `Breadcrumbs`, `EmptyState`, notices (confidence, archived, reported).

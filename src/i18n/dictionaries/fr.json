@@ -116,7 +116,7 @@
     "reported": "Signalé, peut être indisponible"
   },
   "empty": {
-    "moduleTitle": "Pas encore de ressources",
+    "moduleTitle": "Pas encore de drive",
     "moduleBody": "Tu en as une ? Partage la première."
   },
   "notFound": {
@@ -143,9 +143,9 @@
     "filters": "Filtrer les ressources",
     "allYears": "Toutes les années",
     "academicYear": "Année universitaire",
-    "noMatch": "Aucune ressource ne correspond à ces filtres.",
+    "noMatch": "Aucun drive ne correspond à ces filtres.",
     "clearFilters": "Effacer les filtres",
-    "trackNeedsHelp": "Pas encore de ressources pour cette année.",
+    "trackNeedsHelp": "Pas encore de drive pour cette année.",
     "moduleDescription": "Cours, TD, TP et examens de {name} ({context}, USTHB), partagés par les étudiants.",
     "trackDescription": "Modules et ressources de {name} à l'USTHB : cours, TD, TP et examens.",
     "facultyDescription": "Toutes les ressources de la {name} de l'USTHB, par cycle, spécialité et année.",
@@ -185,7 +185,7 @@
     "shortcut": "⌘K",
     "close": "Fermer la recherche",
     "goFavorites": "Mes favoris",
-    "goContribute": "Ajouter une ressource",
+    "goContribute": "Ajouter un drive",
     "switchLocale": "English"
   },
   "myTrack": {
@@ -247,7 +247,7 @@
     "moderationTitle": "Modération",
     "moderation": "Une personne vérifie chaque lien. Le site se met à jour plusieurs fois par jour.",
     "form": {
-      "title": "Ajouter une ressource",
+      "title": "Ajouter un drive",
       "link": "Lien Google Drive",
       "linkHint": "Partagé en « Tous les utilisateurs disposant du lien », Lecteur.",
       "linkError": "Colle un lien Google Drive ou Google Docs.",

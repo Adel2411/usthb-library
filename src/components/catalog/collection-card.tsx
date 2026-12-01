@@ -15,21 +15,20 @@ export function CollectionCard({ resourceId, title, meta, url, academicYear, yea
   action?: React.ReactNode;
 }) {
   return (
-    <article className="row-surface flex flex-wrap items-center gap-3 rounded-2xl p-3">
+    <article className="row-surface grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl p-3">
       <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-accent-text">
         <FolderOpen className="size-5" strokeWidth={1.5} />
       </span>
-      <div className="flex min-w-0 flex-1 basis-40 flex-col gap-1">
-        <h3 className="text-base font-medium text-fg">{title}</h3>
-        <p className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
-          {meta}
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <h3 className="text-sm font-medium text-fg">{title}</h3>
+        <p className="flex flex-wrap items-center gap-x-2 text-xs text-fg-muted">
+          <span>{meta}</span>
           {academicYear ? <YearBadge year={academicYear} /> : <YearBadge unknown={yearUnknownLabel} />}
         </p>
       </div>
-      <div className="ms-auto flex items-center gap-1">
+      <div className="flex items-center">
         {action}
-        <ExternalButton href={url} data-resource-id={resourceId} size="md" aria-label={`${openLabel}: ${title} (${newTabLabel})`}>
-          {openLabel}
+        <ExternalButton href={url} data-resource-id={resourceId} variant="ghost" size="md" className="px-3" aria-label={`${openLabel}: ${title} (${newTabLabel})`}>
           <ArrowUpRight aria-hidden />
         </ExternalButton>
       </div>

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://library.microclub.info"><strong>library.microclub.info</strong></a>
   ·
-  <a href="https://library.microclub.info/en/contribute/">Share a resource</a>
+  <a href="https://library.microclub.info/en/contribute/">Share a drive</a>
   ·
   <a href="https://github.com/MicroClub-USTHB/usthb-library/issues">Report a problem</a>
 </p>
@@ -13,6 +13,11 @@
 ---
 
 Every course, tutorial, lab and past exam of your year, in one place. **USTHB Library** gathers the Google Drives that students already share and sorts them by year, specialty and module, starting with the Faculty of Computer Science.
+
+<p align="center">
+  <img src="docs/assets/screens/desktop-dark-en.png" alt="Desktop home in dark mode: sidebar, glass hero with the U object, your modules" width="68%">
+  <img src="docs/assets/screens/phone-light-fr.png" alt="Phone home in light mode and French, with the floating tab bar" width="23%">
+</p>
 
 ## Why students use it
 
@@ -22,7 +27,7 @@ Every course, tutorial, lab and past exam of your year, in one place. **USTHB Li
 - **No account.** No login, no ads, no tracking. Your favorites stay on your device.
 - **Built by students.** Anyone can add a Drive link through a short form; moderators check every link.
 
-## Share a resource
+## Share a drive
 
 Got a useful Drive? Open [the contribution page](https://library.microclub.info/en/contribute/), paste the link and pick the module. It goes live after a quick check.
 

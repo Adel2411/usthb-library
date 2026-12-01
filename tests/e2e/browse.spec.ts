@@ -26,7 +26,7 @@ test("module filters narrow the list and can be cleared", async ({ page }) => {
   await page.getByRole("button", { name: /^Examens/ }).click();
   await expect(rows).toHaveCount(1);
   await page.getByRole("combobox").selectOption("2023-2024");
-  await expect(page.getByText("Aucune ressource ne correspond à ces filtres.")).toBeVisible();
+  await expect(page.getByText("Aucun drive ne correspond à ces filtres.")).toBeVisible();
   await page.getByRole("button", { name: "Effacer les filtres" }).click();
   await expect(rows).toHaveCount(3);
 });
@@ -41,7 +41,7 @@ test("shared L1 opened from ACAD offers a way back", async ({ page }) => {
 
 test("empty modules invite contributions", async ({ page }) => {
   await page.goto("en/informatique/m/acad-anglais1/");
-  await expect(page.getByRole("heading", { name: "No resources yet" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "No drives yet" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Add a drive" }).first()).toBeVisible();
 });
 

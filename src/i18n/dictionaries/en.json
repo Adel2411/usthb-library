@@ -116,7 +116,7 @@
     "reported": "Reported, may be unavailable"
   },
   "empty": {
-    "moduleTitle": "No resources yet",
+    "moduleTitle": "No drives yet",
     "moduleBody": "Got one? Share the first."
   },
   "notFound": {
@@ -143,9 +143,9 @@
     "filters": "Filter resources",
     "allYears": "All years",
     "academicYear": "Academic year",
-    "noMatch": "No resources match these filters.",
+    "noMatch": "No drives match these filters.",
     "clearFilters": "Clear filters",
-    "trackNeedsHelp": "No resources yet for this year.",
+    "trackNeedsHelp": "No drives yet for this year.",
     "moduleDescription": "Lectures, tutorials, labs and exams for {name} ({context}, USTHB), shared by students.",
     "trackDescription": "Modules and resources for {name} at USTHB: lectures, tutorials, labs and exams.",
     "facultyDescription": "All resources of the USTHB {name}, by program, specialty and year.",
@@ -185,7 +185,7 @@
     "shortcut": "⌘K",
     "close": "Close search",
     "goFavorites": "My favorites",
-    "goContribute": "Add a resource",
+    "goContribute": "Add a drive",
     "switchLocale": "Français"
   },
   "myTrack": {
@@ -247,7 +247,7 @@
     "moderationTitle": "Moderation",
     "moderation": "A person checks every link. The site updates several times a day.",
     "form": {
-      "title": "Add a resource",
+      "title": "Add a drive",
       "link": "Google Drive link",
       "linkHint": "Shared as “Anyone with the link”, Viewer.",
       "linkError": "Paste a Google Drive or Google Docs link.",

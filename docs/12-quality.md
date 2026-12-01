@@ -31,7 +31,7 @@ How the budgets are met:
 
 - Server Components everywhere. Client islands are small and lazy (palette, track picker sheet).
 - No images in the module grid (CSS gradients). One SVG hero illustration, inlined.
-- `next/font` self-hosted Geist, latin subsets, `display: swap` with metric fallback (no CLS).
+- `next/font` self-hosted Host Grotesk, DM Sans and DM Mono, latin subsets, `display: swap` with metric fallback (no CLS).
 - The search index and catalog are fetched on idle, never on the critical path.
 - `@base-ui/react` and `lucide-react` are imported per component/icon.
 

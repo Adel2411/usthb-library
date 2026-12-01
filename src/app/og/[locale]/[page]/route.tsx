@@ -38,7 +38,7 @@ const host = new URL(site.url).host;
 const titleSize = (title: string) => (title.length <= 20 ? 80 : title.length <= 34 ? 68 : 56);
 const codeSize = (code: string) => (code.length <= 3 ? 116 : code.length <= 5 ? 92 : code.length <= 7 ? 72 : 54);
 
-/** The design system's module tile (docs/08-design-system.md §4.4), scaled up. */
+/** The design system's module tile (docs/08-design-system.md §4, .tile-face), scaled up. */
 function Tile({ tile, glowSrc }: { tile: OgTile; glowSrc: string }) {
   return (
     <div
