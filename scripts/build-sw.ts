@@ -39,7 +39,7 @@ const { count, size, warnings } = await injectManifest({
     "data/catalog.json",
     "data/*/search.json",
     "icons/*.png",
-    "brand/logo-*.svg",
+    "brand/*.svg",
     "manifest.webmanifest",
     "icon.svg",
     "favicon.ico",

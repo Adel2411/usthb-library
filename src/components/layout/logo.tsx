@@ -1,14 +1,11 @@
 import Link from "next/link";
-import { withBase } from "@/lib/base-path";
+import { Wordmark } from "@/components/brand/u-mark";
 
-/** Full logo; swaps the wordmark color with the theme. Plain <img>: static SVG, no optimizer needed. */
-export function Logo({ href, label }: { href: string; label: string }) {
+/** Home link with the "[U]STHB Library" wordmark. Inline SVG + text: follows the theme, no request. */
+export function Logo({ href, label, className }: { href: string; label: string; className?: string }) {
   return (
-    <Link href={href} aria-label={label} className="inline-flex rounded-md">
-      {/* eslint-disable-next-line @next/next/no-img-element -- static SVG under the base path */}
-      <img src={withBase("/brand/logo-full-dark.svg")} alt="" width={154} height={29} className="h-7 w-auto light:hidden" />
-      {/* eslint-disable-next-line @next/next/no-img-element -- static SVG under the base path */}
-      <img src={withBase("/brand/logo-full-light.svg")} alt="" width={154} height={29} className="hidden h-7 w-auto light:block" />
+    <Link href={href} aria-label={label} className={`inline-flex min-h-11 items-center rounded-md ${className ?? ""}`}>
+      <Wordmark className="text-[1.375rem]" />
     </Link>
   );
 }

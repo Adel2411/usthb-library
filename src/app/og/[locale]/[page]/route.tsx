@@ -30,7 +30,7 @@ const c = {
   halo: "rgba(0,161,227,0.36)",
 };
 
-const logo = readFile(join(process.cwd(), "public/brand/logo-mark.svg"), "base64").then((b) => `data:image/svg+xml;base64,${b}`);
+const logo = readFile(join(process.cwd(), "public/brand/u-mark-dark.svg"), "base64").then((b) => `data:image/svg+xml;base64,${b}`);
 const host = new URL(site.url).host;
 
 /** Fewer characters, bigger type: the title stays readable in a small mobile preview. */
@@ -75,10 +75,11 @@ export async function GET(_: Request, { params }: RouteContext<"/og/[locale]/[pa
     (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", gap: 64, padding: 72, backgroundColor: c.bg, backgroundImage: `radial-gradient(70% 90% at 80% 40%, ${c.halo}, transparent 70%)`, color: c.fg, fontFamily: "DM Sans" }}>
         <div style={{ flex: 1, height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", minWidth: 0 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div style={{ display: "flex", alignItems: "flex-end", gap: 16 }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
-            <img src={logoSrc} width={48} height={48} alt="" />
-            <span style={{ fontSize: 28, fontWeight: 500, letterSpacing: "-0.01em" }}>{site.name}</span>
+            <img src={logoSrc} width={30} height={30} alt="" style={{ marginRight: -14 }} />
+            <span style={{ fontFamily: "Host Grotesk", fontSize: 42, fontWeight: 700, letterSpacing: "-0.035em" }}>STHB</span>
+            <span style={{ fontFamily: "Host Grotesk", fontSize: 42, fontWeight: 500, letterSpacing: "-0.035em", opacity: 0.72, marginLeft: -4 }}>Library</span>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>

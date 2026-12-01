@@ -1,3 +1,4 @@
+import { Wordmark } from "@/components/brand/u-mark";
 import { InlineScript } from "@/components/inline-script";
 import type { Metadata } from "next";
 import { themeScript } from "@/features/theme/theme-script";
@@ -30,11 +31,8 @@ export default function GlobalNotFound() {
         <div className="flex min-h-dvh flex-col">
           <header className="border-b border-line">
             <div className="mx-auto flex h-14 w-full max-w-[80rem] items-center px-4 md:h-16 md:px-6">
-              <a href={`${basePath}/en/`} aria-label="USTHB Library" className="inline-flex rounded-md">
-                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG under the base path */}
-                <img src={`${basePath}/brand/logo-full-dark.svg`} alt="" width={154} height={29} className="h-7 w-auto light:hidden" />
-                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG under the base path */}
-                <img src={`${basePath}/brand/logo-full-light.svg`} alt="" width={154} height={29} className="hidden h-7 w-auto light:block" />
+              <a href={`${basePath}/en/`} aria-label="USTHB Library" className="inline-flex min-h-11 items-center rounded-md">
+                <Wordmark className="text-[1.375rem]" />
               </a>
             </div>
           </header>
