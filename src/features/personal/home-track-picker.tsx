@@ -13,12 +13,12 @@ export function HomeTrackPicker() {
   const { catalog } = useCatalog(saved === null);
   if (saved) return null;
   return (
-    <section aria-labelledby="pick-track" className="row-surface flex min-h-48 flex-col gap-3 rounded-2xl p-4 md:p-5">
+    <section aria-labelledby="pick-track" className="row-surface flex flex-col gap-3 rounded-2xl p-4 md:p-5">
       <div className="flex flex-col gap-1">
         <h2 id="pick-track" className="section-title">{messages.myTrack.pickTitle}</h2>
         <p className="text-sm text-fg-muted">{messages.myTrack.body}</p>
       </div>
-      {catalog ? <TrackPicker catalog={catalog} initial={null} onDone={() => {}} /> : <p aria-busy="true" className="text-sm text-fg-muted">{messages.myTrack.loading}</p>}
+      <TrackPicker catalog={catalog ?? null} initial={null} onDone={() => {}} />
     </section>
   );
 }
