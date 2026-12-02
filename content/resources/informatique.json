@@ -1,8 +1,8 @@
 {
   "generated": true,
   "faculty": "informatique",
-  "syncedAt": "2026-12-01T02:01:22.755Z",
-  "count": 1391,
+  "syncedAt": "2026-12-02T02:27:47.678Z",
+  "count": 1399,
   "resources": [
     {
       "id": "res_cahxtxt63r",
@@ -368,6 +368,35 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_b76cv7tyfg",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "licence-acad",
+        "year": "l2"
+      },
+      "title": "DRIVE L2 ACAD B 2026-2027",
+      "url": "https://drive.google.com/drive/folders/1IgsHffa17P5yvWI2Pj28pEzukkXoI7A8",
+      "driveId": "1IgsHffa17P5yvWI2Pj28pEzukkXoI7A8",
+      "driveType": "folder",
+      "academicYear": "2026-2027",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "corriges",
+        "examens",
+        "beskri"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "contributor": "ayc",
+      "addedAt": "2026-12-01",
       "status": "active"
     },
     {
@@ -1123,6 +1152,36 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_l7bmvbbvjl",
+      "faculty": "informatique",
+      "target": {
+        "kind": "collection",
+        "trackId": "licence-l1",
+        "year": "l1"
+      },
+      "title": "DRIVE L1 SECTION 5 2025-2026",
+      "url": "https://drive.google.com/drive/folders/1Vn79JcSsM0Loq6ALy8FNsm2ykEJacDM1",
+      "driveId": "1Vn79JcSsM0Loq6ALy8FNsm2ykEJacDM1",
+      "driveType": "folder",
+      "academicYear": "2025-2026",
+      "types": [
+        "cours",
+        "td",
+        "tp",
+        "examens",
+        "corriges",
+        "beskri",
+        "livres"
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "contributor": "ayc",
+      "addedAt": "2026-12-01",
       "status": "active"
     },
     {
@@ -28776,6 +28835,47 @@
       "status": "active"
     },
     {
+      "id": "res_i2hnmdng7f",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-devops"
+      },
+      "title": "DevOps and Cloud Computing: cours",
+      "url": "https://drive.google.com/drive/folders/1lgLvCUbNgzmnkzwvj7JzA6QNlmyvCv1f",
+      "driveId": "1lgLvCUbNgzmnkzwvj7JzA6QNlmyvCv1f",
+      "driveType": "folder",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-12-01",
+      "status": "active"
+    },
+    {
+      "id": "res_4gqkoe3hsn",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-embarque"
+      },
+      "title": "Systèmes embarqués: cours et TP STM32",
+      "url": "https://drive.google.com/drive/folders/17KtgyjV25l__zs8KYq9E9IVdidzBe32Q",
+      "driveId": "17KtgyjV25l__zs8KYq9E9IVdidzBe32Q",
+      "driveType": "folder",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-12-01",
+      "status": "active"
+    },
+    {
       "id": "res_3u5ghimcbb",
       "faculty": "informatique",
       "target": {
@@ -28869,6 +28969,27 @@
       "status": "active"
     },
     {
+      "id": "res_ugc4vllzjv",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-iot"
+      },
+      "title": "Internet des objets (IoT): cours et TD",
+      "url": "https://drive.google.com/drive/folders/17VtJev7eUG40VpGdZ--70HHoSqU9Zimd",
+      "driveId": "17VtJev7eUG40VpGdZ--70HHoSqU9Zimd",
+      "driveType": "folder",
+      "types": [
+        "cours",
+        "td"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-12-01",
+      "status": "active"
+    },
+    {
       "id": "res_brhudofzmt",
       "faculty": "informatique",
       "target": {
@@ -28893,6 +29014,27 @@
       "status": "active"
     },
     {
+      "id": "res_haoeyzsllf",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-jeux-video"
+      },
+      "title": "Conception de jeux vidéo: cours et TP Unity",
+      "url": "https://drive.google.com/drive/folders/12aJxrKCCzzwdJLT1-vcGnoFv_3WpQOdX",
+      "driveId": "12aJxrKCCzzwdJLT1-vcGnoFv_3WpQOdX",
+      "driveType": "folder",
+      "types": [
+        "cours",
+        "tp"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-12-01",
+      "status": "active"
+    },
+    {
       "id": "res_5avapc4lyy",
       "faculty": "informatique",
       "target": {
@@ -28912,6 +29054,28 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_gwzqeevoxa",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-mobile"
+      },
+      "title": "Développement mobile Android: cours, TD et TP",
+      "url": "https://drive.google.com/drive/folders/13MU1DqmJijeezR0InNUWE7yQI786VZb8",
+      "driveId": "13MU1DqmJijeezR0InNUWE7yQI786VZb8",
+      "driveType": "folder",
+      "types": [
+        "cours",
+        "td",
+        "tp"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-12-01",
       "status": "active"
     },
     {
@@ -29004,6 +29168,26 @@
         "fr"
       ],
       "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_paxnnyytmf",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "soft-securite-log"
+      },
+      "title": "Sécurité logicielle: cours (lectures 1 à 4)",
+      "url": "https://drive.google.com/drive/folders/1H61fuQiK0o91JEwjwnasu5msaGkHKhcy",
+      "driveId": "1H61fuQiK0o91JEwjwnasu5msaGkHKhcy",
+      "driveType": "folder",
+      "types": [
+        "cours"
+      ],
+      "languages": [
+        "en"
+      ],
+      "addedAt": "2026-12-01",
       "status": "active"
     },
     {
