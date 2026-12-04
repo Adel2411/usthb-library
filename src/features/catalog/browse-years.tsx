@@ -48,7 +48,7 @@ export function BrowseYears({ locale, facultyId, t }: { locale: Locale; facultyI
                           href={routes.trackYear(locale, facultyId, track.id, year)}
                           className="flex min-h-16 items-center gap-4 row-surface rounded-2xl px-4 py-3 transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none"
                         >
-                          <span className="w-16 shrink-0 font-mono text-lg text-fg">{track.code}</span>
+                          <span className="min-w-16 shrink-0 font-mono text-lg text-fg">{track.code}</span>
                           <span className="flex min-w-0 flex-col">
                             <span className="text-sm text-fg">{pick(track.name, locale)}</span>
                             <span className="text-xs text-fg-muted">{plural(locale, t.catalog.modules, modules)}</span>

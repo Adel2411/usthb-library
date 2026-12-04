@@ -37,9 +37,9 @@ export function AppShell({ locale, t, children }: { locale: Locale; t: Dictionar
           <SideNavLink href={`${base}/settings/`} icon={<Settings {...icon} />}>{t.nav.settings}</SideNavLink>
         </nav>
         <hr className="my-4 border-line" />
-        <p className="px-3 pb-1 font-mono text-xs tracking-widest text-fg-muted uppercase">{t.nav.yourTrack}</p>
+        <p className="px-3 pb-2 text-sm text-fg-muted">{t.nav.yourTrack}</p>
         <SidebarTrack />
-        <p className="mt-4 px-3 pb-1 font-mono text-xs tracking-widest text-fg-muted uppercase">{t.nav.programs}</p>
+        <p className="mt-6 px-3 pb-2 text-sm text-fg-muted">{t.nav.programs}</p>
         <ul className="flex flex-col">
           {programs.map((p) => (
             <li key={p}>

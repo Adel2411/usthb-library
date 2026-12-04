@@ -174,7 +174,7 @@
   "search": {
     "label": "Rechercher un module, un parcours ou une ressource",
     "placeholder": "Cherche un module, ex. THL",
-    "shortPlaceholder": "Rechercher…",
+    "shortPlaceholder": "Rechercher",
     "loading": "Chargement de la recherche…",
     "error": "Recherche indisponible. Réessaie plus tard.",
     "empty": "Aucun résultat pour « {query} »",

@@ -37,7 +37,7 @@ export function ResourceRow({ resourceId, title, url, tag, meta, academicYear, y
       <div className="hidden md:block">{academicYear ? <YearBadge year={academicYear} /> : <YearBadge unknown={yearUnknownLabel} />}</div>
       <div className="flex items-center gap-1 justify-self-end">
         {actions}
-        <ExternalButton href={url} data-resource-id={resourceId} variant="primary" size="md" aria-label={`${openLabel}: ${title} (${newTabLabel})`}>
+        <ExternalButton href={url} data-resource-id={resourceId} variant="secondary" size="md" aria-label={`${openLabel}: ${title} (${newTabLabel})`}>
           {openLabel}
           <ArrowUpRight aria-hidden />
         </ExternalButton>

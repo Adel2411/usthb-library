@@ -27,7 +27,7 @@ export function NewThisWeek({ locale, facultyId, t }: { locale: Locale; facultyI
           <li key={mod.id}>
             <Link href={routes.module(locale, facultyId, mod.id)} className="row-surface flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 hover:bg-surface-2">
               <span className="font-mono text-sm text-fg">{mod.code}</span>
-              <span className="text-xs text-accent-text">+{plural(locale, t.catalog.drives, count)}</span>
+              <span className="text-xs text-fg-muted">+{plural(locale, t.catalog.drives, count)}</span>
             </Link>
           </li>
         ))}

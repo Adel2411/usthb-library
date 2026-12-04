@@ -174,7 +174,7 @@
   "search": {
     "label": "Search a module, track or resource",
     "placeholder": "Search a module, e.g. THL",
-    "shortPlaceholder": "Search…",
+    "shortPlaceholder": "Search",
     "loading": "Loading search…",
     "error": "Search is unavailable. Try again later.",
     "empty": "No results for “{query}”",

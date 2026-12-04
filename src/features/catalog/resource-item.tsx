@@ -34,16 +34,17 @@ export const fromCatalog = (r: Catalog["resources"][number]): ListedResource => 
   reported: r.st === "reported",
 });
 
-/** "Folder · ACAD B · 3 sources": only what tells rows apart. */
+/** "Full module drive · Folder · ACAD B · 3 sources": only what tells rows apart, as quiet text. */
 function metaLine(group: ResourceGroup, locale: Locale, t: Messages): string {
   const parts = [t.resource.kinds[group.driveType]];
+  if (isBundle(group.types)) parts.unshift(t.resource.fullDrive);
   if (group.contributor) parts.push(group.contributor);
   if (group.sources.length > 1) parts.push(plural(locale, t.resource.sources, group.sources.length));
   return parts.join(" · ");
 }
 
 function Tag({ group, showTypes, t }: { group: ResourceGroup; showTypes: boolean; t: Messages }) {
-  if (isBundle(group.types)) return <span className="tag">{t.resource.fullDrive}</span>;
+  if (isBundle(group.types)) return null;
   if (group.types.includes("examens") && group.types.includes("corriges")) return <span className="tag">{t.resource.examsSolutions}</span>;
   if (!showTypes) return null;
   return group.types.map((type) => <TypeChip key={type} type={type} label={t.resource.types[type]} />);
