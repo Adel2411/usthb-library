@@ -107,7 +107,8 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
       >
         <div className="flex flex-wrap gap-2">
           <FavoriteButton kind="modules" id={mod.id} label={mod.code} withLabel />
-          <ButtonLink href={contribute.href} variant="secondary" size="sm">
+          {/* Phones only: the page bar hides its primary action below md. */}
+          <ButtonLink href={contribute.href} variant="secondary" size="sm" className="md:hidden">
             <Plus aria-hidden />
             {t.cta.addDrive}
           </ButtonLink>

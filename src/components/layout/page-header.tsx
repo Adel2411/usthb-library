@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 export type Crumb = { label: string; href?: string };
 
 /**
- * Page bar: mono breadcrumb on the left ("Informatique / L2 ACAD / S4 / THL"), the primary action on the right
+ * Page bar: breadcrumb on the left ("Informatique / L2 ACAD / S4 / THL"), the primary action on the right
  * (phones reach it from the Share tab), then the page heading.
  */
 export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }: {
@@ -22,7 +22,7 @@ export function PageHeader({ crumbs, breadcrumbLabel, action, title, children }:
     <header className="flex flex-col gap-4">
       <div className="flex min-h-9 items-center justify-between gap-3">
         <nav aria-label={breadcrumbLabel} className="min-w-0">
-          <ol className="flex min-w-0 items-center gap-1.5 font-mono text-sm text-fg-muted">
+          <ol className="flex min-w-0 items-center gap-1.5 text-sm text-fg-muted">
             {crumbs.map((c, i) => {
               const last = i === crumbs.length - 1;
               const parent = i === crumbs.length - 2;
