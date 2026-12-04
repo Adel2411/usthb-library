@@ -1,8 +1,8 @@
 {
   "generated": true,
   "faculty": "informatique",
-  "syncedAt": "2026-12-03T07:18:57.398Z",
-  "count": 1433,
+  "syncedAt": "2026-12-04T20:50:08.635Z",
+  "count": 1434,
   "resources": [
     {
       "id": "res_cahxtxt63r",
@@ -3809,6 +3809,29 @@
       "title": "Algorithmique et structures de données (ACAD B): cours, TD et examens",
       "url": "https://drive.google.com/drive/folders/1I8Ielo1NiBCGtSfmGRGHwKlWKwW95B4D",
       "driveId": "1I8Ielo1NiBCGtSfmGRGHwKlWKwW95B4D",
+      "driveType": "folder",
+      "academicYear": "2024-2025",
+      "types": [
+        "cours",
+        "td",
+        "examens"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "addedAt": "2026-11-29",
+      "status": "active"
+    },
+    {
+      "id": "res_zuntgyiduk",
+      "faculty": "informatique",
+      "target": {
+        "kind": "module",
+        "moduleId": "acad-asd"
+      },
+      "title": "Algorithmique et structures de données (ACAD C): cours, TD et examens",
+      "url": "https://drive.google.com/drive/folders/112aXSYK2BhX1g5x9G2og01hUxeks1jCv",
+      "driveId": "112aXSYK2BhX1g5x9G2og01hUxeks1jCv",
       "driveType": "folder",
       "academicYear": "2024-2025",
       "types": [
