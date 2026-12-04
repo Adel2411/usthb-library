@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/config/site";
 import type { Metadata } from "next";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EmptyState } from "@/components/layout/empty-state";
@@ -106,6 +107,11 @@ export default async function ModulePage({ params }: PageProps<"/[locale]/[facul
       >
         <div className="flex flex-wrap gap-2">
           <FavoriteButton kind="modules" id={mod.id} label={mod.code} withLabel />
+          {/* Phones only: the page bar hides its primary action below md. */}
+          <ButtonLink href={contribute.href} variant="secondary" size="sm" className="md:hidden">
+            <Plus aria-hidden />
+            {t.cta.addDrive}
+          </ButtonLink>
         </div>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-muted">
           {slots.length > 1 && (

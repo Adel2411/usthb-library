@@ -10,12 +10,12 @@ import { myTrack } from "./stores";
 export function SidebarTrack() {
   const { locale, messages } = useI18n();
   const saved = useStoredValue(myTrack);
-  const cls = "flex min-h-11 items-center justify-between gap-2 rounded-xl px-3 font-mono text-sm hover:bg-[var(--glass)]";
+  const cls = "flex min-h-11 items-center justify-between gap-2 rounded-xl px-3 text-sm hover:bg-[var(--glass)]";
   if (!saved) return <Link href={`/${locale}/settings/`} className={`${cls} text-accent-text`}>{messages.nav.pickTrack}</Link>;
   const code = saved.track.split("-").slice(1).join(" ").toUpperCase();
   const year = saved.year.toUpperCase();
   return (
-    <Link href={routes.trackYear(locale, saved.faculty, saved.track, saved.year)} className={`${cls} text-fg`}>
+    <Link href={routes.trackYear(locale, saved.faculty, saved.track, saved.year)} className={`${cls} font-mono text-fg`}>
       {code === year ? year : `${year} ${code}`}
       <span className="text-accent-text" aria-hidden>→</span>
     </Link>
